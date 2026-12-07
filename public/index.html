@@ -10,11 +10,15 @@
       name="description"
       content="Genesis of Ideas International School (艾迪尔国际学校) — Florida-registered private online high school. Academics, admission, student support."
     />
-    <meta name="og:title" content="Genesis of Ideas International School (艾迪尔国际学校)" />
-    <meta name="og:description" content="Florida-registered private online high school with documented coursework, parent visibility, and student support." />
-    <meta name="og:type" content="website" />
-    <meta name="og:url" content="https://genesisideas.school/" />
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:title" content="Genesis of Ideas International School (艾迪尔国际学校)" />
+    <meta property="og:description" content="Florida-registered private online high school with documented coursework, parent visibility, and student support." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://genesisideas.school/" />
+    <meta property="og:image" content="https://genesisideas.school/logo512.png" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:site_name" content="Genesis of Ideas International School" />
+    <meta name="twitter:card" content="summary" />
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
     <!--
       manifest.json provides metadata used when your web app is installed on a
@@ -74,10 +78,35 @@
     ]
   }
   </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "EducationalOrganization",
+      "name": "Genesis of Ideas International School",
+      "alternateName": ["GIIS", "艾迪尔国际学校"],
+      "url": "https://genesisideas.school/",
+      "logo": "https://genesisideas.school/logo512.png",
+      "description": "Florida-registered private online high school with a 24-credit U.S. diploma framework, transfer-credit review, official transcripts and a parent dashboard."
+    }
+  </script>
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
-    <div id="root"></div>
+    <div id="root">
+      <main style="max-width:760px;margin:0 auto;padding:40px 20px;font-family:'Noto Sans TC','Noto Sans',sans-serif;color:#1f2b4d;line-height:1.7">
+        <h1 style="font-size:26px;margin:0 0 6px">艾迪尔国际学校 Genesis of Ideas International School</h1>
+        <p style="margin:0 0 18px;color:#8a6a14;font-weight:600">Florida 注册私立在线高中 · 24 学分美国高中毕业路径</p>
+        <p>在家就能就读的美国在线高中：正式成绩单、作业由老师批改并给出书面反馈，家长面板随时查看学分、GPA 与缺交提醒。转学生可在付款前先完成转学分初审。</p>
+        <h2 style="font-size:19px;margin:24px 0 8px">学费方案</h2>
+        <ul>
+          <li><strong>自主学习方案 $49/月</strong>（可选 $499/年付）：开放全部课程、测验与考试、家长面板与正式成绩单，30 天无条件退款。</li>
+          <li><strong>顾问指导方案 $149/月</strong>：加上转学分审核、毕业规划与每月顾问跟进，转学生推荐。</li>
+          <li><strong>升学路径方案 $299/月</strong>：加上目标专业 pathway 规划与写作、项目 portfolio 指导。</li>
+        </ul>
+        <p><a href="/pricing">学费详情</a> · <a href="/transfer-students">转学生</a> · <a href="/transcript">成绩单</a> · <a href="/pathways">升学路径</a> · <a href="/academics">课程</a> · <a href="/school-profile">学校档案</a> · <a href="/consultation">预约免费咨询</a> · <a href="/apply">在线申请</a></p>
+        <p lang="en" style="color:#555;font-size:14px">Florida-registered private online high school with a 24-credit U.S. diploma path, official transcripts, teacher-graded assignments and a parent dashboard. Plans from $49/month. <a href="/consultation">Book a free consultation</a>.</p>
+      </main>
+    </div>
     <!--
       This HTML file is a template.
       If you open it directly in the browser, you will see an empty page.
