@@ -2,7 +2,6 @@ import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import Nav from '../../main/Nav.js';
-import DemoEmbed from '../../main/DemoEmbed.js';
 import StudentExperiencePreview from '../../main/StudentExperiencePreview.js';
 
 const TIERS = [
@@ -558,19 +557,6 @@ export default function PricingPage({ language, toggleLanguage }) {
       <TransferPathReviewCallout isEn={isEn} />
 
       <PricingTiersSection isEn={isEn} />
-
-      <DemoEmbed
-        language={language}
-        variant="compact"
-        background="#fff"
-        eyebrow={isEn ? 'Before You Choose A Plan' : '选择方案前'}
-        headline={{ en: 'See the platform your tuition unlocks', zh: '先看清楚学费对应的平台与服务' }}
-        subline={{
-          en: '80 seconds inside the Learn Portal, parent dashboard, and transcript workflow.',
-          zh: '80 秒看完 Learn Portal、家长面板与成绩单流程。',
-        }}
-        showCtas={false}
-      />
 
       <ProofBeforePayment isEn={isEn} />
 

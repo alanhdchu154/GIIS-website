@@ -90,7 +90,7 @@ function HeroSection({ language }) {
           </p>
           <p style={{ fontSize: '13px', color: 'rgba(255,255,255,0.52)', margin: '0 0 14px' }}>
             <a href="#demo" style={{ color: 'rgba(255,255,255,0.72)', textDecoration: 'underline', textUnderlineOffset: '2px' }}>
-              {isEn ? 'Watch the 80-sec tour' : '观看 80 秒导览'}
+              {isEn ? 'Watch a sample lesson' : '试看一节课'}
             </a>
             <span style={{ margin: '0 8px' }}>·</span>
             <Link to="/trust-center" style={{ color: 'rgba(255,255,255,0.72)', textDecoration: 'underline', textUnderlineOffset: '2px' }}>

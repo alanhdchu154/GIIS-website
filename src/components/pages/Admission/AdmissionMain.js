@@ -2,7 +2,6 @@ import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import Nav from '../../main/Nav.js';
-import DemoEmbed from '../../main/DemoEmbed.js';
 import EnrollmentRoadmap from '../../main/EnrollmentRoadmap.js';
 import heroImg from '../../../img/Hero/transcript-screen.jpg';
 
@@ -78,23 +77,6 @@ export default function AdmissionMain({ language, toggleLanguage }) {
       </div>
 
       <EnrollmentRoadmap language={language} />
-
-      {/* Product walkthrough — show what your child will actually experience */}
-      <DemoEmbed
-        language={language}
-        variant="compact"
-        background="#fff"
-        eyebrow={isEn ? 'Before You Apply' : '申请之前先看看'}
-        headline={{
-          en: 'See exactly what your child will experience',
-          zh: '看清楚你的孩子每一步会经历什么',
-        }}
-        subline={{
-          en: '80 seconds inside GIIS — from picking a pathway to walking away with a US diploma.',
-          zh: '80 秒看遍 GIIS — 从选择学习路径到拿到美国高中文凭。',
-        }}
-        showCtas={false}
-      />
 
       <div style={{ background: '#f4f6fa', padding: '44px 0', fontFamily: 'Inter, sans-serif' }}>
         <div style={{ maxWidth: '900px', margin: '0 auto', padding: '0 10%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '20px', flexWrap: 'wrap' }}>

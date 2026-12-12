@@ -6,7 +6,6 @@ import HeroSection from './Homepage/HeroSection';
 import Slogan from './Homepage/Slogan';
 import Introduction from './Homepage/Introduction';
 import IsGiisForYou from './Homepage/IsGiisForYou';
-import DemoEmbed from '../../main/DemoEmbed';
 import LessonPreview from '../../main/LessonPreview';
 import EnrollmentRoadmap from '../../main/EnrollmentRoadmap';
 import StudentExperiencePreview from '../../main/StudentExperiencePreview';
@@ -335,13 +334,10 @@ function HomepageMain({ language, toggleLanguage }) {
       {/* Honest fit check — disarm the "too cheap to be real" reaction */}
       <IsGiisForYou language={language} />
 
-      {/* 80-second product walkthrough — bridge from "why us" to "what we offer" */}
-      <div id="demo" style={{ scrollMarginTop: '24px' }}>
-        <DemoEmbed language={language} variant="full" />
-      </div>
-
       {/* A real full-length lesson — proves teaching quality before they pay */}
-      <LessonPreview language={language} />
+      <div id="demo" style={{ scrollMarginTop: '24px' }}>
+        <LessonPreview language={language} />
+      </div>
 
       {/* Student-side clarity — what the first week and a normal week feel like */}
       <StudentExperiencePreview language={language} />
