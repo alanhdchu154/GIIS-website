@@ -77,7 +77,18 @@ describe('route-aware search metadata', () => {
       )
       .map(([source]) => source);
 
-    expect(handledRoutes.sort()).toEqual(declaredRoutes.sort());
+    // This legacy static document is redirected at the edge, not via React.
+    const retiredStaticRoutes = ['/demo/walkthrough.html'];
+    expect(handledRoutes.sort()).toEqual([...declaredRoutes, ...retiredStaticRoutes].sort());
+  });
+
+  test('redirects the retired walkthrough without publishing the old media', () => {
+    const publicDir = path.resolve(process.cwd(), 'public');
+    const redirects = fs.readFileSync(path.join(publicDir, '_redirects'), 'utf8');
+    expect(redirects).toMatch(/^\/demo\/walkthrough\.html\s+\/pricing\s+301!$/m);
+    for (const file of ['walkthrough.html', 'giis-demo.mp4', 'giis-demo-poster.jpg']) {
+      expect(fs.existsSync(path.join(publicDir, 'demo', file))).toBe(false);
+    }
   });
 
   test('keeps unlisted admissions downloads out of search indexes and shared caches', () => {
