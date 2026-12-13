@@ -4,116 +4,56 @@ import { Link } from 'react-router-dom';
 import Nav from '../../main/Nav.js';
 import { getUpcomingEvents, formatDate } from '../../../config/schoolCalendar';
 
-/**
- * Parent Dashboard — public preview / demo page.
- *
- * What it does:
- *   Renders the same layout the future logged-in `/parent/dashboard` will,
- *   but with hardcoded Yunfan data so any prospective parent can see exactly
- *   what they'll get after enrolling. Anchored from the Pricing page and the
- *   homepage demo section so it doubles as a sales tool.
- *
- * When real Phase 1 auth + API are built (`/parent/login` + `/parent/dashboard`),
- * keep THIS page at /parent/demo as a marketing surface — same component,
- * just pulls live data instead of the hardcoded numbers below.
- *
- * Design source: public/demo/parent-dashboard-mockup.html
- * Real student data source: server/prisma/seed.js (Yunfan Yang, 26-004)
- */
-
-// Hardcoded preview data — Yunfan Yang from seed.js
+// Purpose-built fictional data. Never copy student or guardian records into a public preview.
 const PREVIEW = {
-  parent: { name: 'Yali Yang', nameZh: '杨亚利', initials: 'YL', email: 'yali.yang@example.com' },
+  parent: { name: 'Sample Parent', nameZh: '示例家长', initials: 'SP', email: 'parent@example.com' },
   student: {
-    name: 'Yunfan Yang', nameZh: '杨芸帆',
-    initials: 'YY',
-    grade: { en: 'Grade 12', zh: '12 年级' },
-    pathway: { en: 'Engineering Science Pathway', zh: '工程科学路径' },
-    code: '26-004',
+    name: 'Sample Student', nameZh: '示例学生', initials: 'SS',
+    grade: { en: 'Grade 10', zh: '10 年级' },
+    pathway: { en: 'General Studies', zh: '通识方向' },
+    code: 'DEMO-ONLY',
   },
-  stats: {
-    creditsEarned: 22.0,
-    creditsTotal: 24,
-    gpa: 3.85,
-    inProgress: 3,
-    creditsThisWeek: 1.0,
-  },
+  stats: { creditsEarned: 9, creditsTotal: 24, gpa: 3.4, inProgress: 2, creditsThisWeek: 0.5 },
   weeklyInsights: {
-    activeDays: 4,
-    estimatedStudyHours: 4.2,
-    videoMinutes: 120,
-    modulesCompleted: 2,
-    quizAttempts: 3,
-    assignmentSubmissions: 2,
+    activeDays: 3, estimatedStudyHours: 5, videoMinutes: 75,
+    modulesCompleted: 3, quizAttempts: 2, assignmentSubmissions: 1,
   },
   courses: [
-    { dept: { en: 'Computer Science', zh: '计算机科学' }, code: 'CS', color: '#1565C0',
-      name: 'Computer Science I', meta: { en: 'Module 9 of 14 · Last activity in sample week', zh: '第 9 / 14 模块 · 示例周内最近活动' }, pct: 64,
-      pace: { en: 'Behind 1 week', zh: '落后 1 周', kind: 'behind' } },
-    { dept: { en: 'English', zh: '英语' }, code: 'E', color: '#C84B0A',
-      name: 'English IV Portfolio Writing', meta: { en: 'Module 5 of 8 · Draft feedback received', zh: '第 5 / 8 模块 · 已收到草稿反馈' }, pct: 63,
-      pace: { en: 'On Track', zh: '进度正常', kind: 'on_track' } },
-    { dept: { en: 'Economics', zh: '经济' }, code: 'EC', color: '#1B6B3A',
-      name: 'Economics', meta: { en: 'Module 6 of 12 · Midterm passed (88%)', zh: '第 6 / 12 模块 · 期中通过 88%' }, pct: 50,
-      pace: { en: 'On Track', zh: '进度正常', kind: 'on_track' } },
+    { dept: { en: 'Math', zh: '数学' }, code: 'DEMO-MATH', color: '#2b3d6d',
+      name: 'Geometry', meta: { en: 'Module 3 of 10', zh: '第 3 / 10 模块' }, pct: 30,
+      pace: { en: 'On pace', zh: '进度正常', kind: 'green' } },
+    { dept: { en: 'Science', zh: '科学' }, code: 'DEMO-SCI', color: '#32736a',
+      name: 'Environmental Science', meta: { en: 'Module 2 of 8', zh: '第 2 / 8 模块' }, pct: 25,
+      pace: { en: 'Check in', zh: '建议跟进', kind: 'gold' } },
   ],
   firstWeek: [
-    { en: 'Advisor confirms transfer-credit map', zh: '顾问确认转学分对应表' },
-    { en: 'Student starts the first active module', zh: '学生开始第一个进行中模块' },
-    { en: 'Parent sees login, pacing, and feedback location', zh: '家长看到登录、进度与反馈位置' },
-    { en: 'Advisor-approved weekly summary is visible in the dashboard', zh: '顾问审核后的每周摘要显示在家长面板' },
+    { en: 'Open a module and check its learning goals.', zh: '打开一个模块，查看学习目标。' },
+    { en: 'Try the short practice activity.', zh: '试做一项简短练习。' },
+    { en: 'Review the feedback before moving on.', zh: '进入下一模块前，先回顾反馈。' },
   ],
   careSnapshot: {
-    summary: {
-      en: 'Yunfan completed two modules, earned one credit, and stayed active on four days. Computer Science I needs attention because Module 10 is one week behind the current plan.',
-      zh: '芸帆完成了两个模块，获得 1.0 学分，并在四天内保持学习活动。Computer Science I 需要关注，因为第 10 模块比当前计划落后一周。',
-    },
-    risk: {
-      en: 'Missing-work risk flag: Computer Science I project checkpoint is due at the next weekly checkpoint.',
-      zh: '缺交风险提醒：Computer Science I 项目检查点将在下一次每周检查时到期。',
-    },
-    nextAction: {
-      en: 'Next action: submit the Module 10 planning table, then review the advisor note before the monthly check-in.',
-      zh: '下一步：提交第 10 模块规划表，并在每月 check-in 前阅读顾问留言。',
-    },
-    privacy: {
-      en: 'Parents see advisor-approved summaries only. Private internal advisor notes, staff deliberations, and operational risk details are not exposed in the parent dashboard.',
-      zh: '家长只会看到顾问审核后的摘要。内部顾问笔记、教务讨论与运营风险细节不会显示在家长面板中。',
-    },
+    summary: { en: 'The sample student finished three modules this week.', zh: '示例学生本周完成了三个模块。' },
+    risk: { en: 'One practice reflection is still open.', zh: '还有一项练习反思待完成。' },
+    nextAction: { en: 'Set aside 15 minutes for the reflection.', zh: '留出 15 分钟完成反思。' },
+    privacy: { en: 'All values on this page are fictional.', zh: '本页所有示例数据均为虚构。' },
   },
   activity: [
-    { kind: 'green', icon: '✓', when: { en: 'Sample week · Day 5', zh: '示例周 · 第 5 天' },
-      lead: { en: 'Earned 1.0 credit · ', zh: '获得 1.0 学分 · ' },
-      bold: 'Pre-Calculus',
-      tail: { en: ' final exam passed (92%)', zh: ' 期末考通过 92%' } },
-    { kind: 'feedback', icon: '📝', when: { en: 'Sample week · Day 4', zh: '示例周 · 第 4 天' },
-      lead: { en: 'Teacher feedback received on ', zh: '收到老师对 ' },
-      bold: 'Computer Science I — Module 8 assignment',
-      tail: { en: ' (95/100)', zh: ' 的反馈（95/100）' },
-      feedback: {
-        en: 'Strength: clear loop logic and readable variable names. Correction: add one edge-case test for empty input. Next action: revise the test table before Module 9.',
-        zh: '优点：循环逻辑清楚，变量命名易读。订正：补一个空输入的边界测试。下一步：进入第 9 模块前更新测试表。',
-      } },
-    { kind: 'blue', icon: '📖', when: { en: 'Sample week · Day 3', zh: '示例周 · 第 3 天' },
-      lead: { en: 'Completed ', zh: '完成 ' },
-      bold: 'Module 6',
-      tail: { en: ' of Economics', zh: ' Economics' } },
-    { kind: 'gold', icon: '★', when: { en: 'Sample week · Day 1', zh: '示例周 · 第 1 天' },
-      lead: { en: 'Passed ', zh: '通过 ' },
-      bold: 'Economics midterm',
-      tail: { en: ' with 88%', zh: '，分数 88%' } },
+    { kind: 'green', icon: '✓', when: { en: 'Day 1', zh: '第 1 天' },
+      lead: { en: 'Completed', zh: '已完成' }, bold: 'Geometry',
+      tail: { en: 'practice', zh: '练习' } },
+    { kind: 'feedback', icon: '✎', when: { en: 'Day 3', zh: '第 3 天' },
+      lead: { en: 'Received feedback in', zh: '收到反馈：' }, bold: 'Environmental Science',
+      tail: { en: 'reflection', zh: '反思' },
+      feedback: { en: 'Explain how your evidence supports your conclusion.', zh: '请说明证据如何支持你的结论。' } },
   ],
   advisorNote: {
-    en: '"Yunfan stayed consistent this week. He remains on the target graduation plan if the remaining credits are completed as scheduled. We are focusing the next check-in on essay drafts and the Engineering Science pathway final."',
-    zh: '"芸帆这周保持稳定的学习节奏。如果剩余学分按计划完成，他目前仍在目标毕业路径上。下一次 check-in 会重点看申请文书草稿与工程科学路径期末考。"',
+    en: 'Example note: review the practice feedback together before the next module.',
+    zh: '示例留言：开始下一模块前，一起回顾练习反馈。',
   },
   upcoming: [
-    { tone: 'next', tag: { en: 'Next', zh: '下一步' }, what: { en: 'Computer Science I — Module 10 due', zh: 'Computer Science I 第 10 模块截止' },
-      sub: { en: 'Next checkpoint · Project submission', zh: '下一次检查 · 项目提交' } },
-    { tone: 'plan', tag: { en: 'On plan', zh: '计划中' }, what: { en: 'Diploma eligibility', zh: '文凭达成日' },
-      sub: { en: '2 more credits needed', zh: '还差 2 学分' } },
-    { tone: 'plan', tag: { en: 'On plan', zh: '计划中' }, what: { en: 'Advisor portfolio review', zh: '顾问作品集复盘' },
-      sub: { en: 'Writing and project checkpoint', zh: '写作与项目检查点' } },
+    { tone: 'blue', tag: { en: 'Practice', zh: '练习' },
+      what: { en: 'Geometry check-in', zh: '几何学习小结' },
+      sub: { en: 'Next sample week', zh: '下一个示例周' } },
   ],
 };
 
@@ -154,8 +94,8 @@ export default function ParentDashboardDemo({ language }) {
         fontFamily: 'Inter, sans-serif',
       }}>
         {isEn
-          ? '★ SAMPLE PREVIEW — Demo data only. Live parent dashboards use the linked student’s actual enrollments, activity, and teacher feedback.'
-          : '★ 示例预览 — 下方仅为展示数据。正式家长面板会使用绑定学生的真实课程、学习活动与教师反馈。'}
+          ? '★ SAMPLE PREVIEW — All example data is fictional. Live parent dashboards use the linked student’s actual enrollments, activity, and teacher feedback.'
+          : '★ 示例预览 — 下方示例数据均为虚构。正式家长面板会使用绑定学生的真实课程、学习活动与教师反馈。'}
       </div>
 
       <div style={{
@@ -470,7 +410,7 @@ export default function ParentDashboardDemo({ language }) {
               <div style={{ ...sideCard, background: '#f0f4ff', borderColor: '#c5d0f0' }}>
                 <Eyebrow en="Weekly Parent Summary" zh="每周家长摘要" isEn={isEn} />
                 <p style={{ fontSize: '13px', lineHeight: 1.55, margin: '0 0 8px' }}>
-                  {isEn ? <>You're subscribed to advisor-reviewed Sunday summaries at <b>{p.parent.email}</b>.</> : <>每周日定时收到顾问审核后的摘要邮件至 <b>{p.parent.email}</b>。</>}
+                  {isEn ? <>Example recipient for an advisor-reviewed Sunday summary: <b>{p.parent.email}</b>.</> : <>顾问审核后每周日摘要的示例收件地址： <b>{p.parent.email}</b>。</>}
                 </p>
                 <p style={{ fontSize: '12px', color: '#5c6578', margin: 0 }}>
                   {isEn ? 'Includes progress, missing-work flags, and one next action · Sample weekly digest' : '包含进度、缺交提醒与一个下一步 · 每周摘要示例'}
@@ -522,8 +462,8 @@ export default function ParentDashboardDemo({ language }) {
           {/* Foot note */}
           <p style={{ marginTop: '32px', textAlign: 'center', fontSize: '12px', color: '#888' }}>
             {isEn
-              ? 'GIIS Parent Portal · preview with sample data based on Class of 2026 alumnus Yunfan Yang'
-              : 'GIIS 家长门户 · 预览，示例数据基于 2026 届毕业生杨芸帆'}
+              ? 'GIIS Parent Portal · fictional example only'
+              : 'GIIS 家长门户 · 仅供虚构示范'}
           </p>
         </div>
       </div>

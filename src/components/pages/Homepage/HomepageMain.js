@@ -168,15 +168,14 @@ function ParentDecisionStrip({ language }) {
 function WeeklyReportPreview({ language }) {
   const isEn = language !== 'zh';
   const metrics = [
-    { label: isEn ? 'Credits Earned' : '已获学分', value: '22.0 / 24' },
-    { label: 'GPA (UW)', value: '3.85' },
-    { label: isEn ? 'Total-credit progress' : '总学分进度', value: '92%' },
-    { label: isEn ? 'Completed' : '已完成', value: isEn ? '18 courses' : '18 门课程' },
+    { label: isEn ? 'Credits Earned' : '已获学分', value: '9 / 24' },
+    { label: 'GPA (UW)', value: '3.40' },
+    { label: isEn ? 'Total-credit progress' : '总学分进度', value: '38%' },
+    { label: isEn ? 'Completed' : '已完成', value: isEn ? '7 courses' : '7 门课程' },
   ];
   const courses = [
-    { name: 'Digital Literacy', progress: '9 / 14', pct: 64, color: '#1565c0' },
-    { name: 'Calculus', progress: '11 / 14', pct: 79, color: '#4527a0' },
-    { name: 'Economics Seminar', progress: '6 / 12', pct: 50, color: '#1b6b3a' },
+    { name: isEn ? 'Geometry' : '几何', progress: '3 / 10', pct: 30, color: '#1565c0' },
+    { name: isEn ? 'Environmental Science' : '环境科学', progress: '2 / 8', pct: 25, color: '#1b6b3a' },
   ];
 
   return (
@@ -224,7 +223,7 @@ function WeeklyReportPreview({ language }) {
               {isEn ? 'Weekly Update' : '每周进度报告'}
             </p>
             <h3 style={{ color: '#fff', fontSize: 22, lineHeight: 1.2, fontWeight: 800, margin: 0, letterSpacing: 0 }}>
-              {isEn ? "Yunfan's progress" : '杨芸帆本周进度'}
+              {isEn ? 'Sample Student: Weekly Progress' : '示例学生本周进度'}
             </h3>
           </div>
 
@@ -262,16 +261,16 @@ function WeeklyReportPreview({ language }) {
             <div style={{ borderTop: '1px solid #e8ecf5', paddingTop: 18 }}>
               <p style={{ color: '#4f5868', fontSize: 14, lineHeight: 1.6, margin: '0 0 14px' }}>
                 {isEn
-                  ? 'Advisor note: Yunfan stayed consistent this week and is on track for June graduation.'
-                  : '顾问留言：芸帆这周保持稳定节奏，按计划在 6 月毕业。'}
+                  ? 'Example advisor note: Review the geometry practice before starting the next module.'
+                  : '示例顾问留言：开始下一模块前，先复习几何练习。'}
               </p>
               <span style={{ display: 'inline-block', background: '#2b3d6d', color: '#fff', borderRadius: 8, padding: '11px 18px', fontSize: 13, fontWeight: 800 }}>
                 {isEn ? 'View full dashboard →' : '查看完整家长面板 →'}
               </span>
               <p style={{ color: '#9aa0ad', fontSize: 12, margin: '13px 0 0' }}>
                 {isEn
-                  ? 'Sample email preview. Actual reports are generated from student records.'
-                  : '示例邮件预览。真实报告会从学生记录自动生成。'}
+                  ? 'Fictional sample email. No student records are used in this example.'
+                  : '虚构示例邮件。本示例不使用真实学生记录。'}
               </p>
             </div>
           </div>

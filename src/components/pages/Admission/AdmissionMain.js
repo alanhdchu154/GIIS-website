@@ -3,7 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import Nav from '../../main/Nav.js';
 import EnrollmentRoadmap from '../../main/EnrollmentRoadmap.js';
-import heroImg from '../../../img/Hero/transcript-screen.jpg';
+import heroImg from '../../../img/Hero/transcript-illustration.svg';
 
 const SCHOOL_PHONE = '+1 (813) 501-5756';
 const SCHOOL_EMAIL = 'admissions@genesisideas.school';

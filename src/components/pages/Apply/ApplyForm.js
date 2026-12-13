@@ -544,7 +544,7 @@ export default function ApplyForm({ language }) {
               />
 
             <Field label={T('Student Full Name', '学生姓名')} err={errors.studentName} required>
-              <input type="text" value={form.studentName} onChange={set('studentName')} required placeholder={T('e.g. Yunfan Yang', '例：杨芸帆')} style={inputStyle(errors.studentName)} />
+              <input type="text" value={form.studentName} onChange={set('studentName')} required placeholder={T('Enter student full name', '请输入学生全名')} style={inputStyle(errors.studentName)} />
             </Field>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 16 }}>

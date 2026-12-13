@@ -6,8 +6,8 @@ import EnrollmentRoadmap from '../../main/EnrollmentRoadmap.js';
 import StudentExperiencePreview from '../../main/StudentExperiencePreview.js';
 import dashboardScreen from '../../../img/Hero/dashboard-screen.jpg';
 import moduleScreen from '../../../img/Hero/module-screen.jpg';
-import transcriptScreen from '../../../img/Hero/transcript-screen.jpg';
-import diplomaScreen from '../../../img/Hero/diploma-screen.jpg';
+import transcriptScreen from '../../../img/Hero/transcript-illustration.svg';
+import diplomaScreen from '../../../img/Hero/diploma-illustration.svg';
 
 const TRUST_STEPS = [
   {

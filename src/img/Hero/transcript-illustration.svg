@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-label="Transcript preview, fictional illustration">
+  <defs><linearGradient id="bg" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#182541"/><stop offset="1" stop-color="#446183"/></linearGradient></defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <circle cx="1070" cy="60" r="220" fill="#fff" opacity=".05"/>
+  <circle cx="45" cy="710" r="170" fill="#fff" opacity=".05"/>
+  <rect x="242" y="177" width="740" height="420" rx="24" fill="#10203c" opacity=".24"/>
+  <rect x="230" y="163" width="740" height="420" rx="24" fill="#fdfefe"/>
+  <text x="600" y="247" text-anchor="middle" fill="#213554" font-family="system-ui, sans-serif" font-size="37" font-weight="700">Transcript preview · 成绩单示意</text>
+  <text x="600" y="302" text-anchor="middle" fill="#536680" font-family="system-ui, sans-serif" font-size="24">Courses  ·  Credits  ·  Progress</text>
+  <rect x="270" y="341" width="460" height="12" rx="6" fill="#dce4ef"/><rect x="270" y="369" width="540" height="12" rx="6" fill="#dce4ef"/><rect x="270" y="397" width="385" height="12" rx="6" fill="#dce4ef"/>
+  <rect x="370" y="472" width="460" height="59" rx="29" fill="#e8eef7"/>
+  <text x="600" y="510" text-anchor="middle" fill="#253e61" font-family="system-ui, sans-serif" font-size="24" font-weight="650">FICTIONAL SAMPLE · 虚构示意</text>
+</svg>
