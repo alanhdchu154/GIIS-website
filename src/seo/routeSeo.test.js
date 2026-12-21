@@ -34,13 +34,19 @@ describe('route-aware search metadata', () => {
     const sitemap = fs.readFileSync(path.join(publicDir, 'sitemap.xml'), 'utf8');
     const redirects = fs.readFileSync(path.join(publicDir, '_redirects'), 'utf8');
 
+    // Compare both ways so a stale alias, private URL or duplicate also fails CI.
+    const locations = [...sitemap.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/g)]
+      .map((match) => match[1]);
+    const canonicals = INDEXABLE_PATHS.map((route) => getRouteSeo(route).canonicalUrl);
+    expect(locations.sort()).toEqual([...new Set(canonicals)].sort());
+
+    const rules = redirects.split('\n')
+      .map((line) => line.trim())
+      .filter((line) => line && !line.startsWith('#'))
+      .map((line) => line.split(/\s+/));
     for (const route of INDEXABLE_PATHS) {
-      const canonical = `https://genesisideas.school${route}`;
-      expect(sitemap).toContain(`<loc>${canonical}</loc>`);
-      const escapedRoute = route.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      expect(redirects).toMatch(
-        new RegExp(`^${escapedRoute}\\s+/index\\.html\\s+200$`, 'm')
-      );
+      const matches = rules.filter(([source]) => normalizePathname(source) === route);
+      expect(matches).toEqual([[route, '/index.html', '200']]);
     }
     expect(redirects).not.toContain('/*    /index.html   200');
     expect(redirects).toMatch(/^\/\*\s+\/404\.html\s+404$/m);
