@@ -12,3 +12,39 @@
 /admissions-materials/*
   X-Robots-Tag: noindex, nofollow, noarchive
   Cache-Control: private, no-store
+
+# Private app routes must be crawlable for search engines to see noindex.
+/login
+  X-Robots-Tag: noindex, nofollow, noarchive
+/reset-password
+  X-Robots-Tag: noindex, nofollow, noarchive
+/transcript
+  X-Robots-Tag: noindex, nofollow, noarchive
+/profile
+  X-Robots-Tag: noindex, nofollow, noarchive
+/welcome
+  X-Robots-Tag: noindex, nofollow, noarchive
+/learn
+  X-Robots-Tag: noindex, nofollow, noarchive
+/learn/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+/admin
+  X-Robots-Tag: noindex, nofollow, noarchive
+/admin/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+/parent/login
+  X-Robots-Tag: noindex, nofollow, noarchive
+/parent/dashboard
+  X-Robots-Tag: noindex, nofollow, noarchive
+/parent/transcript
+  X-Robots-Tag: noindex, nofollow, noarchive
+/diploma/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+/application/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+/verify/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+/enrollment-verification
+  X-Robots-Tag: noindex, nofollow, noarchive
+/placement/*
+  X-Robots-Tag: noindex, nofollow, noarchive

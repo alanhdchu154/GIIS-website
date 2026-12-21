@@ -1,0 +1,182 @@
+{
+  "/": {
+    "title": "Genesis of Ideas International School",
+    "description": "Explore a Florida-registered online private high school. Compare eight academic pathways, view sample lessons and learn how families can follow progress.",
+    "zh": "艾迪尔国际学校是佛罗里达州注册的在线私立高中。了解八条学习路径、课程示例和家长查看进度的方式。",
+    "links": ["/academics", "/lessons", "/pathways", "/admission", "/pricing", "/trust-center", "/discovery", "/about"]
+  },
+  "/discovery": {
+    "title": "Learning at GIIS",
+    "description": "Explore the school’s approach to online study, its learning community and the connection between coursework and academic planning.",
+    "zh": "了解学校的在线学习方式、学习社区与课程规划。",
+    "links": ["/about", "/school-profile", "/academics", "/support"]
+  },
+  "/academics": {
+    "title": "High School Courses and Graduation Requirements",
+    "description": "Browse the GIIS course catalog, core subjects and electives. Compare academic pathways and see how courses fit into the 24-credit graduation framework.",
+    "zh": "查询高中课程目录、核心科目和选修课，了解课程与 24 学分毕业框架的关系。",
+    "links": ["/lessons", "/pathways", "/assessment-proof", "/calendar", "/handbook"]
+  },
+  "/lessons": {
+    "title": "High School Lesson Library",
+    "description": "Browse lesson videos by subject and course. Preview how Algebra I introduces equations, then explore lessons in science, English and other subjects.",
+    "zh": "按学科和课程查找教学视频，试看代数方程、科学与英语等课程。",
+    "links": ["/academics", "/assessment-proof", "/pathways/math"]
+  },
+  "/admission": {
+    "title": "High School Admission Requirements",
+    "description": "New students can start with their school information and recent reports. Transfer students should also prepare transcripts and any course descriptions needed for review.",
+    "zh": "新生可先准备在读学校资料和近期成绩报告。转学生还需准备原校成绩单，必要时提供课程说明，供学分审核。",
+    "links": ["/transfer-students", "/school-profile", "/pricing", "/refund-policy", "/apply"]
+  },
+  "/support": {
+    "title": "Student Support and Family Resources",
+    "description": "Learn how course planning, assignment feedback and parent progress information fit into the different GIIS support options.",
+    "zh": "了解不同支持方案中的选课规划、作业反馈和家长进度信息。",
+    "links": ["/parent/demo", "/handbook", "/pricing", "/consultation"]
+  },
+  "/calendar": {
+    "title": "Academic Calendar",
+    "description": "Find GIIS school-year dates, term boundaries, winter and summer recesses and graduation dates in the academic calendar.",
+    "zh": "查看学年、学期起止、寒暑假及毕业日期。",
+    "links": ["/academics", "/handbook"]
+  },
+  "/pathways": {
+    "title": "Eight High School Academic Pathways",
+    "description": "Compare four-year elective sequences in science, business, social science and the arts. Explore the courses and projects for each area of interest.",
+    "zh": "比较八条四年制高中选修路径，查看不同方向的课程安排与项目。",
+    "links": ["/pathways/psychology", "/pathways/cs", "/pathways/business", "/pathways/economics", "/pathways/engineering", "/pathways/math", "/pathways/communications", "/pathways/arts", "/graduates"]
+  },
+  "/pathways/psychology": {
+    "title": "Psychology and Behavioral Science Pathway",
+    "description": "Follow a four-year sequence from human development and social psychology to statistics, experimental design and a psychology capstone.",
+    "zh": "从人类发展与社会心理学出发，结合统计、实验设计和心理学毕业专题，了解四年的选课顺序。",
+    "links": ["/pathways", "/academics", "/graduates"]
+  },
+  "/pathways/cs": {
+    "title": "Computer Science and Engineering Pathway",
+    "description": "See how Python programming, coding labs and machine learning foundations build toward a high school project portfolio over four years.",
+    "zh": "了解从 Python 编程、实验到机器学习基础的课程安排，以及如何逐步积累项目作品。",
+    "links": ["/pathways", "/pathways/math", "/pathways/engineering"]
+  },
+  "/pathways/business": {
+    "title": "Business and Marketing Pathway",
+    "description": "Explore how business models, consumer behavior and market research inform a marketing plan. View the four-year course sequence and project examples.",
+    "zh": "查看四年商业与营销课程，了解学生如何利用商业模式、消费者行为与市场调研制定营销计划。",
+    "links": ["/pathways", "/pathways/economics", "/pathways/communications"]
+  },
+  "/pathways/economics": {
+    "title": "Economics and Finance Pathway",
+    "description": "Compare microeconomics, macroeconomics and financial analysis courses, and see where economic research fits into the four-year plan.",
+    "zh": "了解微观经济、宏观经济、金融分析与经济研究在四年课程中的安排。",
+    "links": ["/pathways", "/pathways/business", "/pathways/math"]
+  },
+  "/pathways/engineering": {
+    "title": "Engineering Science Pathway",
+    "description": "Explore a sequence from physics and design principles to thermodynamics and structural analysis, with projects for an engineering portfolio.",
+    "zh": "查看从物理与设计原理到热力学、结构分析的学习顺序及工程作品项目。",
+    "links": ["/pathways", "/pathways/cs", "/pathways/math"]
+  },
+  "/pathways/math": {
+    "title": "Mathematics and Data Science Pathway",
+    "description": "See how mathematical proof and discrete mathematics lead into statistics, linear algebra and data analysis with Python across four years of high school.",
+    "zh": "从数学证明和离散数学出发，逐步学习统计、线性代数和 Python 数据分析，查看高中四年的选课安排。",
+    "links": ["/pathways", "/lessons", "/pathways/cs"]
+  },
+  "/pathways/communications": {
+    "title": "Communications and Media Pathway",
+    "description": "Explore how students move from writing and rhetoric to media analysis and digital storytelling. See the courses behind a high school media portfolio.",
+    "zh": "了解从写作与修辞到媒体分析和数字叙事的课程安排，以及如何积累媒体作品。",
+    "links": ["/pathways", "/pathways/arts", "/pathways/business"]
+  },
+  "/pathways/arts": {
+    "title": "Arts and Design Pathway",
+    "description": "Explore visual fundamentals, art history and digital design. See how studio work and written reflections contribute to a creative portfolio.",
+    "zh": "了解视觉基础、艺术史与数字设计，查看创作实践与书面反思如何组成作品集。",
+    "links": ["/pathways", "/pathways/communications", "/academics"]
+  },
+  "/school-profile": {
+    "title": "School Profile",
+    "description": "Review the school profile for Genesis of Ideas International School, including registration, grading, graduation requirements and the academic calendar.",
+    "zh": "查阅学校注册信息、评分方式、毕业要求与学年安排。",
+    "links": ["/trust-center", "/calendar", "/handbook"]
+  },
+  "/about": {
+    "title": "About GIIS and School Leadership",
+    "description": "Meet the leadership of Genesis of Ideas International School and learn about the school’s mission and approach to online high school education.",
+    "zh": "认识艾迪尔国际学校的管理团队，了解办学理念及在线高中教育方式。",
+    "links": ["/discovery", "/school-profile", "/trust-center"]
+  },
+  "/handbook": {
+    "title": "Student and Family Handbook",
+    "description": "Read GIIS policies on assessment, academic integrity, technology use, student conduct and appeals.",
+    "zh": "查阅评量、学术诚信、技术使用、学生行为与申诉等学校规定。",
+    "links": ["/calendar", "/privacy", "/terms", "/support"]
+  },
+  "/pricing": {
+    "title": "High School Tuition and Plans",
+    "description": "Compare tuition, billing periods and support levels for the GIIS high school program. Review the payment process and refund terms before deciding.",
+    "zh": "比较高中课程的学费、计费周期和支持方案，付款前了解审核流程及退款条款。",
+    "links": ["/refund-policy", "/admission", "/transfer-students", "/trust-center"]
+  },
+  "/transfer-students": {
+    "title": "Transfer Students and Credit Review",
+    "description": "Find out which records to prepare for a transfer review and how prior coursework is compared with GIIS graduation requirements. Credit decisions require review.",
+    "zh": "了解转学所需材料、原校课程与毕业要求的对照方式。转入学分须经审核。",
+    "links": ["/admission", "/academics", "/school-profile"]
+  },
+  "/trust-center": {
+    "title": "School Registration and Family Trust Center",
+    "description": "Check GIIS registration details, academic records, parent visibility and the role of software and human review in school decisions.",
+    "zh": "核对学校注册、学业记录与家长可见信息，了解软件与人工审核的职责范围。",
+    "links": ["/school-profile", "/assessment-proof", "/parent/demo", "/privacy"]
+  },
+  "/consultation": {
+    "title": "High School Consultation Guide",
+    "description": "Prepare questions about grade placement, previous school records and possible starting dates before discussing your family’s education plans.",
+    "zh": "了解咨询前可准备的年级、原校记录和计划入学时间等资料。",
+    "links": ["/admission", "/transfer-students", "/privacy"]
+  },
+  "/graduates": {
+    "title": "Graduate Course Paths",
+    "description": "Explore how core subjects and electives combine from ninth grade through senior projects. Individual course histories do not predict admission outcomes.",
+    "zh": "了解从九年级到毕业专题的核心课与选修课搭配。个人经历不能预测其他学生的录取结果。",
+    "links": ["/pathways", "/academics", "/school-profile"]
+  },
+  "/assessment-proof": {
+    "title": "Sample Assignments and Assessments",
+    "description": "Examine examples of assignments, rubrics, quizzes and exams to see how GIIS courses assess student work.",
+    "zh": "通过作业、评分标准、测验及考试样例了解课程如何评量学生的学习成果。",
+    "links": ["/lessons", "/academics", "/parent/demo"]
+  },
+  "/refund-policy": {
+    "title": "Tuition Refund Policy",
+    "description": "Read how families can request a full tuition refund in writing within 30 calendar days of the first recorded payment and how refunds affect portal access.",
+    "zh": "了解如何在首笔付款记录后的 30 个自然日内书面申请全额学费退款，以及退款对账户权限的影响。",
+    "links": ["/pricing", "/admission", "/terms"]
+  },
+  "/parent/demo": {
+    "title": "Parent Dashboard Preview",
+    "description": "Use a fictional student example to see how credits, grades, recent activity and progress appear on the GIIS parent dashboard.",
+    "zh": "通过虚构学生示例，查看家长面板如何展示学分、成绩、近期活动和进度。",
+    "links": ["/support", "/assessment-proof", "/trust-center"]
+  },
+  "/apply": {
+    "title": "High School Application Guide",
+    "description": "Review what families need for a GIIS application. Submitting an application does not guarantee admission or transfer credit.",
+    "zh": "了解申请材料和审核流程。提交申请不代表已经录取或确认转入学分。",
+    "links": ["/admission", "/transfer-students", "/privacy"]
+  },
+  "/privacy": {
+    "title": "Privacy Policy",
+    "description": "Read how GIIS handles information collected through the school website, application process and student portal.",
+    "zh": "了解学校如何处理网站、申请流程及学生平台收集的信息。",
+    "links": ["/terms", "/trust-center"]
+  },
+  "/terms": {
+    "title": "Terms of Use",
+    "description": "Review the terms governing use of the GIIS website, school resources and student portal.",
+    "zh": "查阅使用学校网站、教学资源及学生平台的相关条款。",
+    "links": ["/privacy", "/handbook"]
+  }
+}

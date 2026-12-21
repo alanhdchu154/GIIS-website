@@ -591,8 +591,11 @@ const checks = [
     id: 'parent-journey-acceptance-gate',
     file: 'tools/ops-quality/audit_parent_journey_acceptance.js',
     ok: /Florida-registered private school/.test(files.parentJourneyAcceptance) &&
-      /Transfer Family Default/.test(files.parentJourneyAcceptance) &&
-      /Parents see advisor-approved summaries only/.test(files.parentJourneyAcceptance) &&
+      /Family chooses the support level/.test(files.parentJourneyAcceptance) &&
+      /Guided does not include weekly 1:1 subject tutoring/.test(files.parentJourneyAcceptance) &&
+      /Advisor-Reviewed Weekly Summary/.test(files.parentJourneyAcceptance) &&
+      /All example data is fictional/.test(files.parentJourneyAcceptance) &&
+      /One practice reflection is still open/.test(files.parentJourneyAcceptance) &&
       /official transcripts or verifiable school records/.test(files.parentJourneyAcceptance) &&
       /audit:parent-journey/.test(files.packageJson),
     message: 'Admissions must have a browser gate for the parent pre-payment decision journey.',
