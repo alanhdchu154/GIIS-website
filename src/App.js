@@ -198,6 +198,7 @@ function App() {
          <Route path="/admin/enrollment-verification/:studentId" element={<EnrollmentVerificationPage language={language} toggleLanguage={toggleLanguage} />} />
          <Route path="/pricing" element={<PricingPage language={language} toggleLanguage={toggleLanguage} />} />
          <Route path="/transfer-students" element={<TransferStudentsPage language={language} toggleLanguage={toggleLanguage} />} />
+         <Route path="/credit-recovery" element={<TransferStudentsPage recovery language={language} toggleLanguage={toggleLanguage} />} />
          <Route path="/trust-center" element={<TrustCenterPage language={language} toggleLanguage={toggleLanguage} />} />
          <Route path="/consultation" element={<ConsultationPage language={language} toggleLanguage={toggleLanguage} />} />
          <Route path="/graduates" element={<GraduateStoriesPage language={language} toggleLanguage={toggleLanguage} />} />

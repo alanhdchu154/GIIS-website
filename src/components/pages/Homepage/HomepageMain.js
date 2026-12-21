@@ -330,6 +330,16 @@ function HomepageMain({ language, toggleLanguage }) {
         <Introduction language={language} />
       </div>
 
+      <nav aria-label={isEn ? 'Family credit guides' : '家庭学分指南'}
+        style={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', columnGap: 28, padding: '16px 6%', background: '#f4f6fb' }}>
+        <Link to="/transfer-students" style={{ color: '#2b3d6d', padding: '12px 0', fontWeight: 700 }}>
+          {isEn ? 'Changing high schools? Check which credits transfer →' : '准备转学？看看原有学分如何认定 →'}
+        </Link>
+        <Link to="/credit-recovery" style={{ color: '#2b3d6d', padding: '12px 0', fontWeight: 700 }}>
+          {isEn ? 'Missing one credit? Check retake options →' : '只缺一门课？了解补修选择 →'}
+        </Link>
+      </nav>
+
       {/* Honest fit check — disarm the "too cheap to be real" reaction */}
       <IsGiisForYou language={language} />
 

@@ -139,6 +139,11 @@ export default function AdmissionMain({ language, toggleLanguage }) {
         </div>
       </div>
 
+      <p style={{ margin: 0, padding: '20px 6%', textAlign: 'center', background: '#f7f9fc' }}>
+        {isEn ? 'Staying at your current high school? ' : '想留在原校，只补一门课？'}
+        <Link to="/credit-recovery">{isEn ? 'Check which retakes your school will accept.' : '先确认学校认可的补修方式。'}</Link>
+      </p>
+
       {/* Requirements */}
       <div style={{ background: '#fff', padding: '80px 0' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '0 10%', fontFamily: 'Inter, sans-serif' }}>

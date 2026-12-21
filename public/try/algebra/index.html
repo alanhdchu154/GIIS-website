@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<link rel="icon" href="data:,">
+<title>GIIS Learning · 英文应用题试学</title>
+<style>
+:root{--navy:#15274e;--blue:#2b3d6d;--ink:#18233b;--muted:#535f74;--gold:#e6bd5a;--line:#d6dfeb;--green:#17604d}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f9fc;color:var(--ink);font:16px/1.65 "Noto Sans TC","Noto Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+h1,h2,h3,p{margin:0 0 14px}h1,h2,h3{color:var(--navy);line-height:1.35;text-wrap:balance}h1{font-size:clamp(29px,3.7vw,46px)}h2{font-size:clamp(21px,2.4vw,28px)}h3{font-size:18px}
+header,footer,.row,.actions,.brand{display:flex;justify-content:space-between;align-items:center;gap:14px}
+header,main,footer{width:min(calc(100% - 44px),1020px);margin:auto}
+header{padding:22px 0;border-bottom:1px solid var(--line)}
+.brand{font-size:20px;line-height:1;color:var(--navy);gap:9px}.brand strong{font-size:24px;font-family:Georgia,serif}.brand svg{width:32px}
+button{font:inherit;line-height:1.4;cursor:pointer;border:1px solid var(--line);border-radius:8px;background:white;color:var(--blue);padding:12px 18px;min-height:46px;font-weight:650;transition:background .15s,border-color .15s}
+button:focus-visible,summary:focus-visible{outline:3px solid #b16a10;outline-offset:3px}
+button:hover{background:#f0f5ff;border-color:var(--blue)}button[disabled]{opacity:.48;cursor:default}
+.primary{color:white;border-color:var(--blue);background:var(--blue)}.primary:hover{background:var(--navy)}
+.plain{border:0;background:transparent;padding:10px;text-decoration:underline;text-underline-offset:4px}
+#lang{font-size:15px;padding:7px 15px;min-height:42px}
+.hero,.split{display:grid;grid-template-columns:1.07fr 1fr;align-items:center;gap:46px;margin:45px 0}
+.hero p{font-size:18px;color:var(--muted);max-width:36em}
+small,.fine,footer{font-size:14px;color:var(--muted)}.fine{margin:12px 0 0}
+.kicker{font-size:13px;font-weight:750;letter-spacing:.09em;text-transform:uppercase;color:var(--blue);display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.kicker:before{content:"";width:28px;height:3px;background:#ca972c}
+.ticket{background:var(--navy);color:white;border-radius:8px;overflow:hidden;border:1px solid #203665;box-shadow:0 12px 26px #10234a13}
+.ticket svg{display:block;width:100%}.ticket .receipt{padding:19px 24px 22px;border-top:2px dashed #a3b1cf}
+.receipt .row{font-size:13px;color:#ffe19b;letter-spacing:.11em;font-weight:650}
+.ticket p{color:white;font:21px/1.5 Georgia,serif;margin:10px 0 0}.ticket strong{color:#ffdf91;font-weight:500}
+.parts{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;border-top:1px solid var(--line);padding:26px 0 12px}
+.part span{font-size:13px;color:#805709;font-weight:700}.part h3{margin:6px 0}.part p{font-size:15px;color:var(--muted)}
+.actions{justify-content:flex-start;flex-wrap:wrap;gap:10px;margin-top:20px}
+footer{border-top:1px solid var(--line);padding:18px 0 32px;align-items:flex-start;margin-top:32px}
+footer span:last-child{max-width:58%;text-align:right}
+main:focus{outline:none}.sheet{max-width:760px;margin:32px auto}.paper{background:white;padding:clamp(18px,4vw,35px);border:1px solid var(--line);border-radius:8px;margin:16px 0}
+.progress{display:flex;gap:6px;margin:15px 0 24px}.progress i{height:5px;flex:1;background:#dce3f0;border-radius:6px}.progress .current{background:#c59329}.progress .done{background:#314879}
+.passage{font:clamp(19px,2.1vw,24px)/1.48 Georgia,serif;background:#f0f4fb;padding:16px 20px;border-left:4px solid var(--blue);margin:0 0 20px}
+.choices{display:grid;gap:12px}.option{display:flex;gap:14px;text-align:left;align-items:center;min-width:0}
+.option b{flex:0 0 31px;line-height:31px;text-align:center;background:#edf2fa;border-radius:50%;font-size:14px}
+.option[aria-pressed=true]{border-color:#2b3d6d;box-shadow:inset 0 0 0 1px #2b3d6d;background:#f3f7fd}
+.option[aria-pressed=true] b{background:var(--blue);color:white}
+.note{padding:16px 20px;background:#fff6dd;border-left:4px solid #c9972f;margin:16px 0}
+.ok{background:#e7f5ef;border-left-color:var(--green)}.note p:last-child,.paper p:last-child{margin-bottom:0}
+.result{font-size:19px;font-weight:700;color:var(--blue);margin-bottom:16px}
+.evidence{display:grid;grid-template-columns:1.2fr 1fr 1fr;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:13px 0}
+.evidence.top{color:var(--muted);font-size:14px}.yes{color:#12604a;font-weight:700}.no{color:#854a0b}
+summary{cursor:pointer;color:var(--blue);font-weight:650;padding:12px 0}details+details{border-top:1px solid var(--line)}
+ul,ol{padding-left:1.32em}li{margin:7px 0}.notice{margin:15px 0 0;color:var(--muted)}
+@media(max-width:760px){header,main,footer{width:calc(100% - 32px)}header{padding:14px 0}.brand{font-size:17px}.brand strong{font-size:21px}.hero,.split{grid-template-columns:1fr;gap:24px;margin:26px 0}.hero p{font-size:16px}.parts{grid-template-columns:1fr;gap:10px}.part p{margin-bottom:4px}.ticket p{font-size:19px}.ticket .receipt{padding:14px 17px}footer{display:block;margin-top:22px}footer span{display:block!important;text-align:left!important;max-width:none!important}.sheet{margin:20px 0}.passage{padding:11px 14px}.actions{align-items:stretch}.actions button{flex-grow:1}.evidence{font-size:14px;grid-template-columns:1fr .9fr .9fr}.row{flex-wrap:wrap;gap:4px}.option{padding:12px}.paper{padding:17px}.kicker{font-size:12px}.note{padding:13px}}
+@media print{body{background:white;font-size:11pt}header,main,footer{width:100%}button,.actions,.noprint,details:not([open]){display:none!important}header,footer{padding:8px 0}h1{font-size:22pt}h2{font-size:16pt}.paper{padding:12px 0;border:0}.sheet{margin:12px 0}.note,.evidence,li{break-inside:avoid}.note{padding:8px}.ticket{box-shadow:none}footer{margin-top:10px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 36 30" aria-hidden="true"><path fill="#2b3d6d" d="M1 3Q10 2 17 8V28Q10 22 1 23ZM35 3Q26 2 19 8V28Q26 22 35 23Z"/><path stroke="#ebc368" stroke-width="2" fill="none" d="M4 8Q10 8 14 11M32 8Q26 8 22 11M4 13Q10 13 14 16M32 13Q26 13 22 16"/></svg><strong>GIIS</strong> Learning</div><button id="lang" type="button">English</button></header>
+<main id="app" tabindex="-1"></main>
+<footer><span id="scope"></span><span id="privacy"></span></footer>
+<template id="ticket">
+<div class="ticket" lang="en">
+<svg viewBox="0 0 500 232" role="img" aria-label="Bicycle by a riverside rental shop">
+<rect width="500" height="232" fill="#dbeaf2"/><circle cx="370" cy="66" r="41" fill="#ffe1a0"/>
+<path fill="#acc8da" d="M0 121Q64 66 116 112T219 99T321 101T451 75L500 53V164H0Z"/>
+<path d="M0 109L47 91V60H72V92H96V70L111 60L126 70V121H0M384 123V83H413V53H426V37H429V53H442V80H454V44H477V89H500V128Z" fill="#8facbf"/>
+<path fill="#86adbf" d="M0 122H500V188H0Z"/><path d="M0 144H106M34 159H161M338 139H409M366 155H486M183 145H249" fill="none" stroke="#cae5e8" stroke-width="3" stroke-linecap="round"/>
+<path fill="#457477" d="M0 109Q16 84 35 100Q57 66 83 105Q101 91 108 110L136 116V124H0ZM366 120Q383 92 405 109Q419 79 446 103Q471 74 500 97V124H366Z"/>
+<path fill="#315f62" d="M0 31Q15 1 43 14Q82 -10 107 33Q103 52 82 56Q69 85 31 74Q0 72 0 62ZM500 14Q474 13 461 40Q463 59 479 61L500 57Z"/>
+<path stroke="#31495c" stroke-width="6" d="M39 43L50 172M44 85L73 47M46 93L19 64"/>
+<path fill="#f2deba" d="M0 176H500V232H0Z"/><path stroke="#d5ba98" stroke-width="3" d="M0 182H500M28 206H96M410 215H467M73 192H115"/>
+<ellipse cx="246" cy="208" rx="135" ry="8" fill="#c1b79f"/>
+<g fill="none" stroke="#192f4d" stroke-width="7"><circle cx="165" cy="161" r="45"/><circle cx="326" cy="161" r="45"/></g>
+<g fill="none" stroke="#fff8e4" stroke-width="1.7"><path id="spokes" d="M124 161H206M165 120V202M136 132L194 190M194 132L136 190M285 161H367M326 120V202M297 132L355 190M355 132L297 190"/></g>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path stroke="#ba542c" stroke-width="8" d="M165 161L207 102L230 162ZM207 102L295 96L230 162M326 161L295 96L287 73"/>
+<path stroke="#17304d" stroke-width="5" d="M207 102L200 81M289 75L302 63H323M230 162L240 180H252"/><path stroke="#17304d" stroke-width="9" d="M183 79H214M310 63H325"/>
+<circle cx="230" cy="162" r="10" fill="#f6f2dc" stroke="#17304d" stroke-width="4"/><path d="M112 106H189L165 161" stroke="#17304d" stroke-width="4"/>
+<path d="M310 79H361L355 103H320Z" fill="#e3a947" stroke="#956425" stroke-width="3"/><path stroke="#795321" stroke-width="2" d="M318 87H357M321 95H355M326 81L330 102M341 80L340 102"/>
+</g></svg>
+<div class="receipt"><div class="row"><span>RIVERSIDE BIKES</span><span>№ 001</span></div><p>A bike costs <strong>$5 to unlock</strong> plus <strong>$3 per hour</strong>. Mia rides for 4 hours.</p></div>
+</div></template>
+<noscript>请启用 JavaScript 开始试学。 Enable JavaScript to try the lesson.</noscript>
+<script>
+'use strict';
+const app = document.getElementById('app');
+let lang = 'zh-CN';
+const t = (zh, en) => lang === 'en' ? en : zh;
+const skills = () => [
+  t('读出数量','Read the quantity'),
+  t('列出算式','Write the rule'),
+  t('算出上限','Check a budget')
+];
+// Original non-credit practice. The English passage stays in English in both interfaces.
+function questions() {
+  const bike = 'A bike costs $5 to unlock plus $3 per hour. Mia rides for 4 hours.';
+  return [
+    {story:bike, ask:t('Mia 骑了几个小时？','How many hours does Mia ride?'),
+     choices:['3','4','5'], key:1,
+     help:[t('「per hour」前面的 3 是每小时的价格。','The 3 before “per hour” is the price for one hour.'),'',t('5 美元是解锁费，单位是钱。','The $5 unlock fee is money, not time.')],
+     explain:t('看到 “for 4 hours”，把 4 和 hours 圈在一起。$3 per hour 是单价，4 hours 才是时长。','Pair the 4 with “hours” in “for 4 hours”. The rate is $3 per hour. The duration is 4 hours.')},
+    {story:bike, ask:t('如果骑 h 小时，哪个式子是总费用？','What is the total cost in dollars for h hours?'),
+     choices:['(5 + 3) × h','3 + 5 × h','5 + 3 × h'],key:2,
+     help:[t('这会让你每小时都再付一次解锁费。','This charges a new unlock fee every hour.'),t('这把一次费用和每小时单价对调了。','This swaps the one-time fee and the hourly rate.'),''],
+     explain:t('解锁只付一次。骑 4 小时的计时费是 3 × 4 = 12 美元，合计 5 + 12 = 17 美元。骑 h 小时就用 5 + 3 × h。','Pay $5 once. For four hours the time costs $3 × 4 = $12, so the total is $17. For h hours, use 5 + 3 × h.')},
+    {story:'Mia has $19. A bike costs $5 to unlock plus $3 per whole hour.',ask:t('最多能骑几个整小时？','How many whole hours can Mia afford at most?'),
+     choices:['4','5','6'],key:0,
+     help:['',t('4 小时后只剩 2 美元，付不起下一个小时。','After four hours only $2 is left, too little for another hour.'),t('别忘了先留下解锁的 5 美元。','Set aside the $5 unlock fee before dividing.')],
+     explain:t('先扣掉 5 美元，再算 14 ÷ 3。4 小时是 17 美元，5 小时要 20 美元，超过预算。','Start with $19 − $5 = $14. Divide by 3. Four hours cost $17 and five cost $20, over budget.')},
+    {story:'A studio charges $6 to book a room and $4 per hour. Jo books it for 3 hours.',
+     ask:t('Jo 订了几个小时？','For how many hours does Jo book the room?'),choices:['6','4','3'],key:2,
+     explain:t('“for 3 hours” 指 3 小时。$6 是订房费，$4 是每小时单价。','“For 3 hours” gives the duration. The booking fee is $6 and the hourly rate is $4.')},
+    {story:'A print shop charges $8 per order plus $2 per poster. Sam orders n posters in one order.',
+     ask:t('哪个式子能算出这笔订单的总价？','Which rule gives the total in dollars?'),choices:['8 + 2 × n','(8 + 2) × n','2 + 8 × n'],key:0,
+     explain:t('一单只收一次 8 美元，每张另付 2 美元。印 n 张共 8 + 2 × n 美元。','Pay $8 once for the order and $2 for each poster. The total is 8 + 2 × n dollars.')},
+    {story:'A fair charges $7 for entry and $4 per ride. Kim has $26.',
+     ask:t('最多能玩几次游乐设施？','What is the maximum number of rides Kim can afford?'),choices:['5','4','6'],key:1,
+     explain:t('26 − 7 = 19。玩 4 次共 23 美元，玩 5 次共 27 美元，差 1 美元。','After entry, $19 remains. Four rides cost $23 including entry. Five would cost $27, one dollar too much.')}
+  ];
+}
+// Extra practice is never credited to either first attempt.
+function practice() {
+  return [
+    {story:'Drew buys 7 notebooks for $3 each and pays $5 for delivery.',
+     ask:t('Drew 买了几本笔记本？','How many notebooks does Drew buy?'),choices:['3','7','5'],key:1,
+     explain:t('“7 notebooks” 把数量和物品放在一起。3 美元和 5 美元都是价格。','“7 notebooks” pairs the number with the item. Both $3 and $5 are prices.')},
+    {story:'One parcel costs $9 for packing plus $3 per kilogram. It weighs k kilograms.',
+     ask:t('包装和运费一共多少美元？','Which rule gives the total in dollars?'),choices:['3 + 9 × k','9 + 3 × k','12 × k'],key:1,
+     explain:t('包装费只付一次。每增加一公斤，多付 3 美元。总金额是 9 + 3 × k 美元。','Packing happens once. Add $3 per kilogram, so the total is 9 + 3 × k dollars.')},
+    {story:'You have $32. A café charges a $6 table fee and $5 per game.',
+     ask:t('最多能玩几场？','How many games can you afford at most?'),choices:['6','4','5'],key:2,
+     explain:t('付了桌费还有 26 美元。5 场共 31 美元，6 场共 36 美元，超过预算。','You have $26 after the table fee. Five games cost $31 in total, while six cost $36.')},
+    {story:'Bike A costs $4 to unlock plus $5 per hour. Bike B costs $10 to unlock plus $2 per hour.',
+     ask:t('骑几小时，两种租法的总价一样？','After how many hours do both bikes cost the same?'),choices:['2','3','6'],key:0,
+     explain:t('B 解锁多花 6 美元，每小时省 3 美元。骑 2 小时，两车都要 14 美元。','B costs $6 more up front and saves $3 each hour. At 2 hours, both cost $14.')}
+  ];
+}
+const qs = () => questions();
+let screen = 'home', answers = [], selected = null, extra = null, extraIndex = null;
+const button = (name,label,kind='primary',disabled=false) => `<button type="button" data-act="${name}" class="${kind}" ${disabled?'disabled':''}>${label}</button>`;
+const heading = name => `<div class="kicker">${name}</div>`;
+function home(){
+  const outcomes = [t('从英文句子里分清时间和单价。','Separate time from price in an English sentence.'),t('判断哪笔费用只付一次，哪笔会累加。','Decide which fee is paid once and which part grows.'),t('用下一个整数检查预算够不够。','Test one more hour to see if it breaks the budget.')];
+  return `<section class="hero"><div>${heading(t('Algebra I 衔接练习　／　免费试学','Algebra I prep　/　Free lesson'))}
+  <h1>${t('英文数学题，<br>第一步怎么列式？','From word problem to equation')}</h1>
+  <p>${t('从一张租车单开始。孩子做三题、看解法，再换三个情境自己试。家长可直接看哪一步还需要练。','Start with a bike rental. Try three guided questions, then apply the ideas in three new situations. Take home a short family report.')}</p>
+  <div class="actions">${button('start',t('开始免费试学 →','Try the lesson →'))}${button('info',t('给家长的说明','For parents'),'plain')}</div>
+  <div class="fine">${t('无需注册 · 无需信用卡 · 中英讲解','No account or card needed · English and Chinese explanations')}</div></div>
+  ${document.getElementById('ticket').innerHTML}</section>
+  <section class="parts">${skills().map((name,i)=>`<div class="part"><span>0${i+1}</span><h3>${name}</h3><p>${outcomes[i]}</p></div>`).join('')}</section>`;
+}
+function info(){
+  return `<section class="sheet">${heading(t('给家长','For parents'))}<h1>${t('孩子会算，读英文题时却卡住了吗？','Does the wording get in the way of the math?')}</h1>
+  <div class="paper"><p>${t('让孩子先自己作答。前三题每题都有解说，接下来三题换了场景，交卷后才给答案。切换语言只翻译指示和解说，英文情境保持原文。','Let the learner try first. Each of the first three questions has a worked explanation. The next three use different stories and withhold feedback until the end. The source passages stay in English.')}</p>
+  <p>${t('报告保留本轮第一次选择，略过会标成未答。再练不改分。题数有限，无法用来分班、证明进步或申请学分。','The report keeps the first response in this session and marks skipped items separately. Extra practice never changes the score. This short sample cannot measure growth, assign a grade level or earn credit.')}</p>
+  <p>${t('这是免费自助试学。电脑依固定答案批改，没有真人批改、入学、结业证书或自动扣款。关闭或刷新就会清除本轮作答。','This free practice uses fixed answer keys. It includes no teacher review, enrollment, certificate or billing. Closing or refreshing clears this session.')}</p></div>
+  <div class="actions">${button('start',t('开始试学 →','Start lesson →'))}${button('home',t('回首页','Back'),'')}</div></section>`;
+}
+function task(){
+  const bonus = screen === 'extra', n = answers.length;
+  const q = bonus ? practice()[extraIndex] : qs()[n];
+  const title = bonus ? t('延伸练习','Extra practice') : n<3 ? t('跟着做','Guided lesson') : t('换个情境自己试','Try a different situation');
+  return `<section class="sheet"><div class="row">${heading(title)}<small>${bonus?t('不计分','Unscored'):t('第 '+(n+1)+' 题，共 6 题',(n+1)+' of 6')}</small></div>
+  ${bonus?'':`<div class="progress" aria-hidden="true">${Array.from({length:6},(_,i)=>`<i class="${i<n?'done':i===n?'current':''}"></i>`).join('')}</div>`}
+  <div class="paper"><p class="passage" lang="en">${q.story}</p><h2 id="ask">${q.ask}</h2>
+  <div class="choices" role="group" aria-labelledby="ask">${q.choices.map((choice,i)=>`<button type="button" class="option" data-choice="${i}" aria-pressed="${selected===i}"><b>${'ABC'[i]}</b>${choice}</button>`).join('')}</div>
+  <div class="actions">${button('submit',bonus||n<3?t('看解法','Check my answer'):n===5?t('交卷并看报告','Finish and see report'):t('确认，下一题 →','Confirm and continue →'),'primary',selected===null)}
+  ${button(bonus?'report':'skip',bonus?t('回到报告','Back to report'):t('略过，记为未答','Skip as unanswered'),'plain')}</div></div>
+  <p class="fine">${n<3?t('确认后会保留第一次作答。','Your first submitted response is kept.'):bonus?t('这题不改变试学结果。','This question does not change the report.'):t('这三题做完后再看解法。','Explanations appear after all three questions.')}</p></section>`;
+}
+function feedback(){
+  const bonus = screen === 'extraResult', n = answers.length-1;
+  const q = bonus ? practice()[extraIndex] : qs()[n], choice = bonus ? extra : answers[n];
+  const right = choice===q.key, skipped = choice===null;
+  const msg = skipped ? t('这题未作答','Question skipped') : right ? t('答对了','Correct') : t('一起拆开来看','Let’s work through it');
+  return `<section class="sheet">${heading(bonus?t('延伸练习','Extra practice'):skills()[n])}
+  <h1>${msg}</h1><div class="paper"><p class="passage" lang="en">${q.story}</p><h3>${q.ask}</h3>
+  ${!skipped?`<p>${t('你选了 ','You chose ')}<b>${q.choices[choice]}</b></p>`:''}
+  <div class="note ${right?'ok':''}">${!skipped&&!right&&q.help?`<p>${q.help[choice]}</p>`:''}<p>${q.explain}</p></div>
+  <div class="actions">${button(bonus?'report':'next',bonus?t('回到报告','Back to report'):n===2?t('换三题自己试 →','Try three new problems →'):t('下一题 →','Next question →'))}</div></div></section>`;
+}
+function nextSkill(){
+  const transfer=answers.slice(3);
+  const missed=transfer.findIndex((answer,i)=>answer!==null && answer!==qs()[i+3].key);
+  if(missed>=0)return missed;
+  return transfer.includes(null) ? null : 3;
+}
+function pick(){
+  return `<section class="sheet">${heading(t('自选练习','Choose your practice'))}
+    <h1>${t('想试哪一项？','Which skill would you like to try?')}</h1>
+    <p>${t('略过的题目无法判断强弱。可选同类型的新练习，不改动原报告。','A skipped question tells us too little. Choose a related exercise without changing your report.')}</p>
+    <div class="choices">${skills().map((s,i)=>answers[i+3]===null?button('practice-'+i,s,''): '').join('')}</div>
+    <div class="actions">${button('report',t('回到报告','Return to report'),'plain')}</div></section>`;
+}
+function mark(i){
+  if(answers[i]===null) return t('未答','Skipped');
+  return answers[i]===qs()[i].key ? `<span class="yes">${t('答对','Correct')}</span>` : `<span class="no">${t('再练','Review')}</span>`;
+}
+function report(){
+  const items=qs(), idx=nextSkill(), attempted=answers.slice(3).filter(a=>a!==null).length;
+  const score=answers.slice(3).filter((a,i)=>a===items[i+3].key).length;
+  const next=idx===null?t('可自选一项略过的练习再试，不必重做整份试学。','Choose an optional exercise for a skipped item. No need to repeat the full lesson.'):[t('圈出题目中的数字和单位，再说说哪一个是数量。','Circle each number with its unit. Identify the quantity before calculating.'),
+    t('把只收一次的费用画底线，再圈出每买一件要多付的金额。','Underline the one-time fee and circle the amount added for each item.'),
+    t('先扣固定费，再试算多买一次会不会超过预算。','Deduct the flat fee first. Check whether one more item would go over budget.'),
+    t('这次三道新题都答对了。下一步可以比较两种方案。','All three new questions were correct. Try comparing two plans.')][idx];
+  const details=items.map((q,i)=>`<details><summary>${i+1} · ${skills()[i%3]}　${mark(i)}</summary>
+    <p lang="en">${q.story}</p><p>${q.ask}</p><p>${t('本轮作答　','Your response · ')}<b>${answers[i]===null?t('未答','Skipped'):q.choices[answers[i]]}</b></p><p>${q.explain}</p></details>`).join('');
+  return `<section class="sheet"><div class="row">${heading(t('给家长　／　本轮结果','For families　/　This session'))}${button('print',t('列印报告','Print report'),'')}</div>
+    <h1>${t('英文应用题试学报告','Word problem practice report')}</h1>
+    <div class="paper"><div class="result" id="summary">${t(`新题共 3 题　答对 ${score} 题，未答 ${3-attempted} 题`,`3 new questions · ${score} correct · ${3-attempted} skipped`)}</div>
+    <div class="evidence top"><span>${t('练习项目','Skill')}</span><span>${t('引导题','Guided')}</span><span>${t('新题','New')}</span></div>
+    ${skills().map((s,i)=>`<div class="evidence"><b>${s}</b><span>${mark(i)}</span><span>${mark(i+3)}</span></div>`).join('')}
+    <div class="note ${idx===3?'ok':''}" id="advice"><h3>${idx===null?t('还没有足够资料判断弱项','Not enough evidence to identify a gap'):idx<3?t('下一步，','Next · ')+skills()[idx]:t('可以进阶了','Try a challenge')}</h3>
+    ${attempted<3?`<p>${t('新题有缺答，资料不完整。未答不代表不会。','Some new questions were skipped. A missing answer does not show a lack of skill.')}</p>`:''}
+    <p>${next}</p></div>
+    <p class="fine">${t('只记本轮每题第一次提交的选择。题目固定且每项只有一道新题，无法证明持续进步或独立掌握。此报告不列入学业成绩。','First responses in this session only. With one fixed new item per skill this cannot establish growth or mastery. This is not an academic record.')}</p>
+    <div class="actions">${button('extra',idx===null?t('自选一题练习 →','Choose a practice question →'):idx===3?t('免费挑战两种方案 →','Compare two plans →'):t('免费再练一题 →','Try a free follow-up →'))}
+    </div></div>
+    <nav class="paper noprint" aria-label="${t('学分指南','Family credit guides')}">
+      <p>${t('本次免费练习不授学分，也不能替换原校成绩。离开前可打印本页。','Practice earns no credit and cannot replace a grade. Print this report before leaving if you want a copy.')}</p>
+      <a href="/credit-recovery">${t('查看单科补修清单','Check one-course retake options')}</a> ·
+      <a href="/transfer-students">${t('了解转学分审核','Plan a school transfer')}</a>
+    </nav>
+    <section class="paper noprint"><h2>${t('逐题看解法','Review your answers')}</h2>${details}</section>
+    ${button('restart',t('清除本轮并回首页','Clear this session and start over'),'plain')}</section>`;
+}
+function render(focus=true){
+  document.documentElement.lang=lang;
+  document.title='GIIS Learning · '+t('英文应用题试学','Algebra word problems');
+  document.getElementById('lang').textContent=t('English','简体中文');
+  document.getElementById('scope').textContent=t('GIIS 自学练习 · 免费 · 非学分 · 无真人批改','GIIS practice · Free · Non-credit · Automatically checked');
+  document.getElementById('privacy').textContent=t('答案仅保留在当前页面，刷新即清除。无需提供个人信息。','Answers stay on this page and clear on refresh. No personal details needed.');
+  app.innerHTML=({home,info,task,feedback,report,pick,extra:task,extraResult:feedback})[screen]();
+  if(focus){app.focus({preventScroll:true});window.scrollTo(0,0)}
+}
+document.getElementById('lang').onclick=()=>{
+  lang=t('en','zh-CN');
+  const opened=Array.from(app.querySelectorAll('details'),d=>d.open);
+  render(false);app.querySelectorAll('details').forEach((d,i)=>{d.open=opened[i]});
+};
+app.addEventListener('click',e=>{
+  const btn=e.target.closest('button');
+  if(!btn || btn.disabled || !app.contains(btn))return;
+  if(btn.hasAttribute('data-choice')){
+    selected=Number(btn.dataset.choice);
+    app.querySelectorAll('[data-choice]').forEach(b=>b.setAttribute('aria-pressed',b===btn?'true':'false'));
+    app.querySelector('[data-act="submit"]').disabled=false;
+    return;
+  }
+  const action=btn.dataset.act;
+  if(action==='print'){window.print();return}
+  if(action==='start'||action==='restart'){answers=[];extra=null;screen=action==='start'?'task':'home'}
+  else if(action==='submit'||action==='skip'){
+    if(action==='submit'&&selected===null)return;
+    if(screen==='extra'){extra=selected;screen='extraResult'}
+    else if(screen==='task'&&answers.length<6){
+      answers.push(action==='skip'?null:selected);
+      screen=answers.length<=3?'feedback':answers.length===6?'report':'task';
+    }
+  }else if(action==='extra'){
+    extraIndex=nextSkill();screen=extraIndex===null?'pick':'extra';
+  }else if(/^practice-[0-2]$/.test(action) && screen==='pick'){
+    extraIndex=Number(action.slice(-1));screen='extra';
+  }else if(action==='next')screen='task';
+  else if(['info','home','report'].includes(action))screen=action;
+  selected=null;
+  render();
+});
+if(location.hash==='#en'||location.hash==='#try-en')lang='en';
+if(['#try-en','#try-zh'].includes(location.hash))screen='task';
+render(false);
+</script>
+</body></html>

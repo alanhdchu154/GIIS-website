@@ -3,7 +3,7 @@
     "title": "Genesis of Ideas International School",
     "description": "Explore a Florida-registered online private high school. Compare eight academic pathways, view sample lessons and learn how families can follow progress.",
     "zh": "艾迪尔国际学校是佛罗里达州注册的在线私立高中。了解八条学习路径、课程示例和家长查看进度的方式。",
-    "links": ["/academics", "/lessons", "/pathways", "/admission", "/pricing", "/trust-center", "/discovery", "/about"]
+    "links": ["/academics", "/lessons", "/pathways", "/admission", "/transfer-students", "/credit-recovery", "/pricing", "/trust-center", "/discovery", "/about"]
   },
   "/discovery": {
     "title": "Learning at GIIS",
@@ -27,7 +27,7 @@
     "title": "High School Admission Requirements",
     "description": "New students can start with their school information and recent reports. Transfer students should also prepare transcripts and any course descriptions needed for review.",
     "zh": "新生可先准备在读学校资料和近期成绩报告。转学生还需准备原校成绩单，必要时提供课程说明，供学分审核。",
-    "links": ["/transfer-students", "/school-profile", "/pricing", "/refund-policy", "/apply"]
+    "links": ["/transfer-students", "/credit-recovery", "/school-profile", "/pricing", "/refund-policy", "/apply"]
   },
   "/support": {
     "title": "Student Support and Family Resources",
@@ -120,10 +120,44 @@
     "links": ["/refund-policy", "/admission", "/transfer-students", "/trust-center"]
   },
   "/transfer-students": {
-    "title": "Transfer Students and Credit Review",
-    "description": "Find out which records to prepare for a transfer review and how prior coursework is compared with GIIS graduation requirements. Credit decisions require review.",
-    "zh": "了解转学所需材料、原校课程与毕业要求的对照方式。转入学分须经审核。",
-    "links": ["/admission", "/academics", "/school-profile"]
+    "title": "Transferring to Online High School Midyear",
+    "description": "Will your high school credits transfer? Compare completed and in-progress courses, prepare transcripts and check graduation requirements before changing schools.",
+    "zh": "美国高中学期中转学，原来的学分怎么算？了解已修和在修课程的区别、海外成绩单怎么准备，以及转学前要确认的毕业要求。",
+    "links": ["/credit-recovery", "/academics", "/school-profile", "/pricing", "/trust-center"],
+    "questions": [
+      {
+        "en": ["Can my child switch schools in the middle of a semester?", "Ask the new school about its start date and whether work in progress can count. Get written confirmation of admission and the start date before withdrawing. A progress report alone may not show earned credit."],
+        "zh": ["学期还没结束，能转到线上高中吗？", "先问新学校什么时候能入读，在修课程能否计入学分。收到书面录取和开学日期后，再决定何时办理原校退学。期中成绩不一定代表已拿到学分。"]
+      },
+      {
+        "en": ["Will credits from another country transfer?", "Prepare the original transcript, grading scale and course descriptions. For records in a language other than English or Chinese, prepare an English translation for GIIS. The school must review the courses before it can confirm how they count."],
+        "zh": ["国内高中或国际学校的成绩单能转多少学分？", "先准备原校成绩单、评分标准和课程说明。非中英文材料还需准备英文翻译。GIIS 须逐科审核，不能只按就读年级换算学分。"]
+      },
+      {
+        "en": ["Can a junior or senior still graduate on time?", "Ask for a list of remaining requirements by subject and the earliest term each course is offered. GIIS uses a 24-credit framework. A high credit total can still leave a required subject unfinished. No graduation date is guaranteed."],
+        "zh": ["11 或 12 年级转学，还能按时毕业吗？", "请新学校按科目列出还缺的必修课和最早开课时间。GIIS 采用 24 学分毕业框架。总学分够了，仍可能缺少某门必修课，因此不能提前保证毕业日期。"]
+      }
+    ]
+  },
+  "/credit-recovery": {
+    "title": "Online High School Credit Recovery Guide",
+    "description": "Failed a semester? Ask which online retakes count, how grades are recorded and when the transcript is due. GIIS practice earns no credit.",
+    "zh": "美国高中一门课没过，怎么在线补学分？先问原校能否重修一个学期、是否替换原成绩，以及何时必须收到正式成绩单。GIIS 免费练习不授学分。",
+    "links": ["/transfer-students", "/lessons", "/assessment-proof", "/trust-center"],
+    "questions": [
+      {
+        "en": ["Can my child retake just one semester of Algebra I online?", "Ask the school that will issue the diploma which semester and course code are missing. If the first semester passed, confirm whether a second-semester course alone will satisfy the requirement. Ask about school-run and summer options first."],
+        "zh": ["代数 I 下学期没过，能只补半学年吗？", "先请发毕业证的学校确认缺的是哪个学期和课程代码。如果上学期已通过，问清只重修下学期能否满足要求。也可以先问校内补修和暑期课程。"]
+      },
+      {
+        "en": ["Does credit recovery replace a failing grade or raise GPA?", "Earning missing credit and replacing a grade are separate decisions. Ask whether both attempts appear on the transcript, which grade affects GPA and whether a full retake is required for a grade change."],
+        "zh": ["补到学分就能覆盖原来的不及格成绩、提高 GPA 吗？", "补学分和替换成绩是两件事。问清成绩单是否保留两次记录、哪次成绩计入 GPA，以及改分是否需要完整重修。"]
+      },
+      {
+        "en": ["What if the class was never taken, or graduation is close?", "An unattempted course may require an original-credit class. Confirm the approved course, any required exam and the date the school must receive the official transcript. Finishing lessons by that date may be too late."],
+        "zh": ["从没修过这门课，或快毕业了，怎么办？", "从未修过的课可能需要首次修读，不能直接选补修。先确认认可的课程、是否另需考试，以及学校收到正式成绩单的截止日。等到截止日才上完课可能来不及。"]
+      }
+    ]
   },
   "/trust-center": {
     "title": "School Registration and Family Trust Center",

@@ -43,9 +43,13 @@ function render(template, route) {
       assert(Object.hasOwn(pages, link), 'Unknown public link ' + link);
       return '<a href="' + escape(link) + '">' + escape(pages[link].title) + '</a>';
     });
+    const questions = (page.questions || []).map(({ en, zh }) =>
+      '<h2>' + escape(en[0]) + '</h2><p>' + escape(en[1]) + '</p>' +
+      '<div lang="zh-CN"><h2>' + escape(zh[0]) + '</h2><p>' + escape(zh[1]) + '</p></div>'
+    ).join('');
     body = '<main style="max-width:48rem;margin:auto;padding:2rem 1rem;line-height:1.6;color:#1a2d5a">' +
       '<h1>' + escape(page.title) + '</h1><p>' + escape(page.description) + '</p>' +
-      '<p lang="zh-CN">' + escape(page.zh) + '</p><nav>' + links.join(' · ') + '</nav></main>';
+      '<p lang="zh-CN">' + escape(page.zh) + '</p>' + questions + '<nav>' + links.join(' · ') + '</nav></main>';
   }
 
   // Netlify needs the two form declarations just once, on the root document.

@@ -1,0 +1,47 @@
+.credit-guide { margin: 0 -12px; color: #1a1d24; font: 16px/1.65 var(--giis-font-sans, sans-serif); }
+.credit-guide .cg-width { width: min(1080px, 88%); margin: auto; }
+.credit-guide .cg-head { padding: 40px 0 45px; background: #18284c; color: white; }
+.credit-guide .cg-head nav { display: inline-flex; gap: 24px; flex-wrap: wrap; margin-bottom: 25px; border-bottom: 1px solid #8292b0; }
+.credit-guide a { color: #233e77; font-weight: 700; text-underline-offset: 4px; }
+.credit-guide .cg-head a { color: #dbe6fa; padding: 9px 0; text-decoration: none; border-bottom: 3px solid transparent; }
+.credit-guide .cg-head a[aria-current], .credit-guide .cg-head a:hover { color: #ffe09a; border-color: #d5a836; }
+.credit-guide h1 { color: white; max-width: 910px; font-size: clamp(30px, 4.2vw, 49px); font-weight: 800; line-height: 1.16; text-wrap: balance; }
+.credit-guide .cg-head p { max-width: 810px; font-size: 18px; color: #e4ebf8; margin: 18px 0 0; }
+.credit-guide .cg-body { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 40px 56px; padding: 44px 0 60px; }
+.credit-guide h2 { color: #1f335e; font-weight: 750; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.3; margin: 0 0 14px; }
+.credit-guide .cg-meta { color: #5c6578; font-size: 14px; margin: 10px 0; }
+.credit-guide label { display: flex; align-items: flex-start; gap: 14px; padding: 13px 0; border-bottom: 1px solid #dde3ed; cursor: pointer; }
+.credit-guide input { width: 20px; height: 20px; margin-top: 3px; flex-shrink: 0; accent-color: #2b3d6d; }
+.credit-guide .cg-boundary { margin: 18px 0 0; font-size: 15px; color: #414f68; }
+.credit-guide .cg-example { align-self: start; padding: 26px; border-top: 4px solid #d5a836; background: #f3f6fb; border-radius: 0 0 8px 8px; }
+.credit-guide .cg-example p:first-of-type { font-weight: 700; }
+.credit-guide .cg-message, .credit-guide .cg-faq, .credit-guide .cg-next, .credit-guide .cg-cost { grid-column: 1 / -1; }
+.credit-guide .cg-message { border-top: 1px solid #dce3f0; padding-top: 28px; }
+.credit-guide blockquote { max-width: 900px; color: #344462; margin: 14px 0 20px; border-left: 3px solid #9baccb; padding-left: 18px; }
+.credit-guide .cg-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.credit-guide button, .credit-guide .cg-practice { display: inline-block; font: inherit; font-weight: 700; background: #2b3d6d; color: white; border: 1px solid #2b3d6d; border-radius: 8px; padding: 10px 18px; text-decoration: none; cursor: pointer; }
+.credit-guide .cg-light { color: #2b3d6d; background: white; }
+.credit-guide button:hover, .credit-guide .cg-practice:hover { background: #142141; color: white; }
+.credit-guide :focus-visible { outline: 3px solid #ba8412; outline-offset: 3px; }
+.credit-guide details { border-bottom: 1px solid #dce3f0; }
+.credit-guide summary { display: list-item; font-weight: 700; cursor: pointer; color: #2b3d6d; padding: 16px 0; }
+.credit-guide details p { max-width: 845px; }
+.credit-guide .cg-next { background: #eef3fb; border-radius: 8px; padding: 28px; }
+.credit-guide .cg-next a, .credit-guide .cg-cost a { display: inline-block; margin: 6px 20px 6px 0; }
+@media (max-width: 760px) {
+  .credit-guide .cg-body { grid-template-columns: minmax(0, 1fr); gap: 26px; padding: 30px 0; }
+  .credit-guide .cg-head { padding: 20px 0 28px; }
+  .credit-guide .cg-head nav { gap: 0 16px; font-size: 14px; }
+  .credit-guide .cg-head p { font-size: 16px; }
+  .credit-guide .cg-example, .credit-guide .cg-next { padding: 20px; }
+}
+@media print {
+  body:has(.credit-guide) :is(header:not(.cg-head), footer, nav, .cg-actions, .cg-meta, .cg-next, .cg-faq, .cg-cost, .credit-guide a) { display: none !important; }
+  .credit-guide .cg-head, .credit-guide .cg-head h1, .credit-guide .cg-head p { background: white; color: #111; }
+  .credit-guide .cg-head, .credit-guide .cg-body, .credit-guide .cg-message { padding: 8px 0; }
+  .credit-guide .cg-body { display: block; }
+  .credit-guide .cg-example { padding: 10px; margin: 14px 0; }
+  .credit-guide .cg-width { width: 96%; }
+  .credit-guide .cg-head h1 { font-size: 22pt; }
+  .credit-guide .cg-message { break-inside: avoid; }
+}

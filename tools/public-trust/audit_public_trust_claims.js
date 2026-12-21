@@ -16,6 +16,7 @@ function collectJsFiles(dir) {
 
 const FILES = [
   'public/index.html',
+  'public/try/algebra/index.html',
   'src/seo/publicPages.json',
   'src/components/Footer/Footer.js',
   'src/components/main/LessonPreview.js',

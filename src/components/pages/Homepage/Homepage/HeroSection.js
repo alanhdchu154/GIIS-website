@@ -89,6 +89,11 @@ function HeroSection({ language }) {
               : '申请前先和学校确认路径。招生审核完成前不会收取学费。'}
           </p>
           <p style={{ fontSize: '13px', color: 'rgba(255,255,255,0.52)', margin: '0 0 14px' }}>
+            <a href={isEn ? '/try/algebra/#try-en' : '/try/algebra/#try-zh'}
+              referrerPolicy="no-referrer" style={{ color: '#ffdf91', fontWeight: 700, display: 'inline-block', padding: '12px 0' }}>
+              {isEn ? 'Try a free, non-credit algebra problem' : '免费试做一道代数应用题（非学分）'}
+            </a>
+            <span style={{ margin: '0 8px' }}>·</span>
             <a href="#demo" style={{ color: 'rgba(255,255,255,0.72)', textDecoration: 'underline', textUnderlineOffset: '2px' }}>
               {isEn ? 'Watch a sample lesson' : '试看一节课'}
             </a>

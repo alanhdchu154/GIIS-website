@@ -28,6 +28,11 @@ function thumb(youtubeId) {
   return youtubeId ? `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg` : null;
 }
 
+const SEARCH_ALIASES = new Map([
+  ['Algebra I', '代數一 代数一 代數1 代数1 代數 i 代数 i'],
+  ['Algebra II', '代數二 代数二 代數2 代数2 代數 ii 代数 ii'],
+]);
+
 function LessonsLibraryMain({ language, toggleLanguage }) {
   const isEn = language !== 'zh';
   const [byCourse, setByCourse] = useState(null);
@@ -72,6 +77,7 @@ function LessonsLibraryMain({ language, toggleLanguage }) {
             if (!normalizedQuery) return true;
             const haystack = [
               name,
+              SEARCH_ALIASES.get(name),
               lesson.module_number,
               lesson.module_title,
               lesson.youtube_title,
@@ -207,6 +213,12 @@ function LessonsLibraryMain({ language, toggleLanguage }) {
               }}>
                 {course.name} <span style={{ fontSize: 13, fontWeight: 750, color: '#8a90a2' }}>{isEn ? `(${course.lessons.length} lessons)` : `(${course.lessons.length} 节课)`}</span>
               </summary>
+              {course.name === 'Algebra I' && (
+                <a href={isEn ? '/try/algebra/#try-en' : '/try/algebra/#try-zh'}
+                  referrerPolicy="no-referrer" style={{ color: NAVY_2, fontWeight: 700, display: 'inline-block', padding: '10px 18px 18px' }}>
+                  {isEn ? 'Try a free, non-credit algebra problem' : '免费试做一道代数应用题（非学分）'}
+                </a>
+              )}
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(232px, 1fr))', gap: 18, padding: '0 18px 20px' }}>
                 {course.lessons.map((lesson) => (
                   <LessonCard
