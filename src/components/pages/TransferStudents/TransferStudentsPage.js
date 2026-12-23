@@ -1,83 +1,18 @@
 import React, { useState } from 'react';
-import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import Nav from '../../main/Nav';
 import pages from '../../../seo/publicPages.json';
+import guideContent from '../../../seo/guideContent.json';
+import { localizePath } from '../../../seo/localePaths';
 import './credit-guides.css';
 
-const transfer = {
-  en: {
-    heading: 'Will my credits transfer if I switch high schools midyear?',
-    intro: 'Start with what the transcript actually shows. Separate finished courses from work still in progress, then check which graduation requirements each course could meet.',
-    example: 'A midyear move',
-    situation: 'A student has a final grade for English 10 but only a progress report for chemistry.',
-    answer: 'List English 10 for review. Keep chemistry separate and ask whether finishing the term first would preserve more work.',
-    checklist: 'What to prepare for a transfer review',
-    steps: [
-      'Request an official transcript from each high school, including summer and online courses.',
-      'Mark completed semesters, credit amounts and courses still in progress. Add syllabi for unfamiliar course titles.',
-      'Ask the receiving school to list required subjects, remaining credits, start date and total cost in writing.',
-    ],
-    recipient: 'Questions for the new school',
-    message: 'We are considering a midyear transfer. Which completed courses could meet your graduation requirements? How do you handle classes still in progress? Please confirm remaining courses, possible start dates, total costs and a secure way to submit records before we withdraw.',
-    notice: 'This guide cannot approve admission, determine transfer credit or reserve a start date. GIIS staff review is currently unavailable through this guide. Keep your records private and wait for a confirmed secure channel.',
-  },
-  zh: {
-    heading: '学期中转到美国线上高中，原来的学分怎么算？',
-    intro: '先看成绩单，把已结课和还在上的课分开，再逐科核对新学校的毕业要求。',
-    example: '举个转学例子',
-    situation: '学生已有十年级英语的期末成绩，化学却只有期中进度报告。',
-    answer: '把英语列入已修课程。化学单独列为在修，先问新学校，读完这个学期再转能否保留更多学习成果。',
-    checklist: '转学分审核前，先准备这三项',
-    steps: [
-      '向每所读过的高中索取正式成绩单，包括暑期课和网课。',
-      '标出已修学期、学分和在修课程。课程名称不常见时，附上课程大纲。',
-      '请新学校书面列明还缺哪些必修课和学分、何时能入读，以及总费用。',
-    ],
-    recipient: '可以这样问新学校',
-    message: '您好，我们考虑在学期中转学。请问已修课程可以满足哪些毕业要求？在修课程如何处理？在办理原校退学前，希望先确认剩余课程、可入学时间、总费用，以及安全提交学籍材料的方式。谢谢！',
-    notice: '这份指南不能决定录取、认定学分或预留入学日期。此处暂不受理 GIIS 人工审核。请自行保管成绩单，等校方确认安全提交方式后再提供。',
-  },
-};
-const recoveryGuide = {
-  en: {
-    heading: 'Can I retake one high school class online for credit?',
-    intro: 'Ask the school issuing the diploma to approve the exact course before paying. A missing credit, a low grade and a class never taken can each require a different solution.',
-    example: 'One failed semester',
-    situation: 'A student passed Algebra I in the fall but failed the spring semester.',
-    answer: 'Ask if the spring half alone can earn the missing credit. Separately, ask whether the original grade will still count toward GPA.',
-    checklist: 'Before paying for an online retake',
-    steps: [
-      'Confirm the course code, missing semester and credit amount with the school counselor.',
-      'Get written approval for the provider and course. Ask whether you need credit recovery, a full retake or a first-time course.',
-      'Confirm the grading rule, exam requirements and deadline for the school to receive an official transcript.',
-    ],
-    recipient: 'Questions for your current counselor',
-    message: 'We want to stay at our current school and make up one class. Which course code, semester and credit amount are missing? Which online providers and courses do you approve? Will the original grade still affect GPA? Are exams required, and when must you receive the official transcript?',
-    notice: 'GIIS offers free practice here. It earns no school credit, changes no grades and cannot be used as an official transcript. No credit recovery course is sold on this page.',
-  },
-  zh: {
-    heading: '美国高中一门课没过，能在线补学分吗？',
-    intro: '付款前，先请负责颁发毕业证的学校书面确认具体课程。缺学分、想提高成绩、从未修过这门课，处理方式可能不同。',
-    example: '只有一个学期没过',
-    situation: '代数 I 上学期通过了，下学期没通过。',
-    answer: '先问能否只重修下学期来补足学分。再单独确认，原来的成绩是否仍会计入 GPA。',
-    checklist: '报名补修网课前，先确认这三件事',
-    steps: [
-      '请原校升学指导老师确认课程代码、缺哪个学期和多少学分。',
-      '请学校书面确认认可的机构和课程。问清要补修、完整重修，还是首次修读。',
-      '确认原成绩如何处理、是否另需考试，以及学校收到正式成绩单的截止日。',
-    ],
-    recipient: '可以这样问原校指导老师',
-    message: '您好，我们想留在原校补一门课。请问缺的是哪个课程代码、哪个学期、多少学分？学校认可哪些线上机构和课程？原成绩还会计入 GPA 吗？是否另需考试？最晚何时需要收到正式成绩单？谢谢！',
-    notice: '这里提供的是 GIIS 免费练习，不授予学分，不更改成绩，也不出具正式成绩单。本页不出售补学分课程。',
-  },
-};
+const { transfer, recovery: recoveryGuide } = guideContent;
 
 function Guide({ recovery, lang }) {
   const english = lang === 'en';
   const t = (en, zh) => english ? en : zh;
-  const page = pages[recovery ? '/credit-recovery' : '/transfer-students'];
+  const to = path => localizePath(path, lang);
+  const page = pages[to(recovery ? '/credit-recovery' : '/transfer-students')];
   const data = (recovery ? recoveryGuide : transfer)[lang];
   const [done, setDone] = useState([]);
   const [copied, setCopied] = useState('');
@@ -93,15 +28,11 @@ function Guide({ recovery, lang }) {
   }
   return (
     <article className="credit-guide">
-      {!english && <Helmet>
-        <title>{recovery ? '美国高中在线补学分与重修指南 | GIIS' : '学期中转学与美国高中学分认定 | GIIS'}</title>
-        <meta name="description" content={page.zh} />
-      </Helmet>}
       <header className="cg-head">
         <div className="cg-width">
           <nav aria-label={t('Family guides', '家庭指南')}>
-            <Link aria-current={!recovery ? 'page' : undefined} to="/transfer-students">{t('Switch schools', '转入新学校')}</Link>
-            <Link aria-current={recovery ? 'page' : undefined} to="/credit-recovery">{t('Retake one class', '留在原校补修')}</Link>
+            <Link aria-current={!recovery ? 'page' : undefined} to={to('/transfer-students')}>{t('Switch schools', '转入新学校')}</Link>
+            <Link aria-current={recovery ? 'page' : undefined} to={to('/credit-recovery')}>{t('Retake one class', '留在原校补修')}</Link>
           </nav>
           <h1>{data.heading}</h1>
           <p>{data.intro}</p>
@@ -126,7 +57,7 @@ function Guide({ recovery, lang }) {
           <h2>{data.example}</h2>
           <p>{data.situation}</p>
           <p>{data.answer}</p>
-          <Link to={recovery ? '/transfer-students' : '/credit-recovery'}>
+          <Link to={to(recovery ? '/transfer-students' : '/credit-recovery')}>
             {recovery ? t('Considering a full transfer? →', '考虑转学？查看转学指南 →') : t('Only missing one class? →', '只缺一门课？查看补修指南 →')}
           </Link>
         </aside>
@@ -147,7 +78,7 @@ function Guide({ recovery, lang }) {
         </section>
         <section className="cg-faq">
           <h2>{t('Questions families ask', '家长常见问题')}</h2>
-          {page.questions.map(q => <details key={q.en[0]}><summary>{q[lang][0]}</summary><p>{q[lang][1]}</p></details>)}
+          {page.questions.map(q => <details key={q[lang][0]}><summary>{q[lang][0]}</summary><p>{q[lang][1]}</p></details>)}
         </section>
         <section className="cg-next">
           <h2>{t('Try an Algebra I problem together', '一起试做一道代数 I 应用题')}</h2>
@@ -155,6 +86,7 @@ function Guide({ recovery, lang }) {
           <a className="cg-practice" href={english ? '/try/algebra/#try-en' : '/try/algebra/#try-zh'} referrerPolicy="no-referrer">
             {t('Try free practice →', '免费试做 →')}
           </a>
+          <Link to={to('/algebra-word-problems')}>{t('Read the word problem guide', '看英文应用题讲解')}</Link>
           {recovery ? <Link to="/lessons">{t('Browse sample lessons', '浏览示范课')}</Link> :
             <Link to="/academics">{t('See the graduation framework', '查看毕业要求')}</Link>}
         </section>

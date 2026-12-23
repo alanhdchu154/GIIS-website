@@ -1,7 +1,7 @@
 import { Helmet } from 'react-helmet-async';
 import { useLocation } from 'react-router-dom';
 import { SEO_DEFAULTS } from '../i18n/siteStrings';
-import { getRouteSeo, normalizePathname } from './routeSeo';
+import { getRouteSeo, languageAlternates, normalizePathname } from './routeSeo';
 import pages from './publicPages.json';
 import homeSchema from './homeSchema';
 
@@ -20,6 +20,9 @@ export default function SocialMetaDefaults() {
       {page && <meta name="description" content={page.description} />}
       <meta name="robots" content={robots} />
       {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+      {page && languageAlternates(normalizePathname(pathname)).map(([hreflang, href]) => (
+        <link key={hreflang} rel="alternate" hrefLang={hreflang} href={href} />
+      ))}
       <meta property="og:type" content="website" />
       <meta property="og:site_name" content={SEO_DEFAULTS.siteName} />
       {page && <meta property="og:url" content={canonicalUrl} />}

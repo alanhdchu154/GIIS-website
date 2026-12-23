@@ -28,7 +28,22 @@
 .credit-guide details p { max-width: 845px; }
 .credit-guide .cg-next { background: #eef3fb; border-radius: 8px; padding: 28px; }
 .credit-guide .cg-next a, .credit-guide .cg-cost a { display: inline-block; margin: 6px 20px 6px 0; }
+.credit-guide .cg-wide { grid-column: 1 / -1; }
+.credit-guide .cg-head a.cg-start { margin-top: 24px; padding: 12px 22px; background: #ffe09a; color: #18284c; border: 1px solid #ffe09a; }
+.credit-guide .cg-head a.cg-start:hover { background: white; color: #18284c; border-color: white; }
+.credit-guide table { width: 100%; border-collapse: collapse; }
+.credit-guide th, .credit-guide td { padding: 12px 16px 12px 0; border-bottom: 1px solid #dde3ed; text-align: left; vertical-align: top; }
+.credit-guide thead th { color: #5c6578; font-size: 14px; }
+.credit-guide tbody th { width: 38%; color: #1f335e; font-weight: 700; }
+.credit-guide td:last-child { width: 24%; font-weight: 700; }
+.credit-guide .cg-problem { padding: 20px 0; border-bottom: 1px solid #dde3ed; }
+.credit-guide .cg-problem p { max-width: 845px; margin: 0 0 10px; }
+.credit-guide .cg-problem strong { display: block; color: #1f335e; }
+.credit-guide h3 { color: #1f335e; font-size: 19px; font-weight: 750; margin: 0 0 8px; }
+.credit-guide ol { padding-left: 24px; }
+.credit-guide li { padding: 5px 0; }
 @media (max-width: 760px) {
+  .credit-guide th, .credit-guide td { padding-right: 10px; font-size: 15px; }
   .credit-guide .cg-body { grid-template-columns: minmax(0, 1fr); gap: 26px; padding: 30px 0; }
   .credit-guide .cg-head { padding: 20px 0 28px; }
   .credit-guide .cg-head nav { gap: 0 16px; font-size: 14px; }

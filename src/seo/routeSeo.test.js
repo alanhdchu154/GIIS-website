@@ -2,7 +2,8 @@ import fs from 'fs';
 import path from 'path';
 import pages from './publicPages.json';
 import { render } from '../../scripts/render-search-pages.cjs';
-import { getRouteSeo, INDEXABLE_PATHS, normalizePathname } from './routeSeo';
+import guides from './guideContent.json';
+import { getRouteSeo, INDEXABLE_PATHS, languageAlternates, normalizePathname } from './routeSeo';
 
 describe('route-aware search metadata', () => {
   test('gives each public content page its own canonical URL', () => {
@@ -127,8 +128,10 @@ describe('first HTML response before JavaScript', () => {
       expect(content('meta[property="og:url"]')).toBe(expected.canonicalUrl);
       expect(content('meta[name=robots]')).toBe(expected.robots);
       expect(content('meta[name="google-site-verification"]')).toBeTruthy();
-      expect(html.querySelector('h1').textContent).toBe(pages[route].title);
-      expect(html.querySelector('main').textContent).toContain(pages[route].zh);
+      const { guide, lang, title, zh } = pages[route];
+      expect(html.querySelector('h1').textContent).toBe(guide ? guides[guide][lang].heading : title);
+      if (!guide) expect(html.querySelector('main').textContent).toContain(zh);
+      expect(html.documentElement.lang).toBe(lang === 'zh' ? 'zh-Hans' : 'en');
       expect(html.querySelectorAll('form[data-netlify]')).toHaveLength(route === '/' ? 2 : 0);
       expect(html.querySelectorAll('title')).toHaveLength(1);
       titles.add(html.title);
@@ -138,6 +141,20 @@ describe('first HTML response before JavaScript', () => {
     expect([...reachable].sort()).toEqual([...INDEXABLE_PATHS].sort());
     expect(titles.size).toBe(INDEXABLE_PATHS.length);
     expect(descriptions.size).toBe(INDEXABLE_PATHS.length);
+  });
+
+  test('language pairs point to each other and to themselves', () => {
+    const paired = INDEXABLE_PATHS.filter(route => pages[route].alternate);
+    expect(paired).toHaveLength(6);
+    for (const route of INDEXABLE_PATHS) {
+      const links = [...doc(route).querySelectorAll('link[rel=alternate]')].map(a => [a.hreflang, a.href]);
+      expect(links).toEqual(languageAlternates(route));
+      if (!pages[route].alternate) continue;
+      expect(pages[pages[route].alternate].alternate).toBe(route);
+      expect(links).toEqual(languageAlternates(pages[route].alternate));
+      expect(links.map(([, href]) => href)).toContain(getRouteSeo(route).canonicalUrl);
+      expect(route.startsWith('/zh/')).toBe(pages[route].lang === 'zh');
+    }
   });
 
   test('only the home page has Helmet-managed school structured data', () => {

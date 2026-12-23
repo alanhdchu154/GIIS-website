@@ -5,7 +5,9 @@ import { MemoryRouter } from 'react-router-dom';
 import fs from 'fs';
 import { render as renderPage } from '../../scripts/render-search-pages.cjs';
 import Guide from '../components/pages/TransferStudents/TransferStudentsPage';
+import WordProblems from '../components/pages/TransferStudents/WordProblemGuidePage';
 import pages from './publicPages.json';
+import guides from './guideContent.json';
 
 jest.mock('../components/main/Nav', () => () => null);
 
@@ -31,14 +33,46 @@ test.each(['en', 'zh'])('family paths keep decisions separate and do not collect
   expect(container.querySelector('blockquote')).toHaveAttribute('lang', lang === 'en' ? 'zh' : 'en');
 });
 
-test.each(['/transfer-students', '/credit-recovery'])('initial HTML answers the same family questions at %s', route => {
+test.each(['/transfer-students', '/credit-recovery', '/zh/transfer-students', '/zh/credit-recovery', '/algebra-word-problems', '/zh/algebra-word-problems'])('initial HTML answers the same family questions at %s', route => {
   const template = fs.readFileSync('public/index.html', 'utf8');
   const html = new DOMParser().parseFromString(renderPage(template, route), 'text/html');
   expect(html.querySelector('link[rel="canonical"]').href).toBe('https://genesisideas.school' + route);
   const questions = pages[route].questions;
   expect(questions.length).toBeGreaterThanOrEqual(3);
   for (const q of questions) {
-    for (const text of [...q.en, ...q.zh]) expect(html.body.textContent).toContain(text);
+    for (const text of q[pages[route].lang]) expect(html.body.textContent).toContain(text);
+  }
+});
+
+test.each(['en', 'zh'])('word problem guide matches its initial HTML and leads to free practice (%s)', lang => {
+  const route = lang === 'zh' ? '/zh/algebra-word-problems' : '/algebra-word-problems';
+  const { container } = render(<HelmetProvider><MemoryRouter><WordProblems language={lang} /></MemoryRouter></HelmetProvider>);
+  const first = new DOMParser().parseFromString(renderPage(fs.readFileSync('public/index.html', 'utf8'), route), 'text/html');
+  const { heading, phrases, examples, notice } = guides.algebra[lang];
+  for (const text of [heading, notice, ...phrases.flat(), ...examples.flatMap(e => [e.passage, e.answer, e.trap])]) {
+    expect(container.textContent).toContain(text);
+    expect(first.body.textContent).toContain(text);
+  }
+  expect(container.querySelectorAll('.cg-practice')).toHaveLength(2);
+  container.querySelectorAll('.cg-practice').forEach(a => expect(a).toHaveAttribute('href', '/try/algebra/#try-' + lang));
+  expect(container.querySelector('form, input, a[href="/apply"], a[href="/pricing"]')).toBeNull();
+});
+
+test('Chinese links lead to Chinese guides', () => {
+  const Admission = require('../components/pages/Admission/AdmissionMain').default;
+  const Footer = require('../components/Footer/Footer').default;
+  const { container } = render(<HelmetProvider><MemoryRouter>
+    <Admission language="zh" /><Footer language="zh" /><WordProblems language="zh" />
+    <Guide language="zh" /><Guide language="zh" recovery />
+  </MemoryRouter></HelmetProvider>);
+  const hrefs = [...container.querySelectorAll('a')].map(a => a.getAttribute('href'));
+  expect(hrefs).toContain('/zh/transfer-students');
+  expect(hrefs.filter(href => pages['/zh' + href])).toEqual([]);
+  // The practice report picks its links by language at run time.
+  const practice = fs.readFileSync('public/try/algebra/index.html', 'utf8');
+  for (const route of ['/transfer-students', '/credit-recovery']) {
+    expect(practice).toContain("t('/zh" + route + "','" + route + "')");
+    expect(practice).not.toContain('href="' + route + '"');
   }
 });
 

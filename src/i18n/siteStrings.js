@@ -39,7 +39,7 @@ export function getNavStrings(language) {
         ]
       : [
           { label: '一般新生路径', to: '/admission' },
-          { label: '转学生入学', to: '/transfer-students' },
+          { label: '转学生入学', to: '/zh/transfer-students' },
           { label: '学费与价格', to: '/pricing' },
           { label: '预约咨询',   to: '/consultation' },
           { label: '立即申请',   to: '/apply' },

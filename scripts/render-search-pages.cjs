@@ -3,11 +3,34 @@ const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const pages = require('../src/seo/publicPages.json');
+const guides = require('../src/seo/guideContent.json');
 const homeSchema = require('../src/seo/homeSchema');
 const origin = 'https://genesisideas.school';
 const school = pages['/'].title;
 const escape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
   .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+
+const p = text => '<p>' + escape(text) + '</p>';
+const labeled = (label, text) => '<p><strong>' + escape(label) + '</strong><br>' + escape(text) + '</p>';
+const h2 = text => '<h2>' + escape(text) + '</h2>';
+const list = (items, tag) => '<' + tag + '>' + items.map(item => '<li>' + escape(item) + '</li>').join('') + '</' + tag + '>';
+
+// The same words the React page shows, readable without JavaScript.
+function guideBody({ guide, lang, questions }) {
+  const g = guides[guide][lang];
+  const faq = questions.map(q => '<h3>' + escape(q[lang][0]) + '</h3>' + p(q[lang][1])).join('');
+  if (guide !== 'algebra') {
+    return p(g.intro) + h2(g.checklist) + list(g.steps, 'ul') + p(g.notice) +
+      h2(g.example) + p(g.situation) + p(g.answer) + h2(g.recipient) + p(g.message) +
+      h2(lang === 'zh' ? '家长常见问题' : 'Questions families ask') + faq;
+  }
+  const head = '<tr>' + g.columns.map(name => '<th scope="col">' + escape(name) + '</th>').join('') + '</tr>';
+  return p(g.intro) + '<p><a href="/try/algebra/#try-' + lang + '">' + escape(g.practice) + '</a></p>' +
+    h2(g.phrasesTitle) + '<table>' + head + g.phrases.map(cells => '<tr><th scope="row" lang="en">' + escape(cells[0]) + '</th>' + cells.slice(1).map(cell => '<td>' + escape(cell) + '</td>').join('') + '</tr>').join('') + '</table>' +
+    h2(g.examplesTitle) + g.examples.map(item => '<h3>' + escape(item.title) + '</h3><blockquote lang="en">' +
+      escape(item.passage) + '</blockquote>' + labeled(g.answerLabel, item.answer) + labeled(g.trapLabel, item.trap)).join('') +
+    h2(g.routineTitle) + list(g.routine, 'ol') + h2(g.practiceTitle) + p(g.practiceText) + p(g.notice) + h2(g.faqTitle) + faq;
+}
 
 function render(template, route) {
   const page = route && pages[route];
@@ -27,6 +50,12 @@ function render(template, route) {
       '<link data-rh="true" rel="canonical" href="' + url + '">',
       '<meta data-rh="true" name="description" content="' + escape(page.description) + '">'
     );
+    if (page.alternate) {
+      const [en, zh] = page.lang === 'zh' ? [page.alternate, route] : [route, page.alternate];
+      for (const [code, target] of [['en', en], ['zh-Hans', zh], ['x-default', en]]) {
+        head.push('<link data-rh="true" rel="alternate" hreflang="' + code + '" href="' + origin + target + '">');
+      }
+    }
     const social = {
       'og:url': url, 'og:type': 'website', 'og:site_name': school,
       'og:title': title, 'og:description': page.description, 'og:image': origin + '/logo512.png',
@@ -43,18 +72,17 @@ function render(template, route) {
       assert(Object.hasOwn(pages, link), 'Unknown public link ' + link);
       return '<a href="' + escape(link) + '">' + escape(pages[link].title) + '</a>';
     });
-    const questions = (page.questions || []).map(({ en, zh }) =>
-      '<h2>' + escape(en[0]) + '</h2><p>' + escape(en[1]) + '</p>' +
-      '<div lang="zh-CN"><h2>' + escape(zh[0]) + '</h2><p>' + escape(zh[1]) + '</p></div>'
-    ).join('');
+    const heading = page.guide ? guides[page.guide][page.lang].heading : page.title;
+    const summary = page.guide ? guideBody(page) :
+      p(page.description) + '<p lang="zh-CN">' + escape(page.zh) + '</p>';
     body = '<main style="max-width:48rem;margin:auto;padding:2rem 1rem;line-height:1.6;color:#1a2d5a">' +
-      '<h1>' + escape(page.title) + '</h1><p>' + escape(page.description) + '</p>' +
-      '<p lang="zh-CN">' + escape(page.zh) + '</p>' + questions + '<nav>' + links.join(' · ') + '</nav></main>';
+      '<h1>' + escape(heading) + '</h1>' + summary + '<nav>' + links.join(' · ') + '</nav></main>';
   }
 
   // Netlify needs the two form declarations just once, on the root document.
   const html = isHome ? template : template.replace(/<form\b[^>]*data-netlify[^>]*>[\s\S]*?<\/form>/gi, '');
-  return html.replace(/<title>[^<]*<\/title>/, () => head.join('\n'))
+  const localized = page && page.lang === 'zh' ? html.replace('<html lang="en">', '<html lang="zh-Hans">') : html;
+  return localized.replace(/<title>[^<]*<\/title>/, () => head.join('\n'))
     .replace(/<div id="root"><\/div>/, () => '<div id="root">' + body + '</div>');
 }
 

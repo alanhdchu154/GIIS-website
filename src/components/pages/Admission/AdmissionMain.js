@@ -111,7 +111,7 @@ export default function AdmissionMain({ language, toggleLanguage }) {
           }}>
             {isEn ? 'Request Path Review →' : '申请路径评估 →'}
           </Link>
-          <Link to="/transfer-students" style={{
+          <Link to={isEn ? '/transfer-students' : '/zh/transfer-students'} style={{
             padding: '13px 22px',
             borderRadius: '8px',
             border: '2px solid #2b3d6d',
@@ -141,7 +141,7 @@ export default function AdmissionMain({ language, toggleLanguage }) {
 
       <p style={{ margin: 0, padding: '20px 6%', textAlign: 'center', background: '#f7f9fc' }}>
         {isEn ? 'Staying at your current high school? ' : '想留在原校，只补一门课？'}
-        <Link to="/credit-recovery">{isEn ? 'Check which retakes your school will accept.' : '先确认学校认可的补修方式。'}</Link>
+        <Link to={isEn ? '/credit-recovery' : '/zh/credit-recovery'}>{isEn ? 'Check which retakes your school will accept.' : '先确认学校认可的补修方式。'}</Link>
       </p>
 
       {/* Requirements */}

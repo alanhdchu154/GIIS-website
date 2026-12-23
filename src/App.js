@@ -1,9 +1,11 @@
 import React, { useState, useEffect, Suspense, lazy } from 'react';
-import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import Footer from './components/Footer/Footer';
 import Header from './components/Header/Header';
 import ScrollToTop from './components/ScrollToTop';
 import SocialMetaDefaults from './seo/SocialMetaDefaults';
+import { normalizePathname } from './seo/routeSeo';
+import publicPages from './seo/publicPages.json';
 import ErrorBoundary from './components/ErrorBoundary';
 
 const Homepage = lazy(() => import('./components/pages/Homepage/HomepageMain'));
@@ -77,6 +79,7 @@ const TransferStudentsPage = lazy(() => import('./components/pages/TransferStude
 const TrustCenterPage = lazy(() => import('./components/pages/TrustCenter/TrustCenterPage'));
 const AssessmentProofPage = lazy(() => import('./components/pages/AssessmentProof/AssessmentProofPage'));
 const ConsultationPage = lazy(() => import('./components/pages/Consultation/ConsultationPage'));
+const WordProblemGuidePage = lazy(() => import('./components/pages/TransferStudents/WordProblemGuidePage'));
 const GraduateStoriesPage = lazy(() => import('./components/pages/Graduates/GraduateStoriesPage'));
 const RefundPolicyPage = lazy(() => import('./components/pages/RefundPolicy/RefundPolicyPage'));
 const G9ReadinessAssessmentPage = lazy(() => import('./components/pages/Placement/G9ReadinessAssessmentPage'));
@@ -105,25 +108,34 @@ function RouteFallback() {
 }
 
 function App() {
-  const [language, setLanguage] = useState(readInitialLanguage);
+  const [preferredLanguage, setLanguage] = useState(readInitialLanguage);
+  const location = useLocation();
+  const navigate = useNavigate();
+  // Pages with a separate URL per language always follow the URL.
+  const localizedPage = publicPages[normalizePathname(location.pathname)];
+  const language = localizedPage?.lang || preferredLanguage;
 
   useEffect(() => {
-    document.documentElement.lang = language === 'en' ? 'en' : 'zh';
+    if (location.pathname.startsWith('/zh/')) setLanguage('zh');
+  }, [location.pathname]);
+
+  useEffect(() => {
+    document.documentElement.lang = language === 'en' ? 'en' : 'zh'; // Nav styles select html[lang="zh"]
   }, [language]);
 
   useEffect(() => {
     try {
-      localStorage.setItem(LANGUAGE_STORAGE_KEY, language);
+      localStorage.setItem(LANGUAGE_STORAGE_KEY, preferredLanguage);
     } catch {
       /* ignore */
     }
-  }, [language]);
+  }, [preferredLanguage]);
 
   const toggleLanguage = () => {
-    setLanguage((prevLanguage) => (prevLanguage === 'en' ? 'zh' : 'en'));
+    setLanguage(language === 'en' ? 'zh' : 'en');
+    if (localizedPage?.alternate) navigate(localizedPage.alternate + location.search + location.hash);
   };
 
-  const location = useLocation();
   const isTranscript = location.pathname === '/transcript';
   const isAdmin = location.pathname.startsWith('/admin');
   const isLearn = location.pathname.startsWith('/learn');
@@ -199,6 +211,10 @@ function App() {
          <Route path="/pricing" element={<PricingPage language={language} toggleLanguage={toggleLanguage} />} />
          <Route path="/transfer-students" element={<TransferStudentsPage language={language} toggleLanguage={toggleLanguage} />} />
          <Route path="/credit-recovery" element={<TransferStudentsPage recovery language={language} toggleLanguage={toggleLanguage} />} />
+         <Route path="/zh/transfer-students" element={<TransferStudentsPage language={language} toggleLanguage={toggleLanguage} />} />
+         <Route path="/zh/credit-recovery" element={<TransferStudentsPage recovery language={language} toggleLanguage={toggleLanguage} />} />
+         <Route path="/algebra-word-problems" element={<WordProblemGuidePage language={language} toggleLanguage={toggleLanguage} />} />
+         <Route path="/zh/algebra-word-problems" element={<WordProblemGuidePage language={language} toggleLanguage={toggleLanguage} />} />
          <Route path="/trust-center" element={<TrustCenterPage language={language} toggleLanguage={toggleLanguage} />} />
          <Route path="/consultation" element={<ConsultationPage language={language} toggleLanguage={toggleLanguage} />} />
          <Route path="/graduates" element={<GraduateStoriesPage language={language} toggleLanguage={toggleLanguage} />} />

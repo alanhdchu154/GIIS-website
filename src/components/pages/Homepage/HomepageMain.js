@@ -332,11 +332,14 @@ function HomepageMain({ language, toggleLanguage }) {
 
       <nav aria-label={isEn ? 'Family credit guides' : '家庭学分指南'}
         style={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', columnGap: 28, padding: '16px 6%', background: '#f4f6fb' }}>
-        <Link to="/transfer-students" style={{ color: '#2b3d6d', padding: '12px 0', fontWeight: 700 }}>
+        <Link to={isEn ? '/transfer-students' : '/zh/transfer-students'} style={{ color: '#2b3d6d', padding: '12px 0', fontWeight: 700 }}>
           {isEn ? 'Changing high schools? Check which credits transfer →' : '准备转学？看看原有学分如何认定 →'}
         </Link>
-        <Link to="/credit-recovery" style={{ color: '#2b3d6d', padding: '12px 0', fontWeight: 700 }}>
+        <Link to={isEn ? '/credit-recovery' : '/zh/credit-recovery'} style={{ color: '#2b3d6d', padding: '12px 0', fontWeight: 700 }}>
           {isEn ? 'Missing one credit? Check retake options →' : '只缺一门课？了解补修选择 →'}
+        </Link>
+        <Link to={isEn ? '/algebra-word-problems' : '/zh/algebra-word-problems'} style={{ color: '#2b3d6d', padding: '12px 0', fontWeight: 700 }}>
+          {isEn ? 'Stuck on English word problems? See worked examples →' : '看不懂英文数学题？看例题讲解 →'}
         </Link>
       </nav>
 

@@ -1,0 +1,250 @@
+{
+  "transfer": {
+    "en": {
+      "heading": "Will my credits transfer if I switch high schools midyear?",
+      "intro": "Start with what the transcript actually shows. Separate finished courses from work still in progress, then check which graduation requirements each course could meet.",
+      "example": "A midyear move",
+      "situation": "A student has a final grade for English 10 but only a progress report for chemistry.",
+      "answer": "List English 10 for review. Keep chemistry separate and ask whether finishing the term first would preserve more work.",
+      "checklist": "What to prepare for a transfer review",
+      "steps": [
+        "Request an official transcript from each high school, including summer and online courses.",
+        "Mark completed semesters, credit amounts and courses still in progress. Add syllabi for unfamiliar course titles.",
+        "Ask the receiving school to list required subjects, remaining credits, start date and total cost in writing."
+      ],
+      "recipient": "Questions for the new school",
+      "message": "We are considering a midyear transfer. Which completed courses could meet your graduation requirements? How do you handle classes still in progress? Please confirm remaining courses, possible start dates, total costs and a secure way to submit records before we withdraw.",
+      "notice": "This guide cannot approve admission, determine transfer credit or reserve a start date. GIIS staff review is currently unavailable through this guide. Keep your records private and wait for a confirmed secure channel."
+    },
+    "zh": {
+      "heading": "学期中转到美国线上高中，原来的学分怎么算？",
+      "intro": "先看成绩单，把已结课和还在上的课分开，再逐科核对新学校的毕业要求。",
+      "example": "举个转学例子",
+      "situation": "学生已有十年级英语的期末成绩，化学却只有期中进度报告。",
+      "answer": "把英语列入已修课程。化学单独列为在修，先问新学校，读完这个学期再转能否保留更多学习成果。",
+      "checklist": "转学分审核前，先准备这三项",
+      "steps": [
+        "向每所读过的高中索取正式成绩单，包括暑期课和网课。",
+        "标出已修学期、学分和在修课程。课程名称不常见时，附上课程大纲。",
+        "请新学校书面列明还缺哪些必修课和学分、何时能入读，以及总费用。"
+      ],
+      "recipient": "可以这样问新学校",
+      "message": "您好，我们考虑在学期中转学。请问已修课程可以满足哪些毕业要求？在修课程如何处理？在办理原校退学前，希望先确认剩余课程、可入学时间、总费用，以及安全提交学籍材料的方式。谢谢！",
+      "notice": "这份指南不能决定录取、认定学分或预留入学日期。此处暂不受理 GIIS 人工审核。请自行保管成绩单，等校方确认安全提交方式后再提供。"
+    }
+  },
+  "recovery": {
+    "en": {
+      "heading": "Can I retake one high school class online for credit?",
+      "intro": "Ask the school issuing the diploma to approve the exact course before paying. A missing credit, a low grade and a class never taken can each require a different solution.",
+      "example": "One failed semester",
+      "situation": "A student passed Algebra I in the fall but failed the spring semester.",
+      "answer": "Ask if the spring half alone can earn the missing credit. Separately, ask whether the original grade will still count toward GPA.",
+      "checklist": "Before paying for an online retake",
+      "steps": [
+        "Confirm the course code, missing semester and credit amount with the school counselor.",
+        "Get written approval for the provider and course. Ask whether you need credit recovery, a full retake or a first-time course.",
+        "Confirm the grading rule, exam requirements and deadline for the school to receive an official transcript."
+      ],
+      "recipient": "Questions for your current counselor",
+      "message": "We want to stay at our current school and make up one class. Which course code, semester and credit amount are missing? Which online providers and courses do you approve? Will the original grade still affect GPA? Are exams required, and when must you receive the official transcript?",
+      "notice": "GIIS offers free practice here. It earns no school credit, changes no grades and cannot be used as an official transcript. No credit recovery course is sold on this page."
+    },
+    "zh": {
+      "heading": "美国高中一门课没过，能在线补学分吗？",
+      "intro": "付款前，先请负责颁发毕业证的学校书面确认具体课程。缺学分、想提高成绩、从未修过这门课，处理方式可能不同。",
+      "example": "只有一个学期没过",
+      "situation": "代数 I 上学期通过了，下学期没通过。",
+      "answer": "先问能否只重修下学期来补足学分。再单独确认，原来的成绩是否仍会计入 GPA。",
+      "checklist": "报名补修网课前，先确认这三件事",
+      "steps": [
+        "请原校升学指导老师确认课程代码、缺哪个学期和多少学分。",
+        "请学校书面确认认可的机构和课程。问清要补修、完整重修，还是首次修读。",
+        "确认原成绩如何处理、是否另需考试，以及学校收到正式成绩单的截止日。"
+      ],
+      "recipient": "可以这样问原校指导老师",
+      "message": "您好，我们想留在原校补一门课。请问缺的是哪个课程代码、哪个学期、多少学分？学校认可哪些线上机构和课程？原成绩还会计入 GPA 吗？是否另需考试？最晚何时需要收到正式成绩单？谢谢！",
+      "notice": "这里提供的是 GIIS 免费练习，不授予学分，不更改成绩，也不出具正式成绩单。本页不出售补学分课程。"
+    }
+  },
+  "algebra": {
+    "en": {
+      "heading": "Can your child do the math but not read the word problem?",
+      "intro": "Algebra 1 problems hide the math inside short English phrases. Learn which words signal a one-time amount, a repeated amount or a limit, then practice turning a sentence into an equation.",
+      "phrasesTitle": "English phrases that change the equation",
+      "columns": [
+        "Phrase",
+        "What it tells you",
+        "In the equation"
+      ],
+      "phrases": [
+        [
+          "$3 per hour, $3 for each hour",
+          "The amount repeats",
+          "3h"
+        ],
+        [
+          "one-time fee, flat fee, $5 to unlock",
+          "Paid once, whatever the quantity",
+          "+ 5"
+        ],
+        [
+          "for 4 hours, lasts 4 hours",
+          "A quantity, not a price",
+          "h = 4"
+        ],
+        [
+          "at most, no more than",
+          "The value can equal the limit or be smaller",
+          "≤"
+        ],
+        [
+          "at least, no less than",
+          "The value can equal the limit or be larger",
+          "≥"
+        ],
+        [
+          "5 less than a number",
+          "Start with the number, then subtract 5",
+          "n − 5, not 5 − n"
+        ],
+        [
+          "twice as many as Mia has",
+          "Double Mia’s amount",
+          "2m"
+        ],
+        [
+          "shared equally among 4 people",
+          "Divide by the number of people",
+          "÷ 4"
+        ]
+      ],
+      "examplesTitle": "Three problems where grabbing the numbers goes wrong",
+      "passageLabel": "Problem",
+      "answerLabel": "Work it out",
+      "trapLabel": "Common mistake",
+      "examples": [
+        {
+          "title": "The fee comes second",
+          "passage": "Tickets cost $9 each. The theater adds one $4 service fee to the whole order. What is the total cost of t tickets?",
+          "answer": "The $9 repeats for every ticket and the $4 happens once. The total is 9t + 4 dollars. Check with 2 tickets: 18 + 4 = $22.",
+          "trap": "Writing 4t + 9 swaps the two prices. The order of the numbers in the sentence does not decide which one multiplies t."
+        },
+        {
+          "title": "One number is not needed",
+          "passage": "Three friends rent one boat. The boat costs $12 per hour with no other fees. They use it for 2 hours. What is the total cost?",
+          "answer": "One boat for 2 hours costs 12 × 2 = $24. The number of friends would matter only if the question asked for each person’s share.",
+          "trap": "Multiplying by 3 charges for three boats. Ask what the question wants before using every number."
+        },
+        {
+          "title": "“Less than” reverses the order",
+          "passage": "Noah has 15 cards. That is 3 less than Mia has. How many cards does Mia have?",
+          "answer": "Let m be Mia’s cards. Noah has m − 3, so m − 3 = 15 and m = 18.",
+          "trap": "Seeing “less” and computing 15 − 3 = 12 gives Mia fewer cards than Noah. The sentence says Noah has fewer."
+        }
+      ],
+      "routineTitle": "A four-step routine for home",
+      "routine": [
+        "Read the last sentence first. Say what the answer will count: dollars, hours or cards.",
+        "Underline each number together with its unit.",
+        "Mark each amount “once” or “repeats”.",
+        "Write the equation, then test it with a small number such as 1 or 2."
+      ],
+      "faqTitle": "Questions families ask",
+      "notice": "Free GIIS practice is checked automatically. It earns no school credit, does not assess grade level and is not a placement test.",
+      "practiceTitle": "Try six word problems",
+      "practiceText": "Three guided problems, then three new situations without hints. Your child gets a short report. Free, no sign-in.",
+      "practice": "Start free practice →",
+      "more": "See Algebra I sample lessons"
+    },
+    "zh": {
+      "heading": "孩子会算数学，却看不懂英文应用题？",
+      "intro": "美国代数 1 的应用题，常把数学关系藏在几个简短的英文说法里。先认出哪笔钱只付一次、哪笔会重复、哪里有上限，再把句子写成方程。",
+      "phrasesTitle": "这些英文说法，会改变方程怎么写",
+      "columns": [
+        "英文说法",
+        "意思",
+        "写进方程"
+      ],
+      "phrases": [
+        [
+          "$3 per hour, $3 for each hour",
+          "每小时 3 美元，会重复计算",
+          "3h"
+        ],
+        [
+          "one-time fee, flat fee, $5 to unlock",
+          "只付一次，与数量无关",
+          "+ 5"
+        ],
+        [
+          "for 4 hours, lasts 4 hours",
+          "这是时长，不是价格",
+          "h = 4"
+        ],
+        [
+          "at most, no more than",
+          "最多，可以等于上限",
+          "≤"
+        ],
+        [
+          "at least, no less than",
+          "至少，可以等于下限",
+          "≥"
+        ],
+        [
+          "5 less than a number",
+          "比某个数少 5，先写那个数再减",
+          "n − 5，不是 5 − n"
+        ],
+        [
+          "twice as many as Mia has",
+          "Mia 的两倍",
+          "2m"
+        ],
+        [
+          "shared equally among 4 people",
+          "平均分给 4 个人",
+          "÷ 4"
+        ]
+      ],
+      "examplesTitle": "三道不能“看到数字就套”的题",
+      "passageLabel": "英文原题",
+      "answerLabel": "怎么想",
+      "trapLabel": "常见错误",
+      "examples": [
+        {
+          "title": "一次性费用写在后面",
+          "passage": "Tickets cost $9 each. The theater adds one $4 service fee to the whole order. What is the total cost of t tickets?",
+          "answer": "each 表示每张票 9 美元，会随张数增加。整笔订单只加一次 4 美元，所以总价是 9t + 4 美元。用 2 张票检查，18 + 4 = 22 美元。",
+          "trap": "写成 4t + 9，把两种费用对调了。哪个数字乘以 t，要看意思，不能只看出现的先后。"
+        },
+        {
+          "title": "有一个数字用不到",
+          "passage": "Three friends rent one boat. The boat costs $12 per hour with no other fees. They use it for 2 hours. What is the total cost?",
+          "answer": "租的是一条船，2 小时共 12 × 2 = 24 美元。只有问每人分摊多少钱时，才需要用到 3 个人。",
+          "trap": "再乘以 3，就成了租三条船。先看清楚问什么，不必用上每个数字。"
+        },
+        {
+          "title": "less than 的顺序相反",
+          "passage": "Noah has 15 cards. That is 3 less than Mia has. How many cards does Mia have?",
+          "answer": "设 Mia 有 m 张。Noah 比 Mia 少 3 张，所以 m − 3 = 15，m = 18。",
+          "trap": "看到 less 就算 15 − 3 = 12，会变成 Mia 比 Noah 少。原文说的是 Noah 比较少。"
+        }
+      ],
+      "routineTitle": "在家陪孩子读题，可以用这四步",
+      "routine": [
+        "先读最后一句，说出答案要算的是美元、小时，还是张数。",
+        "把每个数字和它的单位一起圈出来。",
+        "在每笔金额旁标上“只算一次”或“会重复”。",
+        "写出方程后，用 1 或 2 这样的小数字代进去检查。"
+      ],
+      "faqTitle": "家长常见问题",
+      "notice": "GIIS 免费练习由电脑自动批改，不授予学分，不判断年级程度，也不是分班考试。",
+      "practiceTitle": "让孩子试做六道英文应用题",
+      "practiceText": "先做三道有讲解的题，再换三个新情境自己做。做完可看简短的家长报告。免费，不用注册。",
+      "practice": "开始免费试做 →",
+      "more": "浏览代数 1 示范课"
+    }
+  }
+}

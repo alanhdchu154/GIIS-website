@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import styles from './Footer.module.css';
+import { localizePath } from '../../seo/localePaths';
 
 const SCHOOL_PHONE = '+1 (813) 501-5756';
 const SCHOOL_EMAIL = 'admissions@genesisideas.school';
@@ -13,6 +14,7 @@ const NAV_COLS = [
       { en: 'Academics Overview', zh: '学术概览', to: '/academics' },
       { en: 'Lesson Library', zh: '课程库', to: '/lessons' },
       { en: 'Academic Pathways', zh: '学习路径', to: '/pathways' },
+      { en: 'Algebra Word Problems', zh: '英文数学应用题', to: '/algebra-word-problems' },
       { en: 'Course Catalog', zh: '课程目录', to: '/academics#course-catalog' },
     ],
   },
@@ -109,7 +111,7 @@ function Footer({ language }) {
               {col.links.map((l) => (
                 <li key={l.to}>
                   <Link
-                    to={l.to}
+                    to={localizePath(l.to, language)}
                     style={{ color: 'rgba(255,255,255,0.65)', textDecoration: 'none', fontSize: '14px', transition: 'color 0.15s' }}
                     onMouseEnter={linkHover}
                     onMouseLeave={linkLeave}
@@ -149,7 +151,7 @@ function Footer({ language }) {
             ].map((l) => (
               <Link
                 key={l.to}
-                to={l.to}
+                to={localizePath(l.to, language)}
                 style={{ color: 'rgba(255,255,255,0.45)', textDecoration: 'none', fontSize: '13px', transition: 'color 0.15s' }}
                 onMouseEnter={legalHover}
                 onMouseLeave={legalLeave}

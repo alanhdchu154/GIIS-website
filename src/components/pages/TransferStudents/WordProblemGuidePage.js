@@ -1,0 +1,66 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import Nav from '../../main/Nav';
+import pages from '../../../seo/publicPages.json';
+import guideContent from '../../../seo/guideContent.json';
+import './credit-guides.css';
+
+export default function WordProblemGuidePage({ language, toggleLanguage }) {
+  const lang = language === 'zh' ? 'zh' : 'en';
+  const data = guideContent.algebra[lang];
+  const page = pages[lang === 'zh' ? '/zh/algebra-word-problems' : '/algebra-word-problems'];
+  const practiceUrl = '/try/algebra/#try-' + lang;
+  return (
+    <>
+      <div className="row"><Nav language={language} toggleLanguage={toggleLanguage} /></div>
+      <article className="credit-guide cg-words">
+        <header className="cg-head">
+          <div className="cg-width">
+            <h1>{data.heading}</h1>
+            <p>{data.intro}</p>
+            <a className="cg-practice cg-start" href={practiceUrl} referrerPolicy="no-referrer">{data.practice}</a>
+          </div>
+        </header>
+        <div className="cg-width cg-body">
+          <section className="cg-wide">
+            <h2>{data.phrasesTitle}</h2>
+            <table>
+              <thead><tr>{data.columns.map(name => <th key={name} scope="col">{name}</th>)}</tr></thead>
+              <tbody>
+                {data.phrases.map(([phrase, meaning, math]) => (
+                  <tr key={phrase}><th scope="row" lang="en">{phrase}</th><td>{meaning}</td><td>{math}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </section>
+          <section className="cg-wide">
+            <h2>{data.examplesTitle}</h2>
+            {data.examples.map(item => (
+              <div className="cg-problem" key={item.title}>
+                <h3>{item.title}</h3>
+                <blockquote lang="en">{item.passage}</blockquote>
+                <p><strong>{data.answerLabel}</strong> {item.answer}</p>
+                <p><strong>{data.trapLabel}</strong> {item.trap}</p>
+              </div>
+            ))}
+          </section>
+          <section className="cg-wide">
+            <h2>{data.routineTitle}</h2>
+            <ol>{data.routine.map(step => <li key={step}>{step}</li>)}</ol>
+          </section>
+          <section className="cg-next">
+            <h2>{data.practiceTitle}</h2>
+            <p>{data.practiceText}</p>
+            <a className="cg-practice" href={practiceUrl} referrerPolicy="no-referrer">{data.practice}</a>
+            <Link to="/lessons">{data.more}</Link>
+            <p className="cg-boundary">{data.notice}</p>
+          </section>
+          <section className="cg-faq">
+            <h2>{data.faqTitle}</h2>
+            {page.questions.map(q => <details key={q[lang][0]}><summary>{q[lang][0]}</summary><p>{q[lang][1]}</p></details>)}
+          </section>
+        </div>
+      </article>
+    </>
+  );
+}

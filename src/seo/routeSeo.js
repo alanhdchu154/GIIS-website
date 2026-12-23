@@ -24,3 +24,11 @@ export function getRouteSeo(pathname) {
     robots: indexable ? 'index, follow' : 'noindex, nofollow',
   };
 }
+
+/** Reciprocal hreflang set for pages that have one URL per language. */
+export function languageAlternates(route) {
+  const page = pages[route];
+  if (!page?.alternate) return [];
+  const [en, zh] = page.lang === 'zh' ? [page.alternate, route] : [route, page.alternate];
+  return [['en', SITE_ORIGIN + en], ['zh-Hans', SITE_ORIGIN + zh], ['x-default', SITE_ORIGIN + en]];
+}
