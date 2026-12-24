@@ -83,7 +83,7 @@ function Guide({ recovery, lang }) {
         <section className="cg-next">
           <h2>{t('Try an Algebra I problem together', '一起试做一道代数 I 应用题')}</h2>
           <p>{t('See a worked solution and a practice report. Free, no sign-in, no academic credit. Answers stay on this page.', '试做后可看解题过程和练习报告。免费、免登录、不授学分，答案仅保留在练习页面。')}</p>
-          <a className="cg-practice" href={english ? '/try/algebra/#try-en' : '/try/algebra/#try-zh'} referrerPolicy="no-referrer">
+          <a className="cg-practice" href={'/try/algebra/?src=' + (recovery ? 'guide-' : 'transfer-') + lang + '#try-' + lang} referrerPolicy="no-referrer">
             {t('Try free practice →', '免费试做 →')}
           </a>
           <Link to={to('/algebra-word-problems')}>{t('Read the word problem guide', '看英文应用题讲解')}</Link>

@@ -214,7 +214,7 @@ function LessonsLibraryMain({ language, toggleLanguage }) {
                 {course.name} <span style={{ fontSize: 13, fontWeight: 750, color: '#8a90a2' }}>{isEn ? `(${course.lessons.length} lessons)` : `(${course.lessons.length} 节课)`}</span>
               </summary>
               {course.name === 'Algebra I' && (
-                <a href={isEn ? '/try/algebra/#try-en' : '/try/algebra/#try-zh'}
+                <a href={isEn ? '/try/algebra/?src=courses#try-en' : '/try/algebra/?src=courses#try-zh'}
                   referrerPolicy="no-referrer" style={{ color: NAVY_2, fontWeight: 700, display: 'inline-block', padding: '10px 18px 18px' }}>
                   {isEn ? 'Try a free, non-credit algebra problem' : '免费试做一道代数应用题（非学分）'}
                 </a>

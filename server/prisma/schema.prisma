@@ -651,3 +651,19 @@ model ProcessedStripeEvent {
 
   @@index([processedAt])
 }
+
+/// Zero-PII anonymous daily funnel counts for the free non-credit self-study
+/// pilot (/try/algebra/). Stores only allowlisted aggregate counters — no IP,
+/// no cookies, no user-agent, no answers, and no relation to any student,
+/// enrollment, parent, or subscription table.
+model SelfStudyFunnelDaily {
+  day       String   /// UTC YYYY-MM-DD
+  event     String   /// allowlisted event key
+  lang      String   /// "zh" | "en"
+  source    String   /// allowlisted ?src= key (default "direct")
+  count     Int      @default(0)
+  updatedAt DateTime @updatedAt
+
+  @@id([day, event, lang, source])
+  @@index([day])
+}

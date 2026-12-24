@@ -34,6 +34,7 @@ const adminDocumentsRoutes = require('./routes/admin-documents');
 const adminEmailLogRoutes = require('./routes/admin-email-logs');
 const enrollmentVerificationRoutes = require('./routes/enrollment-verification');
 const staffRoutes = require('./routes/staff');
+const publicSelfStudyFunnelRoutes = require('./routes/public-self-study-funnel');
 
 if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 16) {
   console.warn('[warn] Set a strong JWT_SECRET in .env (16+ chars) before production.');
@@ -149,7 +150,18 @@ app.use('/api/admin/weekly-report', weeklyReportRoutes);
 app.use('/api/admin/documents', adminDocumentsRoutes);
 app.use('/api/admin/email-logs', adminEmailLogRoutes);
 app.use('/api/enrollment-verification', publicWriteLimiter, enrollmentVerificationRoutes);
+// Lightweight limiter for anonymous zero-PII self-study funnel counters.
+const funnelLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: Number(process.env.FUNNEL_RATE_LIMIT_MAX || 120),
+  standardHeaders: true,
+  legacyHeaders: false,
+  validate: { xForwardedForHeader: false },
+  message: { error: 'Too many requests, please try again later.' },
+});
+
 app.use('/api/admin/staff', staffRoutes);
+app.use('/api/public/self-study-funnel', funnelLimiter, publicSelfStudyFunnelRoutes);
 
 app.use((req, res) => {
   res.status(404).json({ error: 'Not found', path: req.path });

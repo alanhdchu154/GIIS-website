@@ -9,7 +9,7 @@ export default function WordProblemGuidePage({ language, toggleLanguage }) {
   const lang = language === 'zh' ? 'zh' : 'en';
   const data = guideContent.algebra[lang];
   const page = pages[lang === 'zh' ? '/zh/algebra-word-problems' : '/algebra-word-problems'];
-  const practiceUrl = '/try/algebra/#try-' + lang;
+  const practiceUrl = '/try/algebra/?src=guide-' + lang + '#try-' + lang;
   return (
     <>
       <div className="row"><Nav language={language} toggleLanguage={toggleLanguage} /></div>

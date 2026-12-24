@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'self'">
 <link rel="icon" href="data:,">
 <title>GIIS Learning · 英文应用题试学</title>
 <style>
@@ -185,7 +185,7 @@ async function saveReport(){
   await lockedWrite(()=>{
     const raw=localStorage.getItem(saveKey);
     if(raw!==null){saveConflict=true;return;}
-    writeSaved({version:2,answers:[...answers],completedAt:new Date().toISOString(),reviews:{}});
+    if(writeSaved({version:2,answers:[...answers],completedAt:new Date().toISOString(),reviews:{}}))track('local_save_enabled');
     saveConflict=false;
   });
 }
@@ -393,7 +393,7 @@ function render(focus=true){
   document.title='GIIS Learning · '+t('英文应用题试学','Algebra word problems');
   document.getElementById('lang').textContent=t('English','简体中文');
   document.getElementById('scope').textContent=t('GIIS 自学练习 · 免费 · 非学分 · 无真人批改','GIIS practice · Free · Non-credit · Automatically checked');
-  document.getElementById('privacy').textContent=t('无需提供个人信息。报告可选择仅存于此浏览器，随时清除。','No personal details. Optionally save the report only in this browser and clear it at any time.');
+  document.getElementById('privacy').textContent=t('无需提供个人信息。仅记录匿名每日访问与完成次数，不收集姓名、Cookie 或作答内容；报告可选择仅存于此浏览器，随时清除。','No personal details. Only anonymous daily visit and completion counts are recorded (no cookies or answers). Optionally save the report only in this browser and clear it at any time.');
   app.innerHTML=({home,info,task,feedback,report,pick,extra:task,extraResult:feedback,review})[screen]();
   if(storageError)app.insertAdjacentHTML('afterbegin',`<p class="note" role="alert">${t('浏览器未能读取、保存或清除报告。当前画面仍可使用，请检查浏览器存储。','The browser could not read, save or clear the report. The current page is still available. Check browser storage.')}</p>`);
   if(focus){app.focus({preventScroll:true});window.scrollTo(0,0)}
@@ -415,18 +415,30 @@ app.addEventListener('click',async e=>{
   const action=btn.dataset.act;
   if(action==='print'){window.print();return}
   if(action==='save-report'){await saveReport();}
-  else if(action==='show-saved'){showSaved();}
+  else if(action==='show-saved'){showSaved();if(screen==='report')track('report_view','report_view');}
   else if(action==='restart'&&saved&&!await clearSaved()){render();return}
-  else if(action==='start'||action==='restart'){answers=[];extra=null;saveConflict=false;screen=action==='start'?'task':'home'}
-  else if(/^review-[17]$/.test(action)&&saved){activeReview=Number(action.slice(-1));if(dayOf(new Date())>=dueDate(activeReview)||saved.reviews[activeReview])screen='review';}
+  else if(action==='start'||action==='restart'){
+    answers=[];extra=null;saveConflict=false;screen=action==='start'?'task':'home';
+    if(action==='restart'){sentOnce.delete('diagnostic_start');sentOnce.delete('report_view');}
+    if(action==='start')track('diagnostic_start','diagnostic_start');
+  }
+  else if(/^review-[17]$/.test(action)&&saved){
+    activeReview=Number(action.slice(-1));
+    const due=dayOf(new Date())>=dueDate(activeReview);
+    if(due||saved.reviews[activeReview]){
+      screen='review';
+      if(due)track(activeReview===1?'day2_return':'day7_return',activeReview===1?'day2_return':'day7_return');
+    }
+  }
   else if(action==='submit'||action==='skip'){
     if(action==='submit'&&selected===null)return;
     if(screen==='review') {
       await submitReview(action==='skip'?null:selected);
-    }else if(screen==='extra'){extra=selected;screen='extraResult'}
+    }else if(screen==='extra'){extra=selected;screen='extraResult';track('followup_complete');}
     else if(screen==='task'&&answers.length<6){
       answers.push(action==='skip'?null:selected);
       screen=answers.length<=3?'feedback':answers.length===6?'report':'task';
+      if(answers.length===6){track('diagnostic_complete');track('report_view','report_view');}
     }
   }else if(action==='extra'){
     extraIndex=nextSkill();screen=extraIndex===null?'pick':'extra';
@@ -437,6 +449,27 @@ app.addEventListener('click',async e=>{
   selected=null;
   render();
 });
+const ALLOWED_SOURCES=new Set(['direct','transfer-en','transfer-zh','guide-en','guide-zh','home','courses','other']);
+const funnelSource=(()=>{
+  try{
+    const raw=new URLSearchParams(location.search||'').get('src');
+    if(!raw)return 'direct';
+    return ALLOWED_SOURCES.has(raw)?raw:'other';
+  }catch{return 'direct';}
+})();
+const sentOnce=new Set();
+function track(event,onceKey){
+  if(onceKey){if(sentOnce.has(onceKey))return;sentOnce.add(onceKey);}
+  try{
+    const body=JSON.stringify({event,lang:lang==='en'?'en':'zh',source:funnelSource});
+    if(typeof navigator!=='undefined'&&typeof navigator.sendBeacon==='function'&&typeof Blob==='function'){
+      if(navigator.sendBeacon('/api/public/self-study-funnel',new Blob([body],{type:'application/json'})))return;
+    }
+    if(typeof fetch==='function'){
+      fetch('/api/public/self-study-funnel',{method:'POST',headers:{'Content-Type':'application/json'},body,keepalive:true}).catch(()=>{});
+    }
+  }catch{}
+}
 if(location.hash==='#en'||location.hash==='#try-en')lang='en';
 window.addEventListener('storage',event=>{
   if(event.key!==saveKey&&event.key!==null)return;
@@ -446,8 +479,9 @@ window.addEventListener('storage',event=>{
   }catch{storageError=true;render(false)}
 });
 try{saved=readSaved();}catch{storageError=true}
-if(saved){answers=[...saved.answers];screen='report'}
-else if(['#try-en','#try-zh'].includes(location.hash))screen='task';
+track('page_view','page_view');
+if(saved){answers=[...saved.answers];screen='report';track('report_view','report_view');}
+else if(['#try-en','#try-zh'].includes(location.hash)){screen='task';track('diagnostic_start','diagnostic_start');}
 render(false);
 </script>
 </body></html>

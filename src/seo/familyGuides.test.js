@@ -19,7 +19,7 @@ const draw = (language, recovery) => (
 test.each(['en', 'zh'])('family paths keep decisions separate and do not collect records (%s)', lang => {
   const { container, rerender } = render(draw(lang, false));
   const link = () => container.querySelector('.cg-practice');
-  expect(link().getAttribute('href')).toBe('/try/algebra/#try-' + lang);
+  expect(link().getAttribute('href')).toBe('/try/algebra/?src=transfer-' + lang + '#try-' + lang);
   expect(container.querySelector('.cg-cost a')).toHaveAttribute('href', '/pricing');
   expect(container.querySelector('.cg-boundary')).toHaveTextContent(/unavailable|暂不受理/);
   fireEvent.click(screen.getAllByRole('checkbox')[0]);
@@ -55,7 +55,7 @@ test.each(['en', 'zh'])('word problem guide matches its initial HTML and leads t
     expect(first.body.textContent).toContain(text);
   }
   expect(container.querySelectorAll('.cg-practice')).toHaveLength(2);
-  container.querySelectorAll('.cg-practice').forEach(a => expect(a).toHaveAttribute('href', '/try/algebra/#try-' + lang));
+  container.querySelectorAll('.cg-practice').forEach(a => expect(a).toHaveAttribute('href', '/try/algebra/?src=guide-' + lang + '#try-' + lang));
   expect(container.querySelector('form, input, a[href="/apply"], a[href="/pricing"]')).toBeNull();
 });
 
@@ -81,13 +81,14 @@ test('anonymous practice stays outside the index and cannot submit answers', () 
   const markup = fs.readFileSync('public/try/algebra/index.html', 'utf8');
   const html = new DOMParser().parseFromString(markup, 'text/html');
   expect(html.querySelector('meta[name="robots"]').content).toContain('noindex');
-  expect(html.querySelector('meta[http-equiv="Content-Security-Policy"]').content).toMatch(/form-action 'none'; connect-src 'none'/);
+  expect(html.querySelector('meta[http-equiv="Content-Security-Policy"]').content).toMatch(/form-action 'none'; connect-src 'self'/);
   expect(html.querySelector('form, script[src], iframe, input, textarea, object, embed')).toBeNull();
   expect(html.querySelector('meta[name="referrer"]').content).toBe('no-referrer');
   expect(markup.match(/localStorage\.\w+/g)).toEqual([
     'localStorage.getItem', 'localStorage.setItem', 'localStorage.getItem', 'localStorage.removeItem',
   ]);
-  expect(markup).not.toMatch(/sessionStorage|indexedDB|document\.cookie|sendBeacon|fetch\(|XMLHttpRequest/);
+  expect(markup).not.toMatch(/sessionStorage|indexedDB|document\.cookie|XMLHttpRequest/);
+  expect(markup).toContain("'/api/public/self-study-funnel'");
   expect(fs.readFileSync('public/sitemap.xml', 'utf8')).not.toContain('/try/algebra');
 });
 
@@ -143,4 +144,59 @@ test('only an explicit save persists practice in this browser and restart clears
   expect(storage.removeItem).toHaveBeenCalledWith(key);
   expect([...store.entries()]).toEqual([['unrelated', 'keep']]);
   expect(openPractice().querySelector('#summary')).toBeNull();
+});
+
+test('transfer-students static HTML includes organic non-credit link to free practice', () => {
+  const template = fs.readFileSync('public/index.html', 'utf8');
+  const enHtml = new DOMParser().parseFromString(renderPage(template, '/transfer-students'), 'text/html');
+  const zhHtml = new DOMParser().parseFromString(renderPage(template, '/zh/transfer-students'), 'text/html');
+  expect(enHtml.querySelector('a[href="/try/algebra/?src=transfer-en#try-en"]')).not.toBeNull();
+  expect(zhHtml.querySelector('a[href="/try/algebra/?src=transfer-zh#try-zh"]')).not.toBeNull();
+});
+
+test('free practice emits only zero-PII anonymous funnel events and works offline', async () => {
+  const markup = fs.readFileSync('public/try/algebra/index.html', 'utf8');
+  const sent = [];
+  const mockFetch = jest.fn(async (url, opts) => {
+    sent.push({ url, body: JSON.parse(opts.body) });
+    return { ok: true, status: 204 };
+  });
+  const store = new Map();
+  const storage = {
+    getItem: name => store.get(name) ?? null,
+    setItem: (name, value) => store.set(name, value),
+    removeItem: name => store.delete(name),
+  };
+
+  const doc = new DOMParser().parseFromString(markup, 'text/html');
+  runInNewContext(doc.querySelector('script').textContent, {
+    document: doc,
+    window: { addEventListener: jest.fn(), scrollTo: jest.fn() },
+    location: { hash: '#try-en', search: '?src=transfer-en' },
+    navigator: { locks: { request: async (_name, action) => action() } },
+    localStorage: storage,
+    fetch: mockFetch,
+    URLSearchParams,
+  });
+
+  const act = name => doc.querySelector('[data-act="' + name + '"]').click();
+  for (let item = 0; item < 6; item++) {
+    doc.querySelector('[data-choice="0"]').click();
+    act('submit');
+    if (item < 3) act('next');
+  }
+  act('save-report');
+  await waitFor(() => expect(doc.querySelector('[data-act="save-report"]')).toBeNull());
+
+  expect(sent.every(s => s.url === '/api/public/self-study-funnel')).toBe(true);
+  expect(sent.map(s => s.body)).toEqual([
+    { event: 'page_view', lang: 'en', source: 'transfer-en' },
+    { event: 'diagnostic_start', lang: 'en', source: 'transfer-en' },
+    { event: 'diagnostic_complete', lang: 'en', source: 'transfer-en' },
+    { event: 'report_view', lang: 'en', source: 'transfer-en' },
+    { event: 'local_save_enabled', lang: 'en', source: 'transfer-en' },
+  ]);
+  for (const s of sent) {
+    expect(Object.keys(s.body).sort()).toEqual(['event', 'lang', 'source']);
+  }
 });

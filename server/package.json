@@ -34,7 +34,8 @@
     "audit:application-intake": "node scripts/repair-application-intake.js",
     "repair:application-intake": "node scripts/repair-application-intake.js --apply",
     "postinstall": "node scripts/prisma-env.cjs generate",
-    "test": "jest"
+    "test": "jest",
+    "report:self-study-funnel": "node scripts/self-study-funnel-report.js"
   },
   "dependencies": {
     "@prisma/client": "^5.22.0",

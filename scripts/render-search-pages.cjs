@@ -20,12 +20,18 @@ function guideBody({ guide, lang, questions }) {
   const g = guides[guide][lang];
   const faq = questions.map(q => '<h3>' + escape(q[lang][0]) + '</h3>' + p(q[lang][1])).join('');
   if (guide !== 'algebra') {
+    const src = (guide === 'transfer' ? 'transfer-' : 'guide-') + lang;
+    const practiceHref = '/try/algebra/?src=' + src + '#try-' + lang;
+    const practiceLabel = lang === 'zh' ? '免费试做代数 I 应用题（非学分）' : 'Try free, non-credit Algebra I practice';
+    const guideHref = lang === 'zh' ? '/zh/algebra-word-problems' : '/algebra-word-problems';
+    const guideLabel = lang === 'zh' ? '阅读英文应用题讲解' : 'Read the Algebra I word problem guide';
     return p(g.intro) + h2(g.checklist) + list(g.steps, 'ul') + p(g.notice) +
       h2(g.example) + p(g.situation) + p(g.answer) + h2(g.recipient) + p(g.message) +
+      '<p><a href="' + practiceHref + '">' + escape(practiceLabel) + '</a> · <a href="' + guideHref + '">' + escape(guideLabel) + '</a></p>' +
       h2(lang === 'zh' ? '家长常见问题' : 'Questions families ask') + faq;
   }
   const head = '<tr>' + g.columns.map(name => '<th scope="col">' + escape(name) + '</th>').join('') + '</tr>';
-  return p(g.intro) + '<p><a href="/try/algebra/#try-' + lang + '">' + escape(g.practice) + '</a></p>' +
+  return p(g.intro) + '<p><a href="/try/algebra/?src=guide-' + lang + '#try-' + lang + '">' + escape(g.practice) + '</a></p>' +
     h2(g.phrasesTitle) + '<table>' + head + g.phrases.map(cells => '<tr><th scope="row" lang="en">' + escape(cells[0]) + '</th>' + cells.slice(1).map(cell => '<td>' + escape(cell) + '</td>').join('') + '</tr>').join('') + '</table>' +
     h2(g.examplesTitle) + g.examples.map(item => '<h3>' + escape(item.title) + '</h3><blockquote lang="en">' +
       escape(item.passage) + '</blockquote>' + labeled(g.answerLabel, item.answer) + labeled(g.trapLabel, item.trap)).join('') +
