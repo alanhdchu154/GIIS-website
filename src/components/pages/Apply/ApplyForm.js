@@ -509,12 +509,12 @@ export default function ApplyForm({ language }) {
               </p>
               <p style={{ margin: '0 0 9px', color: '#4f5868', fontSize: 12.5, lineHeight: 1.65 }}>
                 {T(
-                  'After the parent confirms interest by email, admissions reviews the path within one business day and asks for missing records if needed. The family then chooses Self-Paced, Guided, or Premium before payment.',
-                  '家长通过邮件确认继续申请后，招生团队会在一个工作日内审核路径，必要时要求补充资料；家庭再于付款前自行选择 Self-Paced、Guided 或 Premium。'
+                  'Once you confirm by email, our admissions team will be notified and will review the application. We will email you if we need more records. Your family chooses an available support plan after review and before payment.',
+                  '家长点击邮件中的确认链接后，招生团队会收到通知并审核申请。如需补充资料，我们会通过家长邮箱联系您。审核后、付款前，家庭再选择可提供的支持方案。'
                 )}
               </p>
               <Link to="/consultation" style={{ color: '#2b3d6d', fontSize: 12.5, fontWeight: 800, textDecoration: 'underline', textUnderlineOffset: 3 }}>
-                {T('Prefer to talk first? Book a consultation.', '想先聊聊？预约免费咨询。')}
+                {T('Prefer to talk first? Request a consultation.', '想先聊聊？提交咨询请求。')}
               </Link>
             </div>
           </div>

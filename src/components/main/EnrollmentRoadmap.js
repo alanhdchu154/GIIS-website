@@ -215,7 +215,7 @@ export default function EnrollmentRoadmap({ language, variant = 'full', focus = 
             {!compact && (
               <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
                 <Link to="/apply" style={primaryButton}>{isEn ? 'Request path review' : '申请路径评估'}</Link>
-                <Link to="/consultation" style={secondaryButton}>{isEn ? 'Book consultation' : '预约咨询'}</Link>
+                <Link to="/consultation" style={secondaryButton}>{isEn ? 'Request consultation' : '提交咨询请求'}</Link>
                 <Link to="/trust-center" style={secondaryButton}>{isEn ? 'Verify GIIS first' : '先验证学校'}</Link>
               </div>
             )}

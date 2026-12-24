@@ -77,7 +77,7 @@ function HeroSection({ language }) {
 
           <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap', marginBottom: '14px' }}>
             <Link to="/consultation" style={ctaPrimary}>
-              {isEn ? 'Book a Free Consultation →' : '预约免费咨询 →'}
+              {isEn ? 'Request a Free Consultation →' : '提交免费咨询请求 →'}
             </Link>
             <Link to="/apply" style={ctaSecondary}>
               {isEn ? 'Start Your Application' : '开始申请'}

@@ -27,7 +27,7 @@ const CHECKS = [
     question: 'Can a parent find the pre-payment decision path from the homepage?',
     path: '/',
     evidence: [
-      'Book a Free Consultation',
+      'Request a Free Consultation',
       'Before You Pay',
       'Open Trust Center',
       'No payment is collected until the enrollment path is reviewed.',
@@ -44,7 +44,7 @@ const CHECKS = [
       'Official transcript workflow',
       'AI / Software Boundary',
       'School decisions still need review',
-      'Talk to the principal first',
+      'Request a school consultation',
     ],
   },
   {
@@ -100,7 +100,7 @@ const CHECKS = [
       'New student',
       'Transfer student',
       'No payment is collected here',
-      'within one business day',
+      'our admissions team will be notified and will review the application',
       'official transcripts or verifiable school records',
     ],
   },
@@ -110,7 +110,7 @@ const CHECKS = [
     path: '/consultation',
     evidence: [
       'Talk to the school before you decide.',
-      'Book a free consultation',
+      'Request a free consultation',
       'Student situation',
       'Transcript available?',
       'Desired start timing',

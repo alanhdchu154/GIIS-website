@@ -14,8 +14,8 @@ const FLOW_STEPS = [
     en: 'Admissions review',
     zh: '招生审核',
     body: {
-      en: 'Admissions reviews fit, grade level, records, timing, and support needs within one business day.',
-      zh: '招生团队会在一个工作日内审核适配度、年级、资料、时间线与支持需求。',
+      en: 'Our admissions team will review the student’s records, grade level, preferred start date and support needs to see whether GIIS is a good fit.',
+      zh: '招生团队会审核学生的资料、年级、希望入学的时间和支持需求，了解 GIIS 是否适合孩子。',
     },
   },
   {
@@ -116,37 +116,37 @@ export default function AdmissionsHandoffReceipt({
     {
       ...FLOW_STEPS[1],
       body: {
-        en: 'After parent confirmation, admissions reviews fit, grade level, records, timing, and support needs within one business day.',
-        zh: '家长确认继续申请后，招生团队会在一个工作日内审核适配度、年级、资料、时间线与支持需求。',
+        en: 'Once you confirm by email, our admissions team will be notified and will review the application.',
+        zh: '家长点击邮件中的确认链接后，招生团队会收到通知并审核申请。',
       },
     },
     ...FLOW_STEPS.slice(2),
   ] : FLOW_STEPS;
 
   const title = isConsultation
-    ? (isEn ? 'Consultation request received' : '咨询预约已收到')
+    ? (isEn ? 'Consultation request received' : '咨询请求已收到')
     : isTransfer
       ? (isEn ? 'Transfer Path Review received' : '转学路径评估已收到')
       : (isEn ? 'Application Path Review received' : '入学路径评估已收到');
 
   const summary = needsConfirmation
     ? {
-        en: 'Your application is saved and awaiting parent confirmation. Open the confirmation email to continue. The one-business-day admissions review period starts after confirmation. No payment is collected here.',
-        zh: '您的申请已保存，正在等待家长确认。请打开确认邮件继续申请；一个工作日的招生审核时间从家长确认后开始计算。此处不会收款。',
+        en: 'We saved your application. Please click the link in the confirmation email sent to the parent. This step is free.',
+        zh: '申请已保存。请家长点击确认邮件中的链接，学校才会收到审核通知。这一步不收款。',
       }
     : isConsultation
     ? {
-        en: 'Admissions will reach out within one business day to schedule a 15-20 minute conversation. No payment is collected here, and no payment is requested before review.',
-        zh: '招生团队会在一个工作日内联系您，安排一次 15-20 分钟咨询。此处不收款，审核前也不会要求付款。',
+        en: 'We received your consultation request. We will contact you to agree on a time for a 15–20 minute conversation. No payment is collected here, and no payment is requested before review.',
+        zh: '我们已收到您的咨询请求，会与您确认 15–20 分钟的通话时间。此处不收款，审核前也不会要求付款。',
       }
     : isTransfer
       ? {
-          en: "Admissions will review the student's prior credits, records, graduation timing, and support level within one business day before any payment step.",
-          zh: '招生团队会在一个工作日内审核学生既有学分、资料、毕业时间与支持层级，再进入任何付款步骤。',
+          en: "Before payment, our admissions team will review the student’s prior credits, school records, graduation timeline and support needs.",
+          zh: '付款前，招生团队会审核学生的既有学分、在校记录、毕业时间和支持需求。',
         }
       : {
-          en: "Admissions will review the student's grade level, placement needs, family concern, and support level within one business day before any payment step.",
-          zh: '招生团队会在一个工作日内审核学生年级、分班需求、家庭关注点与支持层级，再进入任何付款步骤。',
+          en: "Before payment, our admissions team will review the student’s grade level, placement needs, family concerns and support needs.",
+          zh: '付款前，招生团队会审核学生的年级、分班需求、家庭关心的问题和所需支持。',
         };
 
   return (
@@ -173,13 +173,16 @@ export default function AdmissionsHandoffReceipt({
             {title}
           </h1>
           <p style={{ color: 'rgba(255,255,255,0.76)', fontSize: embedded ? 13.5 : 15, lineHeight: 1.7, margin: 0 }}>
-            {pick(summary, isEn)} {parentEmail ? (isEn ? 'We will use ' : '我们会使用 ') : ''}
+            {pick(summary, isEn)} {parentEmail ? (isEn ? 'Contact email for any follow-up: ' : '后续联系邮箱：') : ''}
             {parentEmail ? <strong style={{ color: '#fff' }}>{parentEmail}</strong> : null}
-            {parentEmail ? (isEn ? ' for follow-up.' : ' 进行后续联系。') : null}
+            {parentEmail ? (isEn ? '.' : '。') : null}
           </p>
         </div>
 
         <div style={{ padding: embedded ? '22px 24px 24px' : '30px 38px 34px' }}>
+          <p style={{ color: '#5c6578', fontSize: 13, lineHeight: 1.65, margin: '0 0 16px' }}>
+            {isEn ? 'Submitting a request does not confirm an appointment or guarantee admission. Any already confirmed arrangements remain in effect.' : '提交请求不代表预约成功，也不保证录取。已确认的安排仍然有效。'}
+          </p>
           <div className="admissions-receipt-flow" style={{ display: 'grid', gridTemplateColumns: 'repeat(5, minmax(0, 1fr))', gap: 10, marginBottom: 24 }}>
             {flowSteps.map((step, index) => (
               <div key={step.en} style={{ border: '1px solid #e1e7f0', borderRadius: 8, padding: '13px 12px', background: index === 0 ? '#f4f8ff' : '#fafbfe', minHeight: 132 }}>
@@ -255,6 +258,7 @@ export default function AdmissionsHandoffReceipt({
           </div>
 
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 22 }}>
+            <a href={isEn ? '/try/algebra/#try-en' : '/try/algebra/#try-zh'} style={secondaryLink}>{isEn ? 'Try free non-credit algebra practice' : '免费试做非学分代数练习'}</a>
             <Link to="/trust-center" style={primaryLink}>{isEn ? 'Open Trust Center' : '打开信任中心'}</Link>
             <Link to="/parent/demo" style={secondaryLink}>{isEn ? 'Preview Parent Dashboard' : '预览家长面板'}</Link>
             <Link to="/pricing" style={secondaryLink}>{isEn ? 'Review Pricing' : '查看价格'}</Link>

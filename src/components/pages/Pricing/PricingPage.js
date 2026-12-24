@@ -657,7 +657,7 @@ export default function PricingPage({ language, toggleLanguage }) {
               {isEn ? 'Review admissions path' : '查看招生路径'}
             </Link>
             <Link to="/consultation" style={{ padding: '13px 28px', borderRadius: 8, border: '2px solid rgba(255,255,255,0.3)', color: '#fff', fontWeight: 750, textDecoration: 'none' }}>
-              {isEn ? 'Book a free consultation' : '预约免费咨询'}
+              {isEn ? 'Request a free consultation' : '提交免费咨询请求'}
             </Link>
           </div>
         </div>

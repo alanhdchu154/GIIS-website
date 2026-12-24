@@ -142,12 +142,12 @@ function ConsultationPage({ language, toggleLanguage }) {
   return (
     <>
       <Helmet>
-        <title>{isEn ? 'Book a Consultation' : '预约咨询'} | Genesis of Ideas International School</title>
+        <title>{isEn ? 'Request a Consultation' : '提交咨询请求'} | Genesis of Ideas International School</title>
         <meta
           name="description"
           content={isEn
-            ? 'Talk with GIIS before you pay. Book a free consultation with President & Principal Shiyu Zhang, Ph.D. about fit, transfer credits, plans, and parent visibility.'
-            : '付款前先和学校谈一谈。免费预约与校长章诗雨博士的咨询，了解孩子是否适合、转学分、方案选择与家长可见度。'}
+            ? 'Request a free consultation about school fit, transfer credits, support plans and how to follow your child’s progress. We will confirm the time with you.'
+            : '您可以申请免费咨询，了解转学分、支持方案、如何查看孩子的进度，以及 GIIS 是否适合孩子。我们会与您确认时间。'}
         />
       </Helmet>
 
@@ -164,8 +164,8 @@ function ConsultationPage({ language, toggleLanguage }) {
           </h1>
           <p style={{ color: 'rgba(255,255,255,0.72)', fontSize: 16, lineHeight: 1.75, margin: 0, maxWidth: 640 }}>
             {isEn
-              ? 'A free, no-pressure conversation about whether GIIS fits your child. We will tell you honestly if it does not.'
-              : '一次免费、没有推销压力的对话，聊聊 GIIS 是否适合您的孩子。如果不适合，我们会诚实告诉您。'}
+              ? 'Tell us what you would like to discuss and when you are free. We will contact you to find a time that works for both of us.'
+              : '请告诉我们您想了解什么、什么时候方便。我们会联系您，一起确定咨询时间。'}
           </p>
         </div>
       </section>
@@ -203,8 +203,8 @@ function ConsultationPage({ language, toggleLanguage }) {
             </p>
             <p style={{ fontSize: 14.5, lineHeight: 1.8, color: '#3a3f4c', margin: '0 0 26px' }}>
               {isEn
-                ? 'Consultations are conducted in English or Chinese, whichever is more comfortable for your family.'
-                : '咨询可用中文或英文进行，以您的家庭沟通最舒服的语言为准。'}
+                ? 'Choose English or Chinese for the conversation. We will confirm the time and who will speak with you.'
+                : '您可选择中文或英文。我们会与您确认咨询时间及由谁与您交谈。'}
             </p>
 
             <h3 style={{ fontSize: 15, fontWeight: 850, color: NAVY, margin: '0 0 12px' }}>
@@ -230,7 +230,7 @@ function ConsultationPage({ language, toggleLanguage }) {
                 📞 <a href="tel:+18135015756" style={{ color: NAVY, fontWeight: 600 }}>+1 (813) 501-5756</a>
               </p>
               <p style={{ margin: 0, fontSize: 13.5, color: '#3a3f4c' }}>
-                💬 {isEn ? 'WeChat available — mention it in the form and we will share the ID.' : '可加微信——在表单中注明，我们会提供微信号。'}
+                💬 {isEn ? 'You may indicate your WeChat preference in the request.' : '您可在请求中注明微信联系偏好。'}
               </p>
             </div>
           </div>
@@ -257,10 +257,10 @@ function ConsultationPage({ language, toggleLanguage }) {
                 <p hidden><label>Do not fill: <input name="bot-field" /></label></p>
 
                 <h3 style={{ fontSize: 20, fontWeight: 850, color: NAVY, margin: '0 0 6px' }}>
-                  {isEn ? 'Book a free consultation' : '预约免费咨询'}
+                  {isEn ? 'Request a free consultation' : '提交免费咨询请求'}
                 </h3>
                 <p style={{ fontSize: 13, color: '#777', margin: '0 0 22px', lineHeight: 1.6 }}>
-                  {isEn ? 'About 15–20 minutes. No payment required, no obligation.' : '约 15–20 分钟。无需付款，没有任何义务。'}
+                  {isEn ? 'About 15–20 minutes, once we agree on a time. No payment required, no obligation.' : '双方确认时间后，咨询约需 15–20 分钟。无需付款，没有任何义务。'}
                 </p>
 
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '14px 16px' }}>
@@ -356,13 +356,13 @@ function ConsultationPage({ language, toggleLanguage }) {
                 }}>
                   {isSubmitting
                     ? (isEn ? 'Submitting request...' : '正在提交...')
-                    : (isEn ? 'Request consultation →' : '提交预约 →')}
+                    : (isEn ? 'Request consultation →' : '提交咨询请求 →')}
                 </button>
 
                 <p style={{ fontSize: 11, color: '#aaa', textAlign: 'center', margin: '12px 0 0', lineHeight: 1.5 }}>
                   {isEn
-                    ? '* Required fields. We respond within one business day and never share your information.'
-                    : '* 必填项。我们会在一个工作日内回复，且不会共享您的个人信息。'}
+                    ? '* Required fields. We will contact you to arrange a time. Submitting a request does not confirm an appointment.'
+                    : '* 必填项。我们会联系您安排时间。提交请求不代表已确认预约。'}
                 </p>
               </form>
             )}

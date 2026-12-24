@@ -242,7 +242,7 @@ function GraduateStoriesPage({ language, toggleLanguage }) {
             </p>
             <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
               <Link to="/consultation" style={{ padding: '13px 26px', borderRadius: 8, background: GOLD, color: '#172033', fontWeight: 850, textDecoration: 'none', fontSize: 14 }}>
-                {isEn ? 'Book a free consultation' : '预约免费咨询'}
+                {isEn ? 'Request a free consultation' : '提交免费咨询请求'}
               </Link>
               <Link to="/trust-center" style={{ padding: '12px 24px', borderRadius: 8, border: '1.5px solid rgba(255,255,255,0.35)', color: '#fff', fontWeight: 800, textDecoration: 'none', fontSize: 14 }}>
                 {isEn ? 'Verify the school first' : '先验证这所学校'}

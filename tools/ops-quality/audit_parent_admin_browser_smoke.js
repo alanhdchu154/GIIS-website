@@ -16,7 +16,7 @@ const ROUTES = [
       'Talk to the school before you decide.',
       'Shiyu Zhang, Ph.D.',
       'What a consultation covers',
-      'Book a free consultation',
+      'Request a free consultation',
       'Request consultation',
     ],
   },
@@ -25,7 +25,7 @@ const ROUTES = [
     path: '/consultation',
     expected: [
       'Consultation request received',
-      'Admissions will reach out within one business day',
+      'We will contact you to agree on a time for a 15–20 minute conversation',
       'Trust Center',
       'Preview Parent Dashboard',
     ],
@@ -54,7 +54,7 @@ const ROUTES = [
     name: 'homepage contact submit',
     path: '/',
     expected: [
-      "We'll be in touch!",
+      "Inquiry received",
       'Thank you for your inquiry',
     ],
     afterLoad: async (page) => {
@@ -72,7 +72,7 @@ const ROUTES = [
       await app.locator('input[name="email"]').fill('jordan@example.com');
       await app.locator('textarea[name="message"]').fill('We want to understand tuition and transfer timing.');
       await page.getByRole('button', { name: /Submit Inquiry/ }).click();
-      await page.getByText("We'll be in touch!").waitFor({ state: 'visible', timeout: 5000 });
+      await page.getByText("Inquiry received").waitFor({ state: 'visible', timeout: 5000 });
     },
   },
   {

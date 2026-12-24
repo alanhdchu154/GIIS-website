@@ -26,7 +26,7 @@ const ROUTES = [
     path: '/',
     name: 'homepage',
     expected: [
-      'Book a Free Consultation',
+      'Request a Free Consultation',
       'Talk to the school before you apply.',
       'No payment is collected until the enrollment path is reviewed.',
       'Before You Pay',
@@ -38,7 +38,7 @@ const ROUTES = [
     name: 'consultation',
     expected: [
       'Talk to the school before you decide.',
-      'Book a free consultation',
+      'Request a free consultation',
       'Student situation',
       'Transcript available?',
       'Desired start timing',
@@ -71,7 +71,7 @@ const ROUTES = [
     name: 'trust center',
     expected: [
       'Trust Center',
-      'Talk to the principal first',
+      'Request a school consultation',
       'Florida-registered private school',
       '24-credit framework',
     ],

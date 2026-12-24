@@ -61,7 +61,7 @@ const checks = [
     id: 'homepage-consultation-first',
     file: 'src/components/pages/Homepage/Homepage/HeroSection.js',
     ok: /to="\/consultation"/.test(files.homeHero) &&
-      /Book a Free Consultation/.test(files.homeHero) &&
+      /Request a Free Consultation/.test(files.homeHero) &&
       /Talk to the school before you apply/.test(files.homeHero) &&
       /No payment is collected until the enrollment path is reviewed/.test(files.homeHero) &&
       /to="\/trust-center"/.test(files.homeHero),
@@ -131,7 +131,7 @@ const checks = [
   {
     id: 'nav-consultation',
     file: 'src/i18n/siteStrings.js',
-    ok: /Book a Consultation/.test(files.navStrings) && /预约咨询/.test(files.navStrings) && /to: '\/consultation'/.test(files.navStrings),
+    ok: /Request a Consultation/.test(files.navStrings) && /提交咨询请求/.test(files.navStrings) && /to: '\/consultation'/.test(files.navStrings),
     message: 'Admission navigation must expose consultation in both languages.',
   },
   {
@@ -156,7 +156,7 @@ const checks = [
     ok: /New student/.test(files.apply) &&
       /Transfer student/.test(files.apply) &&
       /No payment is collected here/.test(files.apply) &&
-      /within one business day/.test(files.apply) &&
+      /our admissions team will be notified and will review the application/.test(files.apply) &&
       /to="\/consultation"/.test(files.apply) &&
       /official transcripts or verifiable school records/.test(files.apply),
     message: 'Apply page must clearly separate new/transfer paths, consultation fallback, and no-payment-before-review.',
@@ -181,7 +181,7 @@ const checks = [
       /Plan recommendation/.test(files.admissionsReceipt) &&
       /Payment after review/.test(files.admissionsReceipt) &&
       /Records preparation/.test(files.admissionsReceipt) &&
-      /within one business day/.test(files.admissionsReceipt) &&
+      /our admissions team will be notified and will review the application/.test(files.admissionsReceipt) &&
       /No payment before review/.test(files.admissionsReceipt) &&
       /Open Trust Center/.test(files.admissionsReceipt) &&
       /Preview Parent Dashboard/.test(files.admissionsReceipt) &&
@@ -273,7 +273,7 @@ const checks = [
     id: 'trust-links-consultation',
     file: 'src/components/pages/TrustCenter/TrustCenterPage.js',
     ok: /to="\/consultation"/.test(files.trust) &&
-      /Talk to the principal first/.test(files.trust) &&
+      /Request a school consultation/.test(files.trust) &&
       /to: '\/refund-policy'/.test(files.trust),
     message: 'Trust Center must offer a human consultation path.',
   },
@@ -299,7 +299,7 @@ const checks = [
   {
     id: 'admission-links-consultation',
     file: 'src/components/pages/Admission/AdmissionMain.js',
-    ok: /to="\/consultation"/.test(files.admission) && /Book a Free Consultation/.test(files.admission),
+    ok: /to="\/consultation"/.test(files.admission) && /Request a Free Consultation/.test(files.admission),
     message: 'Admission page must expose consultation alongside apply/transfer paths.',
   },
   {

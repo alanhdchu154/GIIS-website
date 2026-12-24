@@ -218,7 +218,7 @@ function TrustCenterPage({ language, toggleLanguage }) {
                 {isEn ? 'Read school profile' : '查看学校简介'}
               </Link>
               <Link to="/consultation" style={secondaryDarkLink}>
-                {isEn ? 'Talk to the principal first' : '先和校长聊聊'}
+                {isEn ? 'Request a school consultation' : '提交学校咨询请求'}
               </Link>
             </div>
           </div>

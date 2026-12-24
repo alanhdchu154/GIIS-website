@@ -34,14 +34,14 @@ export function getNavStrings(language) {
           { label: 'New Student Path',       to: '/admission' },
           { label: 'Transfer Path Review',   to: '/transfer-students' },
           { label: 'Tuition & Pricing',      to: '/pricing' },
-          { label: 'Book a Consultation',    to: '/consultation' },
+          { label: 'Request a Consultation',    to: '/consultation' },
           { label: 'Apply Now',              to: '/apply' },
         ]
       : [
           { label: '一般新生路径', to: '/admission' },
           { label: '转学生入学', to: '/zh/transfer-students' },
           { label: '学费与价格', to: '/pricing' },
-          { label: '预约咨询',   to: '/consultation' },
+          { label: '提交咨询请求',   to: '/consultation' },
           { label: '立即申请',   to: '/apply' },
         ],
     dropdownStudents: en

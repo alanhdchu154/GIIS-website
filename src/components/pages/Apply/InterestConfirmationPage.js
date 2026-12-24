@@ -48,8 +48,8 @@ export default function InterestConfirmationPage({ language }) {
             ) : confirmed ? (
               <>
                 <p>{T(
-                  'Thank you. The application is now in the admissions review queue. GIIS will contact the parent email on the application.',
-                  '谢谢。申请现已进入招生审核队列，GIIS 会通过申请表中的家长邮箱联系您。'
+                  'Thank you for confirming. Our admissions team will review your application. If we need more records, we will contact you at the parent email address on the application.',
+                  '谢谢您确认继续申请。招生团队会审核您的申请。如需补充资料，我们会通过申请表上的家长邮箱联系您。'
                 )}</p>
                 <p>{T(
                   'This confirmation does not guarantee admission, transfer credit, grade placement, or a graduation date. Those decisions require human review and, for transfer credit, verified official records.',

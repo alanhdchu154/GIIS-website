@@ -184,8 +184,8 @@ export default function SupportMain({ language, toggleLanguage }) {
               </h2>
               <p style={{ fontSize: 14, color: '#5c6578', lineHeight: 1.7, margin: '0 0 28px' }}>
                 {T(
-                  'Email us and we\'ll respond within 24 hours. If you\'re already enrolled and need support, the same address reaches your advisor.',
-                  '发邮件给我们，24 小时内回复。若已入学需要支持，同一邮箱即可联系到你的顾问。'
+                  'Email us your enrollment questions and we will reply by email. If you are already enrolled, you can continue using your established support arrangements and this contact address.',
+                  '如有入学问题，欢迎来信，我们会通过邮件回复。已入学家庭可继续按既有支持安排及此联系邮箱获取支持。'
                 )}
               </p>
               <a href={`mailto:${ADVISOR_EMAIL}`}
@@ -193,7 +193,7 @@ export default function SupportMain({ language, toggleLanguage }) {
                 {T(`Email ${ADVISOR_EMAIL}`, `发邮件至 ${ADVISOR_EMAIL}`)}
               </a>
               <p style={{ fontSize: 12, color: '#9aa0ad', margin: '8px 0 0' }}>
-                {T('Replies within 24 hours · Mon–Fri', '24 小时内回复 · 周一至周五')}
+                {T('Please include your question and preferred language.', '请说明您的问题和希望使用的语言。')}
               </p>
             </div>
             <div style={{ background: '#f4f6fa', borderRadius: 14, padding: '28px 28px', border: '1px solid #e8ecf5' }}>

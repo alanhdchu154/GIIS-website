@@ -133,7 +133,7 @@ export default function AdmissionMain({ language, toggleLanguage }) {
             fontSize: '14px',
             whiteSpace: 'nowrap',
           }}>
-            {isEn ? 'Book a Free Consultation' : '预约免费咨询'}
+            {isEn ? 'Request a Free Consultation' : '提交免费咨询请求'}
           </Link>
           </div>
         </div>

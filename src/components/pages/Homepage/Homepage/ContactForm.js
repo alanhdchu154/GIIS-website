@@ -118,8 +118,8 @@ export default function ContactForm({ language = 'en' }) {
             </h2>
             <p style={{ color: 'rgba(255,255,255,0.7)', fontSize: '15px', lineHeight: 1.7, margin: '0 0 36px' }}>
               {isEn
-                ? "Fill in the form and our admissions team will reach out within one business day. We're happy to answer questions about our pathways, schedule, tuition, and enrollment process."
-                : '填写表单后，我们的招生团队将在一个工作日内与您联系。欢迎咨询路径课程、课程安排、学费及入学流程等相关问题。'}
+                ? "Ask us about courses, schedules, tuition or how to apply. We will reply to the email address you provide."
+                : '欢迎咨询课程、时间安排、学费或申请流程。我们会通过您填写的邮箱回复。'}
             </p>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
@@ -144,13 +144,14 @@ export default function ContactForm({ language = 'en' }) {
 
             <div style={{ marginTop: '36px', padding: '18px 20px', borderRadius: '10px', background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.10)' }}>
               <p style={{ margin: '0 0 6px', fontSize: '13px', fontWeight: 700, color: 'rgba(213,168,54,1)' }}>
-                {isEn ? '🕐 Response time' : '🕐 回复时间'}
+                {isEn ? 'Where to look for our reply' : '在哪里查看回复'}
               </p>
               <p style={{ margin: 0, fontSize: '13px', color: 'rgba(255,255,255,0.65)', lineHeight: 1.6 }}>
                 {isEn
-                  ? 'We typically respond within 24 hours on business days. For urgent inquiries, please call or email directly.'
-                  : '我们通常在工作日24小时内回复。如有紧急问题，请直接致电或发送邮件。'}
+                  ? 'Check your inbox and spam folder for our reply. You can try a free non-credit exercise while you wait.'
+                  : '请留意收件箱和垃圾邮件文件夹。等候回复时，您也可以免费试做非学分练习。'}
               </p>
+              <a href={isEn ? '/try/algebra/#try-en' : '/try/algebra/#try-zh'} style={{ color: '#fff', display: 'inline-block', marginTop: 12 }}>{isEn ? 'Try free algebra practice' : '免费试做代数练习'}</a>
             </div>
           </div>
 
@@ -160,12 +161,12 @@ export default function ContactForm({ language = 'en' }) {
               <div style={{ textAlign: 'center', padding: '40px 0' }}>
                 <p style={{ fontSize: '48px', margin: '0 0 16px' }}>✅</p>
                 <h3 style={{ fontSize: '22px', fontWeight: 800, color: '#1a1a2e', margin: '0 0 10px' }}>
-                  {isEn ? "We'll be in touch!" : '我们会尽快联系您！'}
+                  {isEn ? "Inquiry received" : '咨询已收到'}
                 </h3>
                 <p style={{ fontSize: '14px', color: '#666', lineHeight: 1.7 }}>
                   {isEn
-                    ? 'Thank you for your inquiry. Our admissions team will reach out within one business day.'
-                    : '感谢您的咨询，招生团队将在一个工作日内与您联系。'}
+                    ? 'Thank you for your inquiry. We will reply to the email address you provided.'
+                    : '感谢您的咨询。我们会通过您填写的邮箱回复。'}
                 </p>
               </div>
             ) : (
