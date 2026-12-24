@@ -17,6 +17,10 @@ const ROUTES = [
   ['/zh/algebra-linear-equations-practice', 'linear', 'zh'],
   ['/algebra-1-placement-check', 'placement', 'en'],
   ['/zh/algebra-1-placement-check', 'placement', 'zh'],
+  ['/homeschool-algebra-1-practice', 'homeschool', 'en'],
+  ['/zh/homeschool-algebra-1-practice', 'homeschool', 'zh'],
+  ['/algebra-1-catch-up-plan', 'catchup', 'en'],
+  ['/zh/algebra-1-catch-up-plan', 'catchup', 'zh'],
 ];
 const ORIGIN = 'https://genesisideas.school';
 const prerender = route => new DOMParser().parseFromString(renderPage(fs.readFileSync('public/index.html', 'utf8'), route), 'text/html');

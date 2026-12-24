@@ -220,6 +220,10 @@ function App() {
          <Route path="/zh/algebra-linear-equations-practice" element={<AlgebraLandingPage kind="linear" language={language} toggleLanguage={toggleLanguage} />} />
          <Route path="/algebra-1-placement-check" element={<AlgebraLandingPage kind="placement" language={language} toggleLanguage={toggleLanguage} />} />
          <Route path="/zh/algebra-1-placement-check" element={<AlgebraLandingPage kind="placement" language={language} toggleLanguage={toggleLanguage} />} />
+         <Route path="/homeschool-algebra-1-practice" element={<AlgebraLandingPage kind="homeschool" language={language} toggleLanguage={toggleLanguage} />} />
+         <Route path="/zh/homeschool-algebra-1-practice" element={<AlgebraLandingPage kind="homeschool" language={language} toggleLanguage={toggleLanguage} />} />
+         <Route path="/algebra-1-catch-up-plan" element={<AlgebraLandingPage kind="catchup" language={language} toggleLanguage={toggleLanguage} />} />
+         <Route path="/zh/algebra-1-catch-up-plan" element={<AlgebraLandingPage kind="catchup" language={language} toggleLanguage={toggleLanguage} />} />
          <Route path="/trust-center" element={<TrustCenterPage language={language} toggleLanguage={toggleLanguage} />} />
          <Route path="/consultation" element={<ConsultationPage language={language} toggleLanguage={toggleLanguage} />} />
          <Route path="/graduates" element={<GraduateStoriesPage language={language} toggleLanguage={toggleLanguage} />} />

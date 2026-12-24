@@ -21,11 +21,11 @@ function guideBody({ guide, lang, questions }) {
   const g = guides[guide][lang];
   const faq = questions.map(q => '<h3>' + escape(q[lang][0]) + '</h3>' + p(q[lang][1])).join('');
   const landingLinks = '<p>' + (lang === 'zh'
-    ? '<a href="/zh/algebra-linear-equations-practice">线性方程应用题练习</a> · <a href="/zh/algebra-1-placement-check">代数 I 准备度自测</a>'
-    : '<a href="/algebra-linear-equations-practice">Linear equations word problems practice</a> · <a href="/algebra-1-placement-check">Algebra 1 readiness self-check</a>') + '</p>';
-  if (guide === 'linear' || guide === 'placement') {
+    ? '<a href="/zh/algebra-linear-equations-practice">线性方程应用题练习</a> · <a href="/zh/algebra-1-placement-check">代数 I 准备度自测</a> · <a href="/zh/homeschool-algebra-1-practice">在家自学代数 I 练习</a> · <a href="/zh/algebra-1-catch-up-plan">学期中代数 I 补习计划</a>'
+    : '<a href="/algebra-linear-equations-practice">Linear equations word problems practice</a> · <a href="/algebra-1-placement-check">Algebra 1 readiness self-check</a> · <a href="/homeschool-algebra-1-practice">Homeschool Algebra 1 practice</a> · <a href="/algebra-1-catch-up-plan">Mid-year Algebra 1 catch-up plan</a>') + '</p>';
+  if (['linear', 'placement', 'homeschool', 'catchup'].includes(guide)) {
     const wordGuide = lang === 'zh' ? '/zh/algebra-word-problems' : '/algebra-word-problems';
-    const other = (guide === 'linear' ? '/algebra-1-placement-check' : '/algebra-linear-equations-practice');
+    const other = ({ linear: '/algebra-1-placement-check', placement: '/algebra-linear-equations-practice', homeschool: '/algebra-1-catch-up-plan', catchup: '/homeschool-algebra-1-practice' })[guide];
     const otherHref = lang === 'zh' ? '/zh' + other : other;
     return p(g.intro) + '<p><a href="/try/algebra/?src=guide-' + lang + '#try-' + lang + '">' + escape(g.practice) + '</a></p>' +
       h2(g.skillsTitle) + '<ul>' + g.skills.map(([name, text]) => '<li><strong>' + escape(name) + '</strong>: ' + escape(text) + '</li>').join('') + '</ul>' +
@@ -64,7 +64,7 @@ const footerPracticeLinks = lang => {
   ];
 };
 function faqSchema(page) {
-  if (!page || !['algebra', 'linear', 'placement'].includes(page.guide)) return '';
+  if (!page || !['algebra', 'linear', 'placement', 'homeschool', 'catchup', 'transfer', 'recovery'].includes(page.guide)) return '';
   const lang = page.lang === 'zh' ? 'zh' : 'en';
   const data = {
     '@context': 'https://schema.org',

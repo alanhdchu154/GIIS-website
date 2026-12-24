@@ -10,6 +10,8 @@ import './credit-guides.css';
 const ROUTES = {
   linear: { en: '/algebra-linear-equations-practice', zh: '/zh/algebra-linear-equations-practice', other: 'placement' },
   placement: { en: '/algebra-1-placement-check', zh: '/zh/algebra-1-placement-check', other: 'linear' },
+  homeschool: { en: '/homeschool-algebra-1-practice', zh: '/zh/homeschool-algebra-1-practice', other: 'catchup' },
+  catchup: { en: '/algebra-1-catch-up-plan', zh: '/zh/algebra-1-catch-up-plan', other: 'homeschool' },
 };
 
 export default function AlgebraLandingPage({ language, toggleLanguage, kind = 'linear' }) {

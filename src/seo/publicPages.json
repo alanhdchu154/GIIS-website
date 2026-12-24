@@ -234,7 +234,9 @@
       "/trust-center",
       "/zh/transfer-students",
       "/algebra-linear-equations-practice",
-      "/algebra-1-placement-check"
+      "/algebra-1-placement-check",
+      "/homeschool-algebra-1-practice",
+      "/algebra-1-catch-up-plan"
     ],
     "questions": [
       {
@@ -274,7 +276,9 @@
       "/trust-center",
       "/zh/algebra-word-problems",
       "/zh/algebra-linear-equations-practice",
-      "/zh/algebra-1-placement-check"
+      "/zh/algebra-1-placement-check",
+      "/zh/homeschool-algebra-1-practice",
+      "/zh/algebra-1-catch-up-plan"
     ],
     "questions": [
       {
@@ -306,7 +310,9 @@
       "/assessment-proof",
       "/trust-center",
       "/zh/credit-recovery",
-      "/algebra-word-problems"
+      "/algebra-word-problems",
+      "/homeschool-algebra-1-practice",
+      "/algebra-1-catch-up-plan"
     ],
     "questions": [
       {
@@ -343,7 +349,9 @@
       "/lessons",
       "/assessment-proof",
       "/trust-center",
-      "/zh/algebra-word-problems"
+      "/zh/algebra-word-problems",
+      "/zh/homeschool-algebra-1-practice",
+      "/zh/algebra-1-catch-up-plan"
     ],
     "questions": [
       {
@@ -377,7 +385,9 @@
       "/pathways/math",
       "/zh/algebra-word-problems",
       "/algebra-linear-equations-practice",
-      "/algebra-1-placement-check"
+      "/algebra-1-placement-check",
+      "/homeschool-algebra-1-practice",
+      "/algebra-1-catch-up-plan"
     ],
     "questions": [
       {
@@ -411,7 +421,9 @@
       "/zh/credit-recovery",
       "/lessons",
       "/zh/algebra-linear-equations-practice",
-      "/zh/algebra-1-placement-check"
+      "/zh/algebra-1-placement-check",
+      "/zh/homeschool-algebra-1-practice",
+      "/zh/algebra-1-catch-up-plan"
     ],
     "questions": [
       {
@@ -675,6 +687,162 @@
         "zh": [
           "做完练习后该怎么做？",
           "看报告建议的下一项能力，做延伸题；如果保存了报告，隔日和一周后再回来复习。结合平时作业，和老师一起讨论结果。"
+        ]
+      }
+    ]
+  },
+  "/homeschool-algebra-1-practice": {
+    "title": "Homeschool Algebra 1 Practice: Self-Paced Word Problems",
+    "description": "Structured, self-paced Algebra 1 word-problem practice for homeschool families, with four worked examples, a weekly rhythm, a parent checklist and free non-credit practice.",
+    "guide": "homeschool",
+    "lang": "en",
+    "alternate": "/zh/homeschool-algebra-1-practice",
+    "links": [
+      "/algebra-word-problems",
+      "/algebra-1-catch-up-plan",
+      "/algebra-linear-equations-practice",
+      "/zh/homeschool-algebra-1-practice"
+    ],
+    "questions": [
+      {
+        "en": [
+          "Do we need to sign up for a full curriculum first?",
+          "No. The free practice needs no account and no enrollment. It is short, self-paced practice for Algebra 1 word problems, and it earns no school credit."
+        ]
+      },
+      {
+        "en": [
+          "Can my child work at their own pace?",
+          "Yes. The practice can be paused, and an optional save stays in that browser only. Nothing is sent unless the page records an anonymous practice event with no name or contact details."
+        ]
+      },
+      {
+        "en": [
+          "How should we use the weekly rhythm?",
+          "Use one short session on most days: read an example, write a rule, check a budget, then review one mistake. Adjust the pace to your child."
+        ]
+      },
+      {
+        "en": [
+          "Does this replace a homeschool Algebra 1 course?",
+          "No. It is extra practice for word problems. It does not assess grade level, award credit or promise any score."
+        ]
+      }
+    ]
+  },
+  "/zh/homeschool-algebra-1-practice": {
+    "title": "在家自学代数 I 练习：按自己的节奏做英文应用题",
+    "description": "为在家上学家庭提供有结构、可按自己节奏进行的代数 I 英文应用题练习，包含四道例题讲解、每周学习节奏、家长检查清单和免费非学分练习。",
+    "guide": "homeschool",
+    "lang": "zh",
+    "alternate": "/homeschool-algebra-1-practice",
+    "links": [
+      "/zh/algebra-word-problems",
+      "/zh/algebra-1-catch-up-plan",
+      "/zh/algebra-linear-equations-practice",
+      "/homeschool-algebra-1-practice"
+    ],
+    "questions": [
+      {
+        "zh": [
+          "需要先报名完整课程吗？",
+          "不需要。免费练习无需注册，也无需入学。它是简短、可按自己节奏进行的代数 I 应用题练习，不授予学分。"
+        ]
+      },
+      {
+        "zh": [
+          "孩子可以按自己的节奏做吗？",
+          "可以。练习可以暂停，可选保存只留在那个浏览器里。页面只会记录不含姓名或联系方式的匿名练习事件。"
+        ]
+      },
+      {
+        "zh": [
+          "每周学习节奏怎么用？",
+          "大多数日子安排一次短练习：读一道例题，列一个算式，检查一道预算题，再回顾一个错误。节奏可以按孩子情况调整。"
+        ]
+      },
+      {
+        "zh": [
+          "这能代替在家上学的代数 I 课程吗？",
+          "不能。它是应用题的补充练习，不判断年级程度，不授予学分，也不承诺任何分数。"
+        ]
+      }
+    ]
+  },
+  "/algebra-1-catch-up-plan": {
+    "title": "Mid-Year Algebra 1 Catch-Up Plan for Word Problems",
+    "description": "A 7-day diagnostic-first Algebra 1 catch-up plan for 8th and 9th graders who are falling behind in word problems, with common failure patterns, worked examples and free non-credit practice.",
+    "guide": "catchup",
+    "lang": "en",
+    "alternate": "/zh/algebra-1-catch-up-plan",
+    "links": [
+      "/algebra-word-problems",
+      "/homeschool-algebra-1-practice",
+      "/algebra-1-placement-check",
+      "/zh/algebra-1-catch-up-plan"
+    ],
+    "questions": [
+      {
+        "en": [
+          "Where should a catch-up week start?",
+          "Start by seeing which step breaks down: reading the quantity, writing the rule, checking a budget or comparing two plans. The free practice gives a short report that suggests one skill to practice next."
+        ]
+      },
+      {
+        "en": [
+          "Is the 7-day plan a guarantee that grades will improve?",
+          "No. It is a suggested routine for one week of practice. It does not promise better grades, placement or any score."
+        ]
+      },
+      {
+        "en": [
+          "Can we use this over the semester break?",
+          "Yes. The plan is written as seven short days and needs no account. You can spread the days out if your family needs more time."
+        ]
+      },
+      {
+        "en": [
+          "Is this a placement test or credit recovery?",
+          "No. The free practice is non-credit and does not assess grade level. Questions about credit or graduation belong with the school that issues the transcript."
+        ]
+      }
+    ]
+  },
+  "/zh/algebra-1-catch-up-plan": {
+    "title": "学期中代数 I 补习计划：英文应用题 7 天重置",
+    "description": "为跟不上代数 I 英文应用题的八、九年级学生提供先诊断的 7 天补习计划，包含常见失误、例题讲解和免费非学分练习。",
+    "guide": "catchup",
+    "lang": "zh",
+    "alternate": "/algebra-1-catch-up-plan",
+    "links": [
+      "/zh/algebra-word-problems",
+      "/zh/homeschool-algebra-1-practice",
+      "/zh/algebra-1-placement-check",
+      "/algebra-1-catch-up-plan"
+    ],
+    "questions": [
+      {
+        "zh": [
+          "补习周应该从哪里开始？",
+          "先看是哪一步出了问题：读出所求数量、列算式、检查预算，还是比较两种方案。免费练习会给出简短报告，建议下一步练哪项技能。"
+        ]
+      },
+      {
+        "zh": [
+          "7 天计划能保证成绩提高吗？",
+          "不能。它是一周练习的建议安排，不承诺成绩、分班结果或任何分数。"
+        ]
+      },
+      {
+        "zh": [
+          "学期交替期间可以用吗？",
+          "可以。计划按七个短日安排，无需注册。如果家庭需要更多时间，也可以把这些天拉开。"
+        ]
+      },
+      {
+        "zh": [
+          "这是分班考试或学分补修吗？",
+          "不是。免费练习不授予学分，也不判断年级程度。关于学分或毕业的问题，应询问出具成绩单的学校。"
         ]
       }
     ]

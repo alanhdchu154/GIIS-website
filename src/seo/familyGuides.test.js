@@ -117,8 +117,9 @@ test('only an explicit save persists practice in this browser and restart clears
 
   function openPractice() {
     const doc = new DOMParser().parseFromString(markup, 'text/html');
-    const scripts = doc.querySelectorAll('script');
+    const scripts = doc.querySelectorAll('script:not([type="application/ld+json"])');
     expect(scripts).toHaveLength(1);
+    expect(doc.querySelectorAll('script[type="application/ld+json"]')).toHaveLength(1);
     // Exercise the exact checked-in page in a fresh document with synthetic browser APIs.
     runInNewContext(scripts[0].textContent, {
       document: doc,

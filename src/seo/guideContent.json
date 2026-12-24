@@ -550,5 +550,309 @@
       "notice": "这是免费、私密、非学分的练习。它不是正式分班考试，不判定年级程度，也不决定录取。GIIS 是 Florida 注册私立学校。分班、转学分和选课由接收学校决定，任何结果都不作保证。",
       "faqTitle": "家长常见问题"
     }
+  },
+  "homeschool": {
+    "en": {
+      "heading": "Homeschool Algebra 1 practice: self-paced word problems, one short session at a time",
+      "intro": "Homeschool families often want structured Algebra 1 word-problem practice before committing to a full curriculum. This guide gives four worked examples, a weekly rhythm you can repeat, and a parent checklist. The practice itself is free, needs no account and can be paused and resumed.",
+      "practice": "Start free practice →",
+      "skillsTitle": "A parent checklist before each practice session",
+      "skills": [
+        [
+          "Pick one skill",
+          "Choose one focus for the session, such as writing the rule or checking a budget, instead of mixing every topic."
+        ],
+        [
+          "Read the English together",
+          "Have your child underline the quantity being asked for and circle each price before doing any arithmetic."
+        ],
+        [
+          "Ask for the rule in words",
+          "Before checking the answer, ask your child to say which cost is paid once and which cost repeats."
+        ],
+        [
+          "Keep a short record",
+          "Write down the date, the skill and one mistake. The optional save on the practice page stays in that browser only."
+        ]
+      ],
+      "examplesTitle": "Four worked examples",
+      "answerLabel": "Work it out",
+      "trapLabel": "Mistake to watch for",
+      "examples": [
+        {
+          "title": "1. Write the rule: materials plus a weekly fee",
+          "passage": "A homeschool co-op charges $6 once for materials plus $4 per week. What is the total cost in dollars for w weeks?",
+          "answer": "The $6 is paid once and the $4 repeats every week, so the total is 6 + 4w dollars. Check with 5 weeks: 6 + 4 × 5 = $26.",
+          "trap": "Writing 4 + 6w swaps the one-time materials fee and the weekly fee."
+        },
+        {
+          "title": "2. Check a budget for projects",
+          "passage": "Noah has $32. A craft kit costs $8 plus $3 per project. How many projects can Noah make at most?",
+          "answer": "Take away the kit: 32 − 8 = $24. Divide by 3: 24 ÷ 3 = 8 projects. Check: eight projects cost 8 + 24 = $32, and nine would cost $35.",
+          "trap": "Dividing 32 by 3 gives 10 remainder 2, but that never pays the $8 kit. Subtract the one-time cost first."
+        },
+        {
+          "title": "3. Compare two borrowing plans",
+          "passage": "Plan A costs $5 per book borrowed. Plan B charges a $12 membership plus $2 per book. After how many books do the plans cost the same?",
+          "answer": "B starts $12 higher and saves $3 per book. 12 ÷ 3 = 4 books. Check: at 4 books, A costs $20 and B costs 12 + 8 = $20.",
+          "trap": "Comparing only the per-book prices ignores the $12 membership that Plan B charges once."
+        },
+        {
+          "title": "4. Read what is being counted",
+          "passage": "A tutor charges $15 for each session that is scheduled, including a missed session. Two sessions were scheduled and one was missed. How much is billed?",
+          "answer": "“Each session that is scheduled” counts both sessions. The bill is 15 × 2 = $30.",
+          "trap": "Counting only the session attended gives $15. Read which sessions the price applies to."
+        }
+      ],
+      "spotsTitle": "What to notice while your child works",
+      "spots": [
+        "Your child starts calculating before saying what the answer will count.",
+        "A one-time cost is multiplied by the number of weeks, projects or sessions.",
+        "A budget answer is rounded up even though the remainder cannot pay for one more item.",
+        "Your child can compute correctly but cannot explain the rule in words."
+      ],
+      "routineTitle": "A weekly homeschool rhythm",
+      "routine": [
+        "Day 1: Read one worked example together and name the quantity and the prices.",
+        "Day 2: Your child writes the rule for two new situations and tests each rule with a small number.",
+        "Day 3: Do one budget problem and one comparison problem, checking one more item or one more use.",
+        "Day 4: Use the free practice and note which skill the short report suggests next.",
+        "Day 5: Review the one mistake from the week and have your child explain the correction."
+      ],
+      "nextTitle": "Try the free practice",
+      "nextText": "The free GIIS practice starts with three guided questions and worked explanations, then three new situations. It works at your child's pace, and a short report shows which skill to practice next.",
+      "more": "Read the Algebra 1 word problem guide",
+      "other": "See the mid-year Algebra 1 catch-up plan",
+      "notice": "The free practice is checked automatically and needs no account. It earns no school credit, does not assess grade level and is not a placement test. GIIS is a Florida-registered private school and does not claim accreditation. This guide does not promise placement, transfer credit or any score.",
+      "faqTitle": "Questions homeschool families ask"
+    },
+    "zh": {
+      "heading": "在家自学代数 I 练习：按自己的节奏，一次完成一小段英文应用题",
+      "intro": "很多在家上学的家庭，希望在决定完整课程之前，先让孩子做有结构的代数 I 英文应用题练习。本指南提供四道例题讲解、可以每周重复的学习节奏，以及家长检查清单。练习本身免费，无需注册，可以随时暂停和继续。",
+      "practice": "开始免费练习 →",
+      "skillsTitle": "每次练习前的家长检查清单",
+      "skills": [
+        [
+          "每次只选一项技能",
+          "每次练习只定一个重点，例如列算式或检查预算，不要把所有主题混在一起。"
+        ],
+        [
+          "一起读英文题",
+          "让孩子先在题目中划出所求的数量，圈出每个价格，然后再计算。"
+        ],
+        [
+          "请孩子用话说出规则",
+          "核对答案前，请孩子说出哪笔费用只付一次，哪笔费用会重复。"
+        ],
+        [
+          "做简短记录",
+          "记下日期、练习的技能和一个错误。练习页的可选保存只留在那个浏览器里。"
+        ]
+      ],
+      "examplesTitle": "四道例题讲解",
+      "answerLabel": "解题过程",
+      "trapLabel": "需要注意的错误",
+      "examples": [
+        {
+          "title": "1. 列算式：材料费加每周费用",
+          "passage": "A homeschool co-op charges $6 once for materials plus $4 per week. What is the total cost in dollars for w weeks?",
+          "answer": "6 美元只付一次，4 美元每周重复，所以总费用是 6 + 4w 美元。用 5 周检验：6 + 4 × 5 = 26 美元。",
+          "trap": "写成 4 + 6w，就把一次性材料费和每周费用对调了。"
+        },
+        {
+          "title": "2. 检查项目预算",
+          "passage": "Noah has $32. A craft kit costs $8 plus $3 per project. How many projects can Noah make at most?",
+          "answer": "先减去材料包费用：32 − 8 = 24。再除以 3：24 ÷ 3 = 8 个项目。检验：8 个项目花费 8 + 24 = 32 美元，9 个则要 35 美元。",
+          "trap": "用 32 除以 3 得 10 余 2，但这样没有支付 8 美元材料包。要先减去一次性费用。"
+        },
+        {
+          "title": "3. 比较两种借书方案",
+          "passage": "Plan A costs $5 per book borrowed. Plan B charges a $12 membership plus $2 per book. After how many books do the plans cost the same?",
+          "answer": "方案 B 起始多 12 美元，每本书省 3 美元。12 ÷ 3 = 4 本。检验：借 4 本时，A 花费 20 美元，B 花费 12 + 8 = 20 美元。",
+          "trap": "只比较每本书的价格，会忽略方案 B 一次性收取的 12 美元会员费。"
+        },
+        {
+          "title": "4. 看清题目在数什么",
+          "passage": "A tutor charges $15 for each session that is scheduled, including a missed session. Two sessions were scheduled and one was missed. How much is billed?",
+          "answer": "“Each session that is scheduled” 指预约的课都要算，所以两次都计费。费用是 15 × 2 = 30 美元。",
+          "trap": "只算实际出席的一次会得到 15 美元。要先读清价格适用于哪些课。"
+        }
+      ],
+      "spotsTitle": "孩子做题时可以留意的地方",
+      "spots": [
+        "孩子还没说出答案要数什么，就开始计算。",
+        "一次性费用被乘以周数、项目数或课次。",
+        "预算题的余数不够再买一件，答案却向上取整。",
+        "孩子算得对，但无法用话说出规则。"
+      ],
+      "routineTitle": "每周在家学习节奏",
+      "routine": [
+        "第 1 天：一起读一道例题，说出数量和各个价格。",
+        "第 2 天：孩子为两个新情境列算式，并用较小的数检验。",
+        "第 3 天：做一道预算题和一道方案比较题，检查多一件或多用一次的情况。",
+        "第 4 天：使用免费练习，记下简短报告建议下一步练哪项技能。",
+        "第 5 天：回顾本周的一个错误，请孩子解释如何改正。"
+      ],
+      "nextTitle": "试试免费练习",
+      "nextText": "GIIS 免费练习先做三道带讲解的引导题，再做三个新情境。孩子可以按自己的节奏进行，简短报告会显示下一步适合练哪项技能。",
+      "more": "阅读代数 I 英文应用题讲解",
+      "other": "查看学期中代数 I 补习计划",
+      "notice": "免费练习由系统自动批改，无需注册账号。它不授予学分，不判断年级程度，也不是分班考试。GIIS 是 Florida 注册私立学校，不宣称获得认证。本指南不承诺分班结果、转学分或任何分数。",
+      "faqTitle": "在家上学家庭常问的问题"
+    }
+  },
+  "catchup": {
+    "en": {
+      "heading": "Mid-year Algebra 1 catch-up plan: a 7-day reset for word problems",
+      "intro": "If an 8th or 9th grader is falling behind in Algebra 1 word problems over the semester break, start by finding which step is breaking down. This guide gives a 7-day diagnostic-first plan, four common failure patterns, four worked examples and a parent check-in guide.",
+      "practice": "Start free practice →",
+      "skillsTitle": "A parent check-in guide",
+      "skills": [
+        [
+          "Ask what the answer counts",
+          "If your child cannot say whether the answer is hours, dollars or items, the difficulty may start with reading the problem."
+        ],
+        [
+          "Ask which cost repeats",
+          "If the one-time fee and the rate are mixed up, practice labeling each cost before writing a rule."
+        ],
+        [
+          "Ask how the budget was checked",
+          "If the one-time fee was not subtracted first, revisit budget problems before moving on."
+        ],
+        [
+          "Ask for one sentence of explanation",
+          "A correct number with no explanation is worth noting, but one session is only one observation."
+        ]
+      ],
+      "examplesTitle": "Four worked examples",
+      "answerLabel": "Work it out",
+      "trapLabel": "Mistake to watch for",
+      "examples": [
+        {
+          "title": "1. Write the rule: a base cost plus extra data",
+          "passage": "A phone add-on costs $10 plus $5 per extra gigabyte. What is the total cost in dollars for g extra gigabytes?",
+          "answer": "The $10 is paid once and the $5 repeats for each extra gigabyte, so the total is 10 + 5g dollars. Check with 4 gigabytes: 10 + 5 × 4 = $30.",
+          "trap": "Writing (10 + 5)g charges the $10 again for every gigabyte."
+        },
+        {
+          "title": "2. Check a lesson budget",
+          "passage": "Mia has $50. Lessons cost a $14 registration fee plus $6 per lesson. How many lessons can Mia take at most?",
+          "answer": "Take away the registration fee: 50 − 14 = $36. Divide by 6: 36 ÷ 6 = 6 lessons. Check: six lessons cost 14 + 36 = $50, and seven would cost $56.",
+          "trap": "Dividing 50 by 6 skips the $14 registration fee."
+        },
+        {
+          "title": "3. Compare two ride plans",
+          "passage": "Plan A costs $9 per ride. Plan B charges a $25 pass plus $4 per ride. After how many rides do the plans cost the same?",
+          "answer": "B starts $25 higher and saves $5 per ride. 25 ÷ 5 = 5 rides. Check: at 5 rides, A costs $45 and B costs 25 + 20 = $45.",
+          "trap": "Answering 25 uses the pass price as the number of rides."
+        },
+        {
+          "title": "4. Separate a setup fee from a page rate",
+          "passage": "A print shop charges a $3 setup fee plus $2 per page. What is the cost of printing 7 pages?",
+          "answer": "The setup fee is paid once: 3 + 2 × 7 = $17.",
+          "trap": "Multiplying (3 + 2) × 7 = $35 charges the setup fee on every page."
+        }
+      ],
+      "spotsTitle": "Four common failure patterns",
+      "spots": [
+        "Reading: the student solves the arithmetic but answers a different question from the one asked.",
+        "Rules: the fixed fee and the rate are swapped or combined, as in 5 + 10g or (10 + 5)g.",
+        "Budgets: the total is divided by the rate before the one-time fee is removed.",
+        "Comparisons: the student compares starting fees only, or per-use prices only, and never checks where the totals meet."
+      ],
+      "routineTitle": "A 7-day diagnostic-first reset plan",
+      "routine": [
+        "Day 1: Take the free practice once and write down which skill the short report suggests next.",
+        "Day 2: Practice reading problems: underline the quantity and circle the prices in four problems, without solving yet.",
+        "Day 3: Write rules for fixed-fee-plus-rate problems and test each rule with 1 and 2 units.",
+        "Day 4: Solve budget problems: subtract the one-time fee, divide, round down and check one more.",
+        "Day 5: Compare two plans and find the number of uses where the totals are equal.",
+        "Day 6: Redo the mistake types from Days 2 to 5 with new numbers.",
+        "Day 7: Take the free practice again and compare which skill still needs work. Treat the change as one observation, not a score."
+      ],
+      "nextTitle": "Start with the free practice",
+      "nextText": "The free GIIS practice starts with three guided questions and worked explanations, then three new situations. A short report shows which of three skills to practice next, which is a useful first step for a catch-up week.",
+      "more": "Read the Algebra 1 word problem guide",
+      "other": "See homeschool Algebra 1 practice",
+      "notice": "The free practice is checked automatically and needs no account. It earns no school credit, does not assess grade level and is not a placement test. GIIS is a Florida-registered private school and does not claim accreditation. This guide does not promise placement, transfer credit or any score.",
+      "faqTitle": "Questions families ask during the semester break"
+    },
+    "zh": {
+      "heading": "学期中代数 I 补习计划：针对英文应用题的 7 天重置",
+      "intro": "如果八、九年级的孩子在学期交替期间跟不上代数 I 英文应用题，可以先找出是哪一步出了问题。本指南提供先诊断的 7 天计划、四种常见失误、四道例题讲解和家长检查指南。",
+      "practice": "开始免费练习 →",
+      "skillsTitle": "家长检查指南",
+      "skills": [
+        [
+          "问答案在数什么",
+          "如果孩子说不出答案是小时、美元还是件数，困难可能从读题就开始了。"
+        ],
+        [
+          "问哪笔费用会重复",
+          "如果一次性费用和单价混淆，先练习给每笔费用做标记，再列算式。"
+        ],
+        [
+          "问预算是怎么检查的",
+          "如果没有先减去一次性费用，先回头练预算题。"
+        ],
+        [
+          "请孩子用一句话解释",
+          "答案正确但说不出理由，值得记下来；但一次练习只是一项观察。"
+        ]
+      ],
+      "examplesTitle": "四道例题讲解",
+      "answerLabel": "解题过程",
+      "trapLabel": "需要注意的错误",
+      "examples": [
+        {
+          "title": "1. 列算式：基础费用加额外流量",
+          "passage": "A phone add-on costs $10 plus $5 per extra gigabyte. What is the total cost in dollars for g extra gigabytes?",
+          "answer": "10 美元只付一次，每多用 1 GB 加 5 美元，所以总费用是 10 + 5g 美元。用 4 GB 检验：10 + 5 × 4 = 30 美元。",
+          "trap": "写成 (10 + 5)g，会让 10 美元在每个 GB 上重复收取。"
+        },
+        {
+          "title": "2. 检查课程预算",
+          "passage": "Mia has $50. Lessons cost a $14 registration fee plus $6 per lesson. How many lessons can Mia take at most?",
+          "answer": "先减去报名费：50 − 14 = 36。再除以 6：36 ÷ 6 = 6 节课。检验：6 节课花费 14 + 36 = 50 美元，7 节则要 56 美元。",
+          "trap": "直接用 50 除以 6，会漏掉 14 美元报名费。"
+        },
+        {
+          "title": "3. 比较两种乘车方案",
+          "passage": "Plan A costs $9 per ride. Plan B charges a $25 pass plus $4 per ride. After how many rides do the plans cost the same?",
+          "answer": "方案 B 起始多 25 美元，每次乘车省 5 美元。25 ÷ 5 = 5 次。检验：乘车 5 次时，A 花费 45 美元，B 花费 25 + 20 = 45 美元。",
+          "trap": "回答 25，是把通票价格当成了乘车次数。"
+        },
+        {
+          "title": "4. 区分设置费和每页价格",
+          "passage": "A print shop charges a $3 setup fee plus $2 per page. What is the cost of printing 7 pages?",
+          "answer": "设置费只收一次：3 + 2 × 7 = 17 美元。",
+          "trap": "计算 (3 + 2) × 7 = 35 美元，会让设置费在每一页上重复收取。"
+        }
+      ],
+      "spotsTitle": "四种常见失误",
+      "spots": [
+        "读题：孩子会计算，但回答的不是题目所问的问题。",
+        "列式：固定费和单价被对调或合并，例如 5 + 10g 或 (10 + 5)g。",
+        "预算：还没减去一次性费用，就用总额除以单价。",
+        "比较：只比较起始费用，或只比较每次价格，没有检查两种方案何时总价相同。"
+      ],
+      "routineTitle": "先诊断的 7 天重置计划",
+      "routine": [
+        "第 1 天：做一次免费练习，记下简短报告建议下一步练哪项技能。",
+        "第 2 天：练读题：在四道题中划出所求数量并圈出价格，先不求解。",
+        "第 3 天：为固定费加单价的题目列算式，并用 1 和 2 个单位检验。",
+        "第 4 天：做预算题：减去一次性费用，相除，向下取整，再检查多一件。",
+        "第 5 天：比较两种方案，找出总价相同的使用次数。",
+        "第 6 天：用新的数字重做第 2 到第 5 天出现过的错误类型。",
+        "第 7 天：再做一次免费练习，比较哪项技能仍需加强。把变化当作一项观察，而不是分数。"
+      ],
+      "nextTitle": "从免费练习开始",
+      "nextText": "GIIS 免费练习先做三道带讲解的引导题，再做三个新情境。简短报告会显示三项技能中下一步适合练哪一项，适合作为补习周的第一步。",
+      "more": "阅读代数 I 英文应用题讲解",
+      "other": "查看在家自学代数 I 练习",
+      "notice": "免费练习由系统自动批改，无需注册账号。它不授予学分，不判断年级程度，也不是分班考试。GIIS 是 Florida 注册私立学校，不宣称获得认证。本指南不承诺分班结果、转学分或任何分数。",
+      "faqTitle": "学期交替期间家长常问的问题"
+    }
   }
 }

@@ -37,6 +37,14 @@ const FAQ_ROUTES = [
   '/zh/algebra-1-placement-check',
   '/algebra-word-problems',
   '/zh/algebra-word-problems',
+  '/homeschool-algebra-1-practice',
+  '/zh/homeschool-algebra-1-practice',
+  '/algebra-1-catch-up-plan',
+  '/zh/algebra-1-catch-up-plan',
+  '/transfer-students',
+  '/zh/transfer-students',
+  '/credit-recovery',
+  '/zh/credit-recovery',
 ];
 
 function faqScripts(doc) {

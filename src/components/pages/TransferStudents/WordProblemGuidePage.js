@@ -57,6 +57,8 @@ export default function WordProblemGuidePage({ language, toggleLanguage }) {
             <Link to="/lessons">{data.more}</Link>
             <Link to={lang === 'zh' ? '/zh/algebra-linear-equations-practice' : '/algebra-linear-equations-practice'}>{lang === 'zh' ? '线性方程应用题练习' : 'Linear equations word problems practice'}</Link>
             <Link to={lang === 'zh' ? '/zh/algebra-1-placement-check' : '/algebra-1-placement-check'}>{lang === 'zh' ? '代数 I 准备度自测' : 'Algebra 1 readiness self-check'}</Link>
+            <Link to={lang === 'zh' ? '/zh/homeschool-algebra-1-practice' : '/homeschool-algebra-1-practice'}>{lang === 'zh' ? '在家自学代数 I 练习' : 'Homeschool Algebra 1 practice'}</Link>
+            <Link to={lang === 'zh' ? '/zh/algebra-1-catch-up-plan' : '/algebra-1-catch-up-plan'}>{lang === 'zh' ? '学期中代数 I 补习计划' : 'Mid-year Algebra 1 catch-up plan'}</Link>
             <p className="cg-boundary">{data.notice}</p>
           </section>
           <section className="cg-faq">

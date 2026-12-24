@@ -146,7 +146,7 @@ describe('first HTML response before JavaScript', () => {
 
   test('language pairs point to each other and to themselves', () => {
     const paired = INDEXABLE_PATHS.filter(route => pages[route].alternate);
-    expect(paired).toHaveLength(10);
+    expect(paired).toHaveLength(14);
     for (const route of INDEXABLE_PATHS) {
       const links = [...doc(route).querySelectorAll('link[rel=alternate]')].map(a => [a.hreflang, a.href]);
       expect(links).toEqual(languageAlternates(route));
@@ -161,7 +161,7 @@ describe('first HTML response before JavaScript', () => {
   test('only the home page has Helmet-managed school structured data', () => {
     for (const route of [...INDEXABLE_PATHS, null]) {
       const schemas = doc(route).querySelectorAll('script[type="application/ld+json"]');
-      const faqRoutes = new Set(['/algebra-word-problems', '/zh/algebra-word-problems', '/algebra-linear-equations-practice', '/zh/algebra-linear-equations-practice', '/algebra-1-placement-check', '/zh/algebra-1-placement-check']);
+      const faqRoutes = new Set(['/algebra-word-problems', '/zh/algebra-word-problems', '/algebra-linear-equations-practice', '/zh/algebra-linear-equations-practice', '/algebra-1-placement-check', '/zh/algebra-1-placement-check', '/homeschool-algebra-1-practice', '/zh/homeschool-algebra-1-practice', '/algebra-1-catch-up-plan', '/zh/algebra-1-catch-up-plan', '/transfer-students', '/zh/transfer-students', '/credit-recovery', '/zh/credit-recovery']);
       expect(schemas).toHaveLength(route === '/' || faqRoutes.has(route) ? 1 : 0);
       if (faqRoutes.has(route)) {
         expect(schemas[0].getAttribute('data-rh')).toBe('true');

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import FaqJsonLd from '../../../seo/FaqJsonLd';
 import Nav from '../../main/Nav';
 import pages from '../../../seo/publicPages.json';
 import guideContent from '../../../seo/guideContent.json';
@@ -89,6 +90,8 @@ function Guide({ recovery, lang }) {
           <Link to={to('/algebra-word-problems')}>{t('Read the word problem guide', '看英文应用题讲解')}</Link>
           <Link to={to('/algebra-linear-equations-practice')}>{t('Practice linear equations word problems', '线性方程应用题练习')}</Link>
           <Link to={to('/algebra-1-placement-check')}>{t('Algebra 1 readiness self-check', '代数 I 准备度自测')}</Link>
+          <Link to={to('/homeschool-algebra-1-practice')}>{t('Homeschool Algebra 1 practice', '在家自学代数 I 练习')}</Link>
+          <Link to={to('/algebra-1-catch-up-plan')}>{t('Mid-year Algebra 1 catch-up plan', '学期中代数 I 补习计划')}</Link>
           {recovery ? <Link to="/lessons">{t('Browse sample lessons', '浏览示范课')}</Link> :
             <Link to="/academics">{t('See the graduation framework', '查看毕业要求')}</Link>}
         </section>
@@ -108,6 +111,7 @@ export default function TransferStudentsPage({ language, toggleLanguage, recover
   return (
     <>
       <div className="row"><Nav language={language} toggleLanguage={toggleLanguage} /></div>
+      <FaqJsonLd questions={pages[localizePath(recovery ? '/credit-recovery' : '/transfer-students', lang)].questions} lang={lang} />
       <Guide key={String(recovery) + lang} recovery={recovery} lang={lang} />
     </>
   );
