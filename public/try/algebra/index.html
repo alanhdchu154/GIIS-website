@@ -133,9 +133,11 @@ function practice() {
      explain:t('包装费只付一次。每增加一公斤，多付 3 美元。总金额是 9 + 3 × k 美元。','Packing happens once. Add $3 per kilogram, so the total is 9 + 3 × k dollars.')},
     {story:'You have $32. A café charges a $6 table fee and $5 per game.',
      ask:t('最多能玩几场？','How many games can you afford at most?'),choices:['6','4','5'],key:2,
+     help:[t('32 ÷ 5 = 6 余 2，但还没付 6 美元桌费。6 场连桌费共 36 美元。','32 ÷ 5 = 6 remainder 2, but the $6 table fee is not paid yet. Six games with the table fee cost $36.'),t('4 场连桌费共 26 美元，还剩 6 美元，够再玩一场。','Four games with the table fee cost $26, leaving $6, enough for one more game.'),''],
      explain:t('付了桌费还有 26 美元。5 场共 31 美元，6 场共 36 美元，超过预算。','You have $26 after the table fee. Five games cost $31 in total, while six cost $36.')},
     {story:'Bike A costs $4 to unlock plus $5 per hour. Bike B costs $10 to unlock plus $2 per hour.',
      ask:t('骑几小时，两种租法的总价一样？','After how many hours do both bikes cost the same?'),choices:['2','3','6'],key:0,
+     help:['',t('3 小时时 A 是 4 + 15 = 19 美元，B 是 10 + 6 = 16 美元，B 反而更便宜。','At 3 hours, A costs $4 + $15 = $19 and B costs $10 + $6 = $16, so B is cheaper.'),t('6 是起步差额，不是小时数。每小时省 3 美元，6 ÷ 3 = 2 小时。','6 is the difference in unlock fees, not a number of hours. Each hour saves $3, and 6 ÷ 3 = 2 hours.')],
      explain:t('B 解锁多花 6 美元，每小时省 3 美元。骑 2 小时，两车都要 14 美元。','B costs $6 more up front and saves $3 each hour. At 2 hours, both cost $14.')}
   ];
 }
@@ -159,7 +161,7 @@ function readSaved(){
   const raw=localStorage.getItem(saveKey);
   if(raw===null)return null;
   const record=JSON.parse(raw);
-  if(!record||![1,2].includes(record.version)||!Array.isArray(record.answers)||record.answers.length!==6||!record.answers.every(validAnswer)||!validDate(record.completedAt)||!record.reviews||typeof record.reviews!=='object')throw new Error('Saved report invalid');
+  if(!record||![1,2,3].includes(record.version)||!Array.isArray(record.answers)||record.answers.length!==6||!record.answers.every(validAnswer)||!validDate(record.completedAt)||!record.reviews||typeof record.reviews!=='object')throw new Error('Saved report invalid');
   for(const day of ['1','7']){
     const response=record.reviews[day];
     if(response!==undefined&&(!response||!validAnswer(response.answer)||!validDate(response.recordedAt)))throw new Error('Saved response invalid');
@@ -185,7 +187,7 @@ async function saveReport(){
   await lockedWrite(()=>{
     const raw=localStorage.getItem(saveKey);
     if(raw!==null){saveConflict=true;return;}
-    if(writeSaved({version:2,answers:[...answers],completedAt:new Date().toISOString(),reviews:{}}))track('local_save_enabled');
+    if(writeSaved({version:3,answers:[...answers],completedAt:new Date().toISOString(),reviews:{}}))track('local_save_enabled');
     saveConflict=false;
   });
 }
@@ -228,8 +230,28 @@ function reviewSkill(){
   return target===null ? saved.answers.slice(3).indexOf(null) : target;
 }
 function reviewQuestion(day){
-  if(saved.version===2){
+  if(saved.version===2||saved.version===3){
     const week=day===7;
+    // Version 3 records use revised budget and compare-plans reviews with new contexts.
+    // Version 2 records keep their original review questions, choices and keys.
+    if(saved.version===3&&reviewSkill()===2)return week ? {
+      story:'Ben has $47. A pottery class charges a $5 apron fee plus $6 per pot.',
+      ask:t('最多能做几个陶罐？','How many pots can Ben make at most?'),choices:['6','7','8'],key:1,
+      explain:t('先付围裙费，47 − 5 = 42。42 ÷ 6 = 7，7 个刚好 47 美元，8 个要 53 美元。','After the apron fee, $47 − $5 = $42. 42 ÷ 6 = 7, so seven pots cost exactly $47. Eight would cost $53.')
+    } : {
+      story:'Rosa has $27. The pool charges $3 for a locker and $4 per hour.',
+      ask:t('最多能游几个整小时？','How many whole hours can Rosa swim at most?'),choices:['6','7','8'],key:0,
+      explain:t('先付储物柜费，27 − 3 = 24。24 ÷ 4 = 6，6 小时刚好 27 美元，7 小时要 31 美元。','After the locker fee, $27 − $3 = $24. 24 ÷ 4 = 6, so six hours cost exactly $27. Seven would cost $31.')
+    };
+    if(saved.version===3&&reviewSkill()===3)return week ? {
+      story:'Gym A charges $20 per month with no joining fee. Gym B charges a $10 joining fee plus $18 per month.',
+      ask:t('几个月后两种方案总价一样？','After how many months do the two gyms cost the same in total?'),choices:['4','6','5'],key:2,
+      explain:t('B 先多付 10 美元，每月省 2 美元，10 ÷ 2 = 5 个月。5 个月时两家都是 100 美元。','B costs $10 more at the start and saves $2 each month. 10 ÷ 2 = 5 months. After 5 months both cost $100.')
+    } : {
+      story:'Printer A charges $5 plus $2 per page. Printer B charges $1 plus $3 per page.',
+      ask:t('印几页时两台打印机总价一样？','For how many pages do the two printers cost the same?'),choices:['5','4','2'],key:1,
+      explain:t('A 起步多 4 美元，每页省 1 美元，所以 4 页时同价。4 页时两台都是 13 美元。','A starts $4 higher and saves $1 per page, so the totals match at 4 pages. At 4 pages both cost $13.')
+    };
     switch(reviewSkill()){
       case 0: return week ? {
         story:'A shuttle charges $3 per seat used. Of the 8 seats booked, only 6 were used.',
@@ -320,7 +342,7 @@ function task(){
   const bonus = screen === 'extra', n = answers.length;
   const q = bonus ? practice()[extraIndex] : qs()[n];
   const title = bonus ? t('延伸练习','Extra practice') : n<3 ? t('跟着做','Guided lesson') : t('换个情境自己试','Try a different situation');
-  return `<section class="sheet"><div class="row">${heading(title)}<small>${bonus?t('不计分','Unscored'):t('第 '+(n+1)+' 题，共 6 题',(n+1)+' of 6')}</small></div>
+  return `<section class="sheet">${bonus?remediationPanel():''}<div class="row">${heading(title)}<small>${bonus?t('不计分','Unscored'):t('第 '+(n+1)+' 题，共 6 题',(n+1)+' of 6')}</small></div>
   ${bonus?'':`<div class="progress" aria-hidden="true">${Array.from({length:6},(_,i)=>`<i class="${i<n?'done':i===n?'current':''}"></i>`).join('')}</div>`}
   <div class="paper"><p class="passage" lang="en">${q.story}</p><h2 id="ask">${q.ask}</h2>
   <div class="choices" role="group" aria-labelledby="ask">${q.choices.map((choice,i)=>`<button type="button" class="option" data-choice="${i}" aria-pressed="${selected===i}"><b>${'ABC'[i]}</b>${choice}</button>`).join('')}</div>
@@ -338,6 +360,56 @@ function feedback(){
   ${!skipped?`<p>${t('你选了 ','You chose ')}<b>${q.choices[choice]}</b></p>`:''}
   <div class="note ${right?'ok':''}">${!skipped&&!right&&q.help?`<p>${q.help[choice]}</p>`:''}<p>${q.explain}</p></div>
   <div class="actions">${button(bonus?'report':'next',bonus?t('回到报告','Back to report'):n===2?t('换三题自己试 →','Try three new problems →'):t('下一题 →','Next question →'))}</div></div></section>`;
+}
+// Guided remediation shown before the unscored follow-up. Nothing here is stored or scored.
+// Routes follow nextSkill(): 0 read the quantity, 1 write the rule, 2 check a budget, 3 compare two plans.
+function remediationFor(route,responses=answers){
+  const wrong=i=>responses[i+3]!==null&&responses[i+3]!==undefined&&responses[i+3]!==qs()[i+3].key?responses[i+3]:null;
+  if(route===0){
+    const mistake=wrong(0)===1
+      ? t('这次选的是实际使用的时间。先看题目按预订时间还是使用时间收费，再找对应的小时数。','This time the answer was the time actually used. First check whether the bill counts hours booked or hours used, then find the matching number of hours.')
+      : wrong(0)===0
+      ? t('这次选的是每小时的价格。价格的单位是美元，要找的数量单位是小时。','This time the answer was the hourly price. A price is in dollars; the quantity asked for is in hours.')
+      : t('把每个数字和它的单位一起读，再判断题目按什么收费。','Read each number together with its unit, then decide what the bill counts.');
+    return {title:t('先练：读出数量和单位','Practice first: read the quantity and unit'),
+      steps:[mistake,
+        t('例题：“A kayak costs $6 per hour. The rental lasted 3 hours.” “per hour” 前的 6 是单价；“lasted 3 hours” 里的 3 才是时长。','Worked example: “A kayak costs $6 per hour. The rental lasted 3 hours.” The 6 before “per hour” is the rate; the 3 in “lasted 3 hours” is the duration.'),
+        t('下面换一个新情境，自己判断。','Now try a new situation on your own.')]};
+  }
+  if(route===1){
+    const mistake=wrong(1)===1
+      ? t('这次把每单费用也乘了张数。(8 + 2) × n 会让每张海报都再收一次 8 美元的订单费。','This time the per-order fee was multiplied by the number of posters. (8 + 2) × n charges the $8 order fee again for every poster.')
+      : wrong(1)===2
+      ? t('这次把一次费用和每张单价对调了。2 + 8 × n 把 2 美元只加一次，却让 8 美元按张数增加。','This time the one-time fee and the per-poster price were swapped. 2 + 8 × n adds $2 only once but makes the $8 grow with each poster.')
+      : t('分清哪笔费用只收一次，哪笔会随数量增加。','Separate the fee paid once from the amount that grows with the quantity.');
+    return {title:t('先练：分开固定费用与单价','Practice first: separate the fixed fee from the rate'),
+      steps:[mistake,
+        t('例题：洗车一次收 6 美元，每辆车另收 4 美元。洗 0、1、3 辆分别是 6、10、18 美元。6 美元一直不变，每多一辆加 4 美元，所以 c 辆是 6 + 4 × c。','Worked example: a car wash charges $6 once plus $4 per car. For 0, 1 and 3 cars the totals are $6, $10 and $18. The $6 never changes and each car adds $4, so c cars cost 6 + 4 × c.'),
+        t('下面换一个新情境，自己列式。','Now write the rule for a new situation on your own.')]};
+  }
+  if(route===2){
+    const m=wrong(2);
+    const mistake=m===0
+      ? t('这次选了 5 次。扣掉入场费后剩 19 美元，19 ÷ 4 = 4 余 3，剩下的 3 美元不够再玩一次，所以不能向上取整。','This time the answer was 5. After entry, $19 remains. 19 ÷ 4 = 4 remainder 3, and the $3 left cannot pay for another ride, so do not round up.')
+      : m===2
+      ? t('这次选了 6 次。26 ÷ 4 = 6 余 2，但这样没有先付 7 美元入场费。6 次连入场费共 31 美元，超过 26 美元。','This time the answer was 6. 26 ÷ 4 = 6 remainder 2, but that never pays the $7 entry. Six rides with entry cost $31, more than $26.')
+      : t('先扣只收一次的费用，再用剩下的钱算能买几次。','Take away the one-time fee first, then use what remains to find how many you can buy.');
+    return {title:t('先练：先扣固定费，再检查上限','Practice first: deduct the fixed fee, then check the limit'),
+      steps:[mistake,
+        t('例题：有 20 美元，入场 4 美元，每次 3 美元。先算 20 − 4 = 16，16 ÷ 3 = 5 余 1，所以最多 5 次。检查：5 次共 19 美元，6 次共 22 美元，超过预算。','Worked example: with $20, entry costs $4 and each ride $3. First, $20 − $4 = $16. Then 16 ÷ 3 = 5 remainder 1, so at most 5 rides. Check: five rides cost $19 in total; six cost $22, over budget.'),
+        t('有余数时向下取整，再用“多一次”的总价确认没有超预算。','When there is a remainder, round down, then price one more to confirm it stays within budget.'),
+        t('下面换一个新情境，自己算。','Now work out a new situation on your own.')]};
+  }
+  return {title:t('进阶：比较两种方案','Challenge: compare two plans'),
+    steps:[
+      t('三道新题都答对了。比较两种方案时，先算起步差额，再算每次差额，最后看几次能抵消起步差额。','All three new questions were correct. To compare two plans, find the difference in starting fees, find the difference per use, then see how many uses cover the starting difference.'),
+      t('例题：方案 A 每次 3 美元；方案 B 先收 8 美元，每次 1 美元。B 起步多 8 美元，每次省 2 美元，8 ÷ 2 = 4 次时同价。检查：4 次时 A 是 12 美元，B 是 8 + 4 = 12 美元。','Worked example: Plan A costs $3 per use. Plan B charges $8 first, then $1 per use. B starts $8 higher and saves $2 each use, so 8 ÷ 2 = 4 uses makes them equal. Check: at 4 uses, A costs $12 and B costs $8 + $4 = $12.'),
+      t('下面换一个新情境，自己比较。','Now compare two plans in a new situation on your own.')]};
+}
+function remediationPanel(){
+  if(!Number.isInteger(extraIndex)||extraIndex<0||extraIndex>3)return '';
+  const r=remediationFor(extraIndex);
+  return `<section class="paper noprint" id="remediation"><h2>${r.title}</h2>${r.steps.map(s=>`<p>${s}</p>`).join('')}</section>`;
 }
 function nextSkill(responses=answers){
   const transfer=responses.slice(3);
@@ -363,9 +435,11 @@ function report(){
     t('把只收一次的费用画底线，再圈出每买一件要多付的金额。','Underline the one-time fee and circle the amount added for each item.'),
     t('先扣固定费，再试算多买一次会不会超过预算。','Deduct the flat fee first. Check whether one more item would go over budget.'),
     t('这次三道新题都答对了。下一步可以比较两种方案。','All three new questions were correct. Try comparing two plans.')][idx];
-  const quantityTip=idx===0 && saved?.version!==1 ? (answers[3]===1
+  const routeTip=[1,2].includes(idx) && saved?.version!==1 && answers[idx+3]!==null && answers[idx+3]!==items[idx+3].key
+    ? remediationFor(idx).steps[0] : null;
+  const quantityTip=routeTip ?? (idx===0 && saved?.version!==1 ? (answers[3]===1
     ? t('你选的是实际使用时间。找出收费按预订时间还是使用时间计算。','You chose time used. Check whether the bill depends on hours booked or hours used.')
-    : t('你选的是每小时的价格。先找出按什么计费，再找对应的小时数。','You chose a price per hour. Find what the studio bills for, then match it to a number of hours.')) : next;
+    : t('你选的是每小时的价格。先找出按什么计费，再找对应的小时数。','You chose a price per hour. Find what the studio bills for, then match it to a number of hours.')) : next);
   const details=items.map((q,i)=>`<details><summary>${i+1} · ${skills()[i%3]}　${mark(i)}</summary>
     <p lang="en">${q.story}</p><p>${q.ask}</p><p>${t('本轮作答　','Your response · ')}<b>${answers[i]===null?t('未答','Skipped'):q.choices[answers[i]]}</b></p><p>${q.explain}</p></details>`).join('');
   return `<section class="sheet"><div class="row">${heading(t('给家长　／　本轮结果','For families　/　This session'))}${button('print',t('列印报告','Print report'),'')}</div>
