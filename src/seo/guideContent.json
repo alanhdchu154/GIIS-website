@@ -246,5 +246,309 @@
       "practice": "开始免费试做 →",
       "more": "浏览代数 1 示范课"
     }
+  },
+  "linear": {
+    "en": {
+      "heading": "Algebra 1 linear equations word problems: practice with fixed fees, rates and budgets",
+      "intro": "Many Algebra 1 word problems describe a linear cost: one amount paid once, plus an amount that repeats for each hour, item or ride. This guide shows how to read those problems, write the rule, check a budget and compare two plans. Each example keeps the English wording a US classroom uses.",
+      "practice": "Start free practice →",
+      "skillsTitle": "Four skills these problems test",
+      "skills": [
+        [
+          "Read the quantity",
+          "Decide which number is the amount being counted, such as hours booked or hours used, and which numbers are prices."
+        ],
+        [
+          "Write the rule",
+          "Separate the one-time fee from the per-unit rate, then write a rule such as 6 + 4h."
+        ],
+        [
+          "Check a budget",
+          "Take away the one-time fee first, divide by the rate, and test one more to see whether it goes over."
+        ],
+        [
+          "Compare two plans",
+          "Find the difference in starting fees and the difference per use, then see how many uses make the totals equal."
+        ]
+      ],
+      "examplesTitle": "Four worked examples",
+      "answerLabel": "Work it out",
+      "trapLabel": "Mistake to watch for",
+      "examples": [
+        {
+          "title": "1. Write the rule: a fixed fee plus a rate",
+          "passage": "A kayak rental charges $12 once for the safety gear plus $8 per hour. What is the total cost in dollars for h hours?",
+          "answer": "The $12 is paid once and the $8 repeats every hour, so the total is 12 + 8h dollars. Check with 3 hours: 12 + 8 × 3 = $36.",
+          "trap": "Writing 8 + 12h swaps the fee and the rate. Writing (12 + 8)h charges the gear fee again every hour."
+        },
+        {
+          "title": "2. Read the quantity: booked hours or used hours",
+          "passage": "A music room charges $5 per hour booked, even if the band leaves early. The band books 4 hours and leaves after 3 hours. How many hours are billed?",
+          "answer": "“Per hour booked” means the reservation counts. The room bills 4 hours, so the cost is 5 × 4 = $20.",
+          "trap": "Using the 3 hours actually played gives $15. Read what the price is charged for before choosing the quantity."
+        },
+        {
+          "title": "3. Check a budget",
+          "passage": "Leo has $45. An arcade charges a $9 card fee plus $6 per game. How many games can Leo play at most?",
+          "answer": "Take away the card fee: 45 − 9 = $36. Divide by 6: 36 ÷ 6 = 6 games. Check: six games cost 9 + 36 = $45, exactly the budget, and seven would cost $51.",
+          "trap": "Dividing 45 by 6 gives 7 remainder 3, but that never pays the $9 card fee. Always subtract the one-time fee first."
+        },
+        {
+          "title": "4. Compare two plans",
+          "passage": "Plan A costs $7 per visit. Plan B charges a $20 membership plus $3 per visit. After how many visits do the plans cost the same?",
+          "answer": "B starts $20 higher and saves $4 each visit. 20 ÷ 4 = 5 visits. Check: at 5 visits, A costs $35 and B costs 20 + 15 = $35.",
+          "trap": "Answering 20 uses the membership fee as the number of visits. Divide the starting difference by the saving per visit."
+        }
+      ],
+      "spotsTitle": "Mistakes parents can spot at home",
+      "spots": [
+        "The fixed fee is multiplied by the variable, as in (12 + 8)h.",
+        "The fixed fee and the rate are swapped, as in 8 + 12h.",
+        "A price is used as the quantity, for example answering “$5” when the question asks how many hours.",
+        "The budget is divided without first taking away the one-time fee.",
+        "A remainder is rounded up when it cannot pay for one more whole item."
+      ],
+      "routineTitle": "A five-step routine",
+      "routine": [
+        "Read the question at the end first and say what the answer will count.",
+        "Label each number with its unit: dollars, dollars per hour, or hours.",
+        "Mark each cost “once” or “repeats”.",
+        "Write the rule, then test it with a small number such as 1 or 2.",
+        "For budgets, subtract the one-time fee, divide, round down, and check one more."
+      ],
+      "nextTitle": "Try the free practice",
+      "nextText": "The free GIIS practice starts with three guided questions and worked explanations, then three new situations. A short report shows which of three skills to practice next, and an optional follow-up question gives a new situation for that skill.",
+      "more": "Read the Algebra 1 word problem guide",
+      "other": "Try the Algebra 1 readiness self-check guide",
+      "notice": "The free practice is checked automatically and needs no account. It earns no school credit, does not assess grade level and is not a placement test. GIIS is a Florida-registered private school. This guide does not promise placement, transfer credit or any score.",
+      "faqTitle": "Questions families ask"
+    },
+    "zh": {
+      "heading": "美国高中代数 I 线性方程应用题练习：固定费、单价、预算与两方案比较",
+      "intro": "很多代数 I 应用题描述的是线性费用：一笔只付一次的费用，加上按小时、件数或次数重复的单价。本指南讲解怎样读懂这类英文题、列出算式、检查预算，以及比较两种方案。每道例题都保留美国课堂使用的英文原句。",
+      "practice": "开始免费练习 →",
+      "skillsTitle": "这类题目考查的四项能力",
+      "skills": [
+        [
+          "读出数量",
+          "分清哪个数字是要计算的数量（例如预订小时数或实际使用小时数），哪些数字是价格。"
+        ],
+        [
+          "列出算式",
+          "把只付一次的固定费和单价分开，写出像 6 + 4h 这样的算式。"
+        ],
+        [
+          "检查预算",
+          "先扣掉固定费，再除以单价，最后多算一次，看会不会超出预算。"
+        ],
+        [
+          "比较两种方案",
+          "先算起步费用的差额和每次的差额，再看多少次后两种方案总价相同。"
+        ]
+      ],
+      "examplesTitle": "四道例题讲解",
+      "answerLabel": "解题过程",
+      "trapLabel": "常见错误",
+      "examples": [
+        {
+          "title": "1. 列出算式：固定费加单价",
+          "passage": "A kayak rental charges $12 once for the safety gear plus $8 per hour. What is the total cost in dollars for h hours?",
+          "answer": "12 美元只付一次，8 美元每小时重复，所以总价是 12 + 8h 美元。用 3 小时检查：12 + 8 × 3 = 36 美元。",
+          "trap": "写成 8 + 12h 是把固定费和单价对调了。写成 (12 + 8)h 会让装备费每小时都再收一次。"
+        },
+        {
+          "title": "2. 读出数量：预订时间还是使用时间",
+          "passage": "A music room charges $5 per hour booked, even if the band leaves early. The band books 4 hours and leaves after 3 hours. How many hours are billed?",
+          "answer": "“per hour booked” 表示按预订时间收费。音乐室按 4 小时收费，费用是 5 × 4 = 20 美元。",
+          "trap": "用实际弹奏的 3 小时会算出 15 美元。先看价格是按什么收的，再决定用哪个数量。"
+        },
+        {
+          "title": "3. 检查预算",
+          "passage": "Leo has $45. An arcade charges a $9 card fee plus $6 per game. How many games can Leo play at most?",
+          "answer": "先扣卡费：45 − 9 = 36 美元。除以 6：36 ÷ 6 = 6 场。检查：6 场共 9 + 36 = 45 美元，刚好用完；7 场要 51 美元。",
+          "trap": "45 ÷ 6 = 7 余 3，但这样没有付 9 美元卡费。一定先扣只收一次的费用。"
+        },
+        {
+          "title": "4. 比较两种方案",
+          "passage": "Plan A costs $7 per visit. Plan B charges a $20 membership plus $3 per visit. After how many visits do the plans cost the same?",
+          "answer": "B 起步多 20 美元，每次省 4 美元。20 ÷ 4 = 5 次。检查：5 次时 A 是 35 美元，B 是 20 + 15 = 35 美元。",
+          "trap": "回答 20 是把会员费当成了次数。应该用起步差额除以每次节省的金额。"
+        }
+      ],
+      "spotsTitle": "家长在家可以留意的错误",
+      "spots": [
+        "把固定费也乘以变量，例如 (12 + 8)h。",
+        "把固定费和单价对调，例如 8 + 12h。",
+        "把价格当成数量，例如题目问几个小时，却回答“5 美元”。",
+        "没有先扣固定费，就直接用预算去除以单价。",
+        "余数不够再买一件，却向上取整。"
+      ],
+      "routineTitle": "五步解题法",
+      "routine": [
+        "先读最后一句问题，说出答案要计算的是什么。",
+        "给每个数字标上单位：美元、美元/小时或小时。",
+        "把每笔费用标成“一次”或“重复”。",
+        "写出算式，再用 1 或 2 这样的小数检验。",
+        "预算题先扣固定费，再相除、向下取整，并检查多一次的情况。"
+      ],
+      "nextTitle": "试做免费练习",
+      "nextText": "GIIS 免费练习先做三道引导题并看解题说明，再换三个新情境。简短报告会指出三项能力中下一步可以练哪一项，可选的延伸题会针对这项能力给出新情境。",
+      "more": "阅读英文应用题讲解",
+      "other": "查看代数 I 准备度自测指南",
+      "notice": "免费练习由电脑自动批改，无需注册。练习不授予学分，不判断年级程度，也不是分班考试。GIIS 是 Florida 注册私立学校。本指南不承诺分班结果、转学分或任何成绩。",
+      "faqTitle": "家长常见问题"
+    }
+  },
+  "placement": {
+    "en": {
+      "heading": "Algebra 1 readiness self-check for 8th and 9th grade families",
+      "intro": "Before choosing an Algebra 1 course, many families want to see how their child handles English word problems. This guide explains a short, private self-check you can do together at home. It is a practice activity, not an official placement test.",
+      "practice": "Start the free self-check practice →",
+      "skillsTitle": "What the short practice looks at",
+      "skills": [
+        [
+          "Read the quantity",
+          "Can your child tell a quantity, such as hours, apart from a price, such as dollars per hour?"
+        ],
+        [
+          "Write the rule",
+          "Can your child write a rule with a one-time fee and a per-unit rate?"
+        ],
+        [
+          "Check a budget",
+          "Can your child find the largest whole number of items a budget can buy?"
+        ],
+        [
+          "Compare two plans (challenge)",
+          "If all three new questions are correct, the follow-up asks when two pricing plans cost the same."
+        ]
+      ],
+      "examplesTitle": "How the free practice works",
+      "answerLabel": "What happens",
+      "trapLabel": "What to notice",
+      "examples": [
+        {
+          "title": "1. Three guided questions",
+          "passage": "A bike costs $5 to unlock plus $3 per hour. Mia rides for 4 hours.",
+          "answer": "The first three questions use one bike rental and show a worked explanation after each answer.",
+          "trap": "Watch whether your child reads “4 hours” as the time, or picks the $3 rate or the $5 fee instead."
+        },
+        {
+          "title": "2. Three new situations",
+          "passage": "A fair charges $7 for entry and $4 per ride. Kim has $26.",
+          "answer": "The next three questions change the story. Explanations appear only after all three are submitted, and skipped questions are marked as unanswered.",
+          "trap": "A skipped question does not show a lack of skill. It simply gives less information."
+        },
+        {
+          "title": "3. A short family report",
+          "passage": "For how many shirts do both shops charge the same total?",
+          "answer": "The report keeps the first response to each question and suggests one skill to practice next. An optional follow-up gives a new question for that skill.",
+          "trap": "With one fixed new question per skill, the report cannot prove mastery or measure growth."
+        },
+        {
+          "title": "4. Optional next-day and week-later review",
+          "passage": "Rosa has $27. The pool charges $3 for a locker and $4 per hour.",
+          "answer": "If you choose to save the report in that browser, two review questions open on later Chicago dates. Nothing is uploaded, and you can clear the saved report at any time.",
+          "trap": "Saving is optional. On a shared device, anyone using the same browser could see the saved report."
+        }
+      ],
+      "spotsTitle": "Questions to ask while your child works",
+      "spots": [
+        "What will the answer count: dollars, hours or items?",
+        "Which amount is paid only once?",
+        "Which amount repeats, and what does it repeat for?",
+        "Does the price depend on time booked or time used?",
+        "If there is a remainder, can it pay for one more?"
+      ],
+      "routineTitle": "How to use the result",
+      "routine": [
+        "Sit together, but let your child try each question first.",
+        "Read the suggested next skill in the report.",
+        "Try the follow-up question, then explain the worked example out loud.",
+        "If you saved the report, come back for the next-day and week-later review.",
+        "Use the result as one observation to discuss with a teacher or school, alongside classwork and teacher feedback."
+      ],
+      "nextTitle": "Start the free practice",
+      "nextText": "The practice takes a few minutes, needs no account and sends no answers anywhere. Only anonymous daily counts of visits and completions are recorded.",
+      "more": "Read the Algebra 1 word problem guide",
+      "other": "Practice linear equations word problems",
+      "notice": "This is free, private, non-credit practice. It is not an official placement test, does not assign a grade level and does not decide admission. GIIS is a Florida-registered private school. Placement, transfer credit and course decisions are made by the receiving school, and no result is guaranteed.",
+      "faqTitle": "Questions families ask"
+    },
+    "zh": {
+      "heading": "美国初二至高一家庭的代数 I 准备度自测",
+      "intro": "在选择代数 I 课程之前，很多家庭想先看看孩子处理英文应用题的情况。本指南介绍一个可以在家一起完成的简短、私密自测。这是练习活动，不是正式的分班考试。",
+      "practice": "开始免费自测练习 →",
+      "skillsTitle": "简短练习观察哪些方面",
+      "skills": [
+        [
+          "读出数量",
+          "孩子能否分清数量（如小时）和价格（如每小时多少美元）？"
+        ],
+        [
+          "列出算式",
+          "孩子能否写出包含固定费和单价的算式？"
+        ],
+        [
+          "检查预算",
+          "孩子能否算出一笔预算最多能买几件？"
+        ],
+        [
+          "比较两种方案（进阶）",
+          "如果三道新题都答对，延伸题会问两种收费方案在多少次时总价相同。"
+        ]
+      ],
+      "examplesTitle": "免费练习怎么进行",
+      "answerLabel": "练习内容",
+      "trapLabel": "可以留意什么",
+      "examples": [
+        {
+          "title": "1. 三道引导题",
+          "passage": "A bike costs $5 to unlock plus $3 per hour. Mia rides for 4 hours.",
+          "answer": "前三题围绕同一张租车单，每题作答后都会显示解题说明。",
+          "trap": "留意孩子是否把“4 hours”读成时长，还是选了每小时 3 美元的单价或 5 美元的解锁费。"
+        },
+        {
+          "title": "2. 三个新情境",
+          "passage": "A fair charges $7 for entry and $4 per ride. Kim has $26.",
+          "answer": "接下来三题换了情境，三题全部提交后才显示说明；略过的题目会标为未答。",
+          "trap": "略过不代表不会，只是能提供的信息较少。"
+        },
+        {
+          "title": "3. 简短的家庭报告",
+          "passage": "For how many shirts do both shops charge the same total?",
+          "answer": "报告保留每题第一次的作答，并建议下一步可以练哪一项能力。可选的延伸题会针对这项能力给出新题。",
+          "trap": "每项能力只有一道固定的新题，因此报告不能证明已经掌握，也不能衡量进步。"
+        },
+        {
+          "title": "4. 可选的隔日和一周后复习",
+          "passage": "Rosa has $27. The pool charges $3 for a locker and $4 per hour.",
+          "answer": "如果选择把报告保存在该浏览器，两道复习题会在之后的芝加哥日期开放。内容不会上传，保存的报告可随时清除。",
+          "trap": "保存完全自愿。在共用设备上，使用同一浏览器的其他人可能看到保存的报告。"
+        }
+      ],
+      "spotsTitle": "孩子做题时可以问的问题",
+      "spots": [
+        "答案要计算的是什么：美元、小时还是件数？",
+        "哪笔费用只付一次？",
+        "哪笔费用会重复？按什么重复？",
+        "价格是按预订时间还是实际使用时间计算？",
+        "如果有余数，够不够再买一次？"
+      ],
+      "routineTitle": "怎样使用结果",
+      "routine": [
+        "陪在旁边，但让孩子先自己做每一题。",
+        "看报告中建议的下一项能力。",
+        "做延伸题，再让孩子把例题讲解说一遍。",
+        "如果保存了报告，隔日和一周后再回来做复习题。",
+        "把结果当作一项观察，结合平时作业和老师反馈，再与老师或学校讨论。"
+      ],
+      "nextTitle": "开始免费练习",
+      "nextText": "练习只需几分钟，无需注册，也不会把答案发送到任何地方。系统只记录匿名的每日访问和完成次数。",
+      "more": "阅读英文应用题讲解",
+      "other": "练习线性方程应用题",
+      "notice": "这是免费、私密、非学分的练习。它不是正式分班考试，不判定年级程度，也不决定录取。GIIS 是 Florida 注册私立学校。分班、转学分和选课由接收学校决定，任何结果都不作保证。",
+      "faqTitle": "家长常见问题"
+    }
   }
 }

@@ -80,6 +80,7 @@ const TrustCenterPage = lazy(() => import('./components/pages/TrustCenter/TrustC
 const AssessmentProofPage = lazy(() => import('./components/pages/AssessmentProof/AssessmentProofPage'));
 const ConsultationPage = lazy(() => import('./components/pages/Consultation/ConsultationPage'));
 const WordProblemGuidePage = lazy(() => import('./components/pages/TransferStudents/WordProblemGuidePage'));
+const AlgebraLandingPage = lazy(() => import('./components/pages/TransferStudents/AlgebraLandingPage'));
 const GraduateStoriesPage = lazy(() => import('./components/pages/Graduates/GraduateStoriesPage'));
 const RefundPolicyPage = lazy(() => import('./components/pages/RefundPolicy/RefundPolicyPage'));
 const G9ReadinessAssessmentPage = lazy(() => import('./components/pages/Placement/G9ReadinessAssessmentPage'));
@@ -215,6 +216,10 @@ function App() {
          <Route path="/zh/credit-recovery" element={<TransferStudentsPage recovery language={language} toggleLanguage={toggleLanguage} />} />
          <Route path="/algebra-word-problems" element={<WordProblemGuidePage language={language} toggleLanguage={toggleLanguage} />} />
          <Route path="/zh/algebra-word-problems" element={<WordProblemGuidePage language={language} toggleLanguage={toggleLanguage} />} />
+         <Route path="/algebra-linear-equations-practice" element={<AlgebraLandingPage kind="linear" language={language} toggleLanguage={toggleLanguage} />} />
+         <Route path="/zh/algebra-linear-equations-practice" element={<AlgebraLandingPage kind="linear" language={language} toggleLanguage={toggleLanguage} />} />
+         <Route path="/algebra-1-placement-check" element={<AlgebraLandingPage kind="placement" language={language} toggleLanguage={toggleLanguage} />} />
+         <Route path="/zh/algebra-1-placement-check" element={<AlgebraLandingPage kind="placement" language={language} toggleLanguage={toggleLanguage} />} />
          <Route path="/trust-center" element={<TrustCenterPage language={language} toggleLanguage={toggleLanguage} />} />
          <Route path="/consultation" element={<ConsultationPage language={language} toggleLanguage={toggleLanguage} />} />
          <Route path="/graduates" element={<GraduateStoriesPage language={language} toggleLanguage={toggleLanguage} />} />

@@ -53,6 +53,8 @@ export default function WordProblemGuidePage({ language, toggleLanguage }) {
             <p>{data.practiceText}</p>
             <a className="cg-practice" href={practiceUrl} referrerPolicy="no-referrer">{data.practice}</a>
             <Link to="/lessons">{data.more}</Link>
+            <Link to={lang === 'zh' ? '/zh/algebra-linear-equations-practice' : '/algebra-linear-equations-practice'}>{lang === 'zh' ? '线性方程应用题练习' : 'Linear equations word problems practice'}</Link>
+            <Link to={lang === 'zh' ? '/zh/algebra-1-placement-check' : '/algebra-1-placement-check'}>{lang === 'zh' ? '代数 I 准备度自测' : 'Algebra 1 readiness self-check'}</Link>
             <p className="cg-boundary">{data.notice}</p>
           </section>
           <section className="cg-faq">

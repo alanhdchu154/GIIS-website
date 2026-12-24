@@ -15,10 +15,26 @@ const labeled = (label, text) => '<p><strong>' + escape(label) + '</strong><br>'
 const h2 = text => '<h2>' + escape(text) + '</h2>';
 const list = (items, tag) => '<' + tag + '>' + items.map(item => '<li>' + escape(item) + '</li>').join('') + '</' + tag + '>';
 
+const practiceHrefFor = lang => '/try/algebra/?src=guide-' + lang + '#try-' + lang;
 // The same words the React page shows, readable without JavaScript.
 function guideBody({ guide, lang, questions }) {
   const g = guides[guide][lang];
   const faq = questions.map(q => '<h3>' + escape(q[lang][0]) + '</h3>' + p(q[lang][1])).join('');
+  const landingLinks = '<p>' + (lang === 'zh'
+    ? '<a href="/zh/algebra-linear-equations-practice">线性方程应用题练习</a> · <a href="/zh/algebra-1-placement-check">代数 I 准备度自测</a>'
+    : '<a href="/algebra-linear-equations-practice">Linear equations word problems practice</a> · <a href="/algebra-1-placement-check">Algebra 1 readiness self-check</a>') + '</p>';
+  if (guide === 'linear' || guide === 'placement') {
+    const wordGuide = lang === 'zh' ? '/zh/algebra-word-problems' : '/algebra-word-problems';
+    const other = (guide === 'linear' ? '/algebra-1-placement-check' : '/algebra-linear-equations-practice');
+    const otherHref = lang === 'zh' ? '/zh' + other : other;
+    return p(g.intro) + '<p><a href="/try/algebra/?src=guide-' + lang + '#try-' + lang + '">' + escape(g.practice) + '</a></p>' +
+      h2(g.skillsTitle) + '<ul>' + g.skills.map(([name, text]) => '<li><strong>' + escape(name) + '</strong>: ' + escape(text) + '</li>').join('') + '</ul>' +
+      h2(g.examplesTitle) + g.examples.map(item => '<h3>' + escape(item.title) + '</h3><blockquote lang="en">' +
+        escape(item.passage) + '</blockquote>' + labeled(g.answerLabel, item.answer) + labeled(g.trapLabel, item.trap)).join('') +
+      h2(g.spotsTitle) + list(g.spots, 'ul') + h2(g.routineTitle) + list(g.routine, 'ol') +
+      h2(g.nextTitle) + p(g.nextText) + '<p><a href="' + practiceHrefFor(lang) + '">' + escape(g.practice) + '</a> · <a href="' + wordGuide + '">' + escape(g.more) + '</a> · <a href="' + otherHref + '">' + escape(g.other) + '</a></p>' +
+      p(g.notice) + h2(g.faqTitle) + faq;
+  }
   if (guide !== 'algebra') {
     const src = (guide === 'transfer' ? 'transfer-' : 'guide-') + lang;
     const practiceHref = '/try/algebra/?src=' + src + '#try-' + lang;
@@ -28,6 +44,7 @@ function guideBody({ guide, lang, questions }) {
     return p(g.intro) + h2(g.checklist) + list(g.steps, 'ul') + p(g.notice) +
       h2(g.example) + p(g.situation) + p(g.answer) + h2(g.recipient) + p(g.message) +
       '<p><a href="' + practiceHref + '">' + escape(practiceLabel) + '</a> · <a href="' + guideHref + '">' + escape(guideLabel) + '</a></p>' +
+      landingLinks +
       h2(lang === 'zh' ? '家长常见问题' : 'Questions families ask') + faq;
   }
   const head = '<tr>' + g.columns.map(name => '<th scope="col">' + escape(name) + '</th>').join('') + '</tr>';
@@ -35,7 +52,7 @@ function guideBody({ guide, lang, questions }) {
     h2(g.phrasesTitle) + '<table>' + head + g.phrases.map(cells => '<tr><th scope="row" lang="en">' + escape(cells[0]) + '</th>' + cells.slice(1).map(cell => '<td>' + escape(cell) + '</td>').join('') + '</tr>').join('') + '</table>' +
     h2(g.examplesTitle) + g.examples.map(item => '<h3>' + escape(item.title) + '</h3><blockquote lang="en">' +
       escape(item.passage) + '</blockquote>' + labeled(g.answerLabel, item.answer) + labeled(g.trapLabel, item.trap)).join('') +
-    h2(g.routineTitle) + list(g.routine, 'ol') + h2(g.practiceTitle) + p(g.practiceText) + p(g.notice) + h2(g.faqTitle) + faq;
+    h2(g.routineTitle) + list(g.routine, 'ol') + h2(g.practiceTitle) + p(g.practiceText) + p(g.notice) + landingLinks + h2(g.faqTitle) + faq;
 }
 
 function render(template, route) {

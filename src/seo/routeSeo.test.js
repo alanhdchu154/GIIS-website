@@ -146,7 +146,7 @@ describe('first HTML response before JavaScript', () => {
 
   test('language pairs point to each other and to themselves', () => {
     const paired = INDEXABLE_PATHS.filter(route => pages[route].alternate);
-    expect(paired).toHaveLength(6);
+    expect(paired).toHaveLength(10);
     for (const route of INDEXABLE_PATHS) {
       const links = [...doc(route).querySelectorAll('link[rel=alternate]')].map(a => [a.hreflang, a.href]);
       expect(links).toEqual(languageAlternates(route));

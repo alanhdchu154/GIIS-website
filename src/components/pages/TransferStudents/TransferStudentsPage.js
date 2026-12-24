@@ -87,6 +87,8 @@ function Guide({ recovery, lang }) {
             {t('Try free practice →', '免费试做 →')}
           </a>
           <Link to={to('/algebra-word-problems')}>{t('Read the word problem guide', '看英文应用题讲解')}</Link>
+          <Link to={to('/algebra-linear-equations-practice')}>{t('Practice linear equations word problems', '线性方程应用题练习')}</Link>
+          <Link to={to('/algebra-1-placement-check')}>{t('Algebra 1 readiness self-check', '代数 I 准备度自测')}</Link>
           {recovery ? <Link to="/lessons">{t('Browse sample lessons', '浏览示范课')}</Link> :
             <Link to="/academics">{t('See the graduation framework', '查看毕业要求')}</Link>}
         </section>

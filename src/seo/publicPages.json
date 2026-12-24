@@ -232,7 +232,9 @@
       "/school-profile",
       "/pricing",
       "/trust-center",
-      "/zh/transfer-students"
+      "/zh/transfer-students",
+      "/algebra-linear-equations-practice",
+      "/algebra-1-placement-check"
     ],
     "questions": [
       {
@@ -270,7 +272,9 @@
       "/school-profile",
       "/pricing",
       "/trust-center",
-      "/zh/algebra-word-problems"
+      "/zh/algebra-word-problems",
+      "/zh/algebra-linear-equations-practice",
+      "/zh/algebra-1-placement-check"
     ],
     "questions": [
       {
@@ -371,7 +375,9 @@
     "links": [
       "/lessons",
       "/pathways/math",
-      "/zh/algebra-word-problems"
+      "/zh/algebra-word-problems",
+      "/algebra-linear-equations-practice",
+      "/algebra-1-placement-check"
     ],
     "questions": [
       {
@@ -403,7 +409,9 @@
     "links": [
       "/zh/transfer-students",
       "/zh/credit-recovery",
-      "/lessons"
+      "/lessons",
+      "/zh/algebra-linear-equations-practice",
+      "/zh/algebra-1-placement-check"
     ],
     "questions": [
       {
@@ -513,6 +521,162 @@
     "links": [
       "/privacy",
       "/handbook"
+    ]
+  },
+  "/algebra-linear-equations-practice": {
+    "title": "Algebra 1 Linear Equations Word Problems Practice",
+    "description": "Practice Algebra 1 linear equations word problems with fixed fees, per-unit rates, budgets and two-plan comparisons. Four worked examples, common mistakes and free non-credit practice.",
+    "guide": "linear",
+    "lang": "en",
+    "alternate": "/zh/algebra-linear-equations-practice",
+    "links": [
+      "/algebra-word-problems",
+      "/algebra-1-placement-check",
+      "/lessons",
+      "/zh/algebra-linear-equations-practice"
+    ],
+    "questions": [
+      {
+        "en": [
+          "What is a linear equations word problem?",
+          "In Algebra 1, many of these problems describe a cost that starts with a fixed amount and grows by the same amount each time, such as a $12 fee plus $8 per hour. The rule is a linear expression such as 12 + 8h."
+        ]
+      },
+      {
+        "en": [
+          "How can I tell a fixed fee from a rate?",
+          "A fixed fee is paid once, whatever the quantity. A rate repeats for each hour, item or ride, and is often written with “per” or “each”. Test the rule with 1 and 2 units to see which part grows."
+        ]
+      },
+      {
+        "en": [
+          "How do budget problems work?",
+          "Subtract the one-time fee from the budget, divide by the price of one item, and round down to a whole number. Then check whether one more item would go over the budget."
+        ]
+      },
+      {
+        "en": [
+          "Is the free practice a placement test?",
+          "No. It is short, automatically checked practice that earns no school credit and does not assess grade level. Use it as one observation alongside classwork and teacher feedback."
+        ]
+      }
+    ]
+  },
+  "/zh/algebra-linear-equations-practice": {
+    "title": "美国高中代数 I 线性方程应用题练习：固定费、单价与预算",
+    "description": "练习美国代数 I 线性方程英文应用题：固定费加单价、列算式、预算上限与两种方案比较。四道例题讲解、常见错误和免费非学分练习。",
+    "guide": "linear",
+    "lang": "zh",
+    "alternate": "/algebra-linear-equations-practice",
+    "links": [
+      "/zh/algebra-word-problems",
+      "/zh/algebra-1-placement-check",
+      "/lessons",
+      "/algebra-linear-equations-practice"
+    ],
+    "questions": [
+      {
+        "zh": [
+          "什么是线性方程应用题？",
+          "在代数 I 中，很多这类题目描述一种费用：先有一笔固定金额，之后每次增加相同的金额，例如 12 美元费用加每小时 8 美元。对应的算式是 12 + 8h 这样的一次式。"
+        ]
+      },
+      {
+        "zh": [
+          "怎样区分固定费和单价？",
+          "固定费只付一次，与数量无关。单价会按每小时、每件或每次重复，常用 per 或 each 表示。用 1 和 2 个单位检验算式，就能看出哪一部分在增加。"
+        ]
+      },
+      {
+        "zh": [
+          "预算题怎么做？",
+          "先从预算中减去只收一次的费用，再除以每件的价格，向下取整。然后检查多买一件会不会超出预算。"
+        ]
+      },
+      {
+        "zh": [
+          "免费练习是分班考试吗？",
+          "不是。它是简短的自动批改练习，不授予学分，也不判断年级程度。可以把它当作一项观察，结合平时作业和老师反馈一起看。"
+        ]
+      }
+    ]
+  },
+  "/algebra-1-placement-check": {
+    "title": "Algebra 1 Readiness and Placement Self-Check",
+    "description": "A free, private, no-account Algebra 1 word-problem self-check for 8th and 9th grade, homeschool and transfer families. See what the short practice looks at and how to read the report. Not an official placement test.",
+    "guide": "placement",
+    "lang": "en",
+    "alternate": "/zh/algebra-1-placement-check",
+    "links": [
+      "/algebra-word-problems",
+      "/algebra-linear-equations-practice",
+      "/transfer-students",
+      "/zh/algebra-1-placement-check"
+    ],
+    "questions": [
+      {
+        "en": [
+          "Is this an official Algebra 1 placement test?",
+          "No. It is a short practice activity that shows how your child handles a few English word problems. It does not assign a grade level, decide placement or award credit."
+        ]
+      },
+      {
+        "en": [
+          "Do we need an account or email?",
+          "No. The practice needs no account. Answers stay in the browser unless you choose to save the report there, and only anonymous daily counts of visits and completions are recorded."
+        ]
+      },
+      {
+        "en": [
+          "Can a homeschool or transfer family use it?",
+          "Yes. Any family can try it for free. Decisions about placement or transfer credit belong to the receiving school, so ask that school which records and assessments it requires."
+        ]
+      },
+      {
+        "en": [
+          "What should we do after the practice?",
+          "Look at the suggested next skill, try the follow-up question, and if you saved the report, return for the next-day and week-later review. Discuss the result with a teacher alongside regular classwork."
+        ]
+      }
+    ]
+  },
+  "/zh/algebra-1-placement-check": {
+    "title": "代数 I 准备度与分班自测：美国高中、转学与在家上学家庭",
+    "description": "为准备美国高中、转学或在家上学的中文家庭提供免费、私密、无需注册的代数 I 英文应用题自测。了解简短练习观察什么、怎样看报告。非正式分班考试，不授学分。",
+    "guide": "placement",
+    "lang": "zh",
+    "alternate": "/algebra-1-placement-check",
+    "links": [
+      "/zh/algebra-word-problems",
+      "/zh/algebra-linear-equations-practice",
+      "/zh/transfer-students",
+      "/algebra-1-placement-check"
+    ],
+    "questions": [
+      {
+        "zh": [
+          "这是正式的代数 I 分班考试吗？",
+          "不是。这是一项简短的练习，用来看看孩子怎样处理几道英文应用题。它不判定年级程度，不决定分班，也不授予学分。"
+        ]
+      },
+      {
+        "zh": [
+          "需要注册或填写邮箱吗？",
+          "不需要。练习无需注册。除非选择把报告保存在该浏览器，否则答案只留在当前页面；系统只记录匿名的每日访问和完成次数。"
+        ]
+      },
+      {
+        "zh": [
+          "在家上学或转学的家庭可以用吗？",
+          "可以，任何家庭都可以免费试做。分班或转学分由接收学校决定，请向该校确认需要哪些材料和评估。"
+        ]
+      },
+      {
+        "zh": [
+          "做完练习后该怎么做？",
+          "看报告建议的下一项能力，做延伸题；如果保存了报告，隔日和一周后再回来复习。结合平时作业，和老师一起讨论结果。"
+        ]
+      }
     ]
   }
 }
