@@ -1,8 +1,9 @@
 import React from 'react';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { HelmetProvider } from 'react-helmet-async';
 import { MemoryRouter } from 'react-router-dom';
 import fs from 'fs';
+import { runInNewContext } from 'vm';
 import { render as renderPage } from '../../scripts/render-search-pages.cjs';
 import Guide from '../components/pages/TransferStudents/TransferStudentsPage';
 import WordProblems from '../components/pages/TransferStudents/WordProblemGuidePage';
@@ -81,7 +82,65 @@ test('anonymous practice stays outside the index and cannot submit answers', () 
   const html = new DOMParser().parseFromString(markup, 'text/html');
   expect(html.querySelector('meta[name="robots"]').content).toContain('noindex');
   expect(html.querySelector('meta[http-equiv="Content-Security-Policy"]').content).toMatch(/form-action 'none'; connect-src 'none'/);
-  expect(html.querySelector('form, script[src], iframe')).toBeNull();
-  expect(markup).not.toMatch(/localStorage|sessionStorage|sendBeacon|fetch\(|XMLHttpRequest/);
+  expect(html.querySelector('form, script[src], iframe, input, textarea, object, embed')).toBeNull();
+  expect(html.querySelector('meta[name="referrer"]').content).toBe('no-referrer');
+  expect(markup.match(/localStorage\.\w+/g)).toEqual([
+    'localStorage.getItem', 'localStorage.setItem', 'localStorage.getItem', 'localStorage.removeItem',
+  ]);
+  expect(markup).not.toMatch(/sessionStorage|indexedDB|document\.cookie|sendBeacon|fetch\(|XMLHttpRequest/);
   expect(fs.readFileSync('public/sitemap.xml', 'utf8')).not.toContain('/try/algebra');
+});
+
+
+test('only an explicit save persists practice in this browser and restart clears it', async () => {
+  const markup = fs.readFileSync('public/try/algebra/index.html', 'utf8');
+  const key = 'giis.algebra.free-review.v1';
+  const store = new Map([['unrelated', 'keep']]);
+  const storage = {
+    getItem: name => store.get(name) ?? null,
+    setItem: jest.fn((name, value) => store.set(name, value)),
+    removeItem: jest.fn(name => store.delete(name)),
+  };
+
+  function openPractice() {
+    const doc = new DOMParser().parseFromString(markup, 'text/html');
+    const scripts = doc.querySelectorAll('script');
+    expect(scripts).toHaveLength(1);
+    // Exercise the exact checked-in page in a fresh document with synthetic browser APIs.
+    runInNewContext(scripts[0].textContent, {
+      document: doc,
+      window: { addEventListener: jest.fn(), scrollTo: jest.fn() },
+      location: { hash: '#try-en' },
+      navigator: { locks: { request: async (name, action) => action() } },
+      localStorage: storage,
+    });
+    return doc;
+  }
+
+  const doc = openPractice();
+  const act = name => doc.querySelector('[data-act="' + name + '"]').click();
+  for (let item = 0; item < 6; item++) {
+    doc.querySelector('[data-choice="0"]').click();
+    act('submit');
+    if (item < 3) act('next');
+  }
+  expect(doc.querySelector('#summary')).not.toBeNull();
+  expect(storage.setItem).not.toHaveBeenCalled();
+  expect(openPractice().querySelector('#summary')).toBeNull();
+  expect(doc.body.textContent).toContain('Anyone');
+  act('save-report');
+  await waitFor(() => expect(doc.querySelector('[data-act="save-report"]')).toBeNull());
+  expect(storage.setItem).toHaveBeenCalledTimes(1);
+  expect([...store.keys()]).toEqual(['unrelated', key]);
+  const saved = JSON.parse(store.get(key));
+  expect(Object.keys(saved).sort()).toEqual(['answers', 'completedAt', 'reviews', 'version']);
+  expect(saved.answers).toEqual([0, 0, 0, 0, 0, 0]);
+  expect(saved.reviews).toEqual({});
+  const restored = openPractice();
+  expect(restored.querySelector('#summary')).not.toBeNull();
+  restored.querySelector('[data-act="restart"]').click();
+  await waitFor(() => expect(restored.querySelector('#summary')).toBeNull());
+  expect(storage.removeItem).toHaveBeenCalledWith(key);
+  expect([...store.entries()]).toEqual([['unrelated', 'keep']]);
+  expect(openPractice().querySelector('#summary')).toBeNull();
 });

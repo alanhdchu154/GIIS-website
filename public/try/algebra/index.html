@@ -93,7 +93,7 @@ const skills = () => [
   t('算出上限','Check a budget')
 ];
 // Original non-credit practice. The English passage stays in English in both interfaces.
-function questions() {
+function questions(version = saved?.version ?? 2) {
   const bike = 'A bike costs $5 to unlock plus $3 per hour. Mia rides for 4 hours.';
   return [
     {story:bike, ask:t('Mia 骑了几个小时？','How many hours does Mia ride?'),
@@ -108,9 +108,12 @@ function questions() {
      choices:['4','5','6'],key:0,
      help:['',t('4 小时后只剩 2 美元，付不起下一个小时。','After four hours only $2 is left, too little for another hour.'),t('别忘了先留下解锁的 5 美元。','Set aside the $5 unlock fee before dividing.')],
      explain:t('先扣掉 5 美元，再算 14 ÷ 3。4 小时是 17 美元，5 小时要 20 美元，超过预算。','Start with $19 − $5 = $14. Divide by 3. Four hours cost $17 and five cost $20, over budget.')},
-    {story:'A studio charges $6 to book a room and $4 per hour. Jo books it for 3 hours.',
+    version === 1 ? {story:'A studio charges $6 to book a room and $4 per hour. Jo books it for 3 hours.',
      ask:t('Jo 订了几个小时？','For how many hours does Jo book the room?'),choices:['6','4','3'],key:2,
-     explain:t('“for 3 hours” 指 3 小时。$6 是订房费，$4 是每小时单价。','“For 3 hours” gives the duration. The booking fee is $6 and the hourly rate is $4.')},
+     explain:t('“for 3 hours” 指 3 小时。$6 是订房费，$4 是每小时单价。','“For 3 hours” gives the duration. The booking fee is $6 and the hourly rate is $4.')} :
+    {story:'Jo books a studio for 5 hours but leaves after 3 hours. The studio charges $4 per hour booked, even if Jo leaves early.',
+     ask:t('算费用时，应该用几个小时？','How many hours should the studio bill Jo for?'),choices:['4','3','5'],key:2,
+     explain:t('“per hour booked” 按预订时间收费。Jo 实际用了 3 小时，但订了 5 小时。4 是每小时的美元数，所以要付 4 × 5 = 20 美元。','“Per hour booked” means the reservation counts. Jo used 3 hours but reserved 5. At $4 per hour, the bill is $4 × 5 = $20.')},
     {story:'A print shop charges $8 per order plus $2 per poster. Sam orders n posters in one order.',
      ask:t('哪个式子能算出这笔订单的总价？','Which rule gives the total in dollars?'),choices:['8 + 2 × n','(8 + 2) × n','2 + 8 × n'],key:0,
      explain:t('一单只收一次 8 美元，每张另付 2 美元。印 n 张共 8 + 2 × n 美元。','Pay $8 once for the order and $2 for each poster. The total is 8 + 2 × n dollars.')},
@@ -122,9 +125,9 @@ function questions() {
 // Extra practice is never credited to either first attempt.
 function practice() {
   return [
-    {story:'Drew buys 7 notebooks for $3 each and pays $5 for delivery.',
-     ask:t('Drew 买了几本笔记本？','How many notebooks does Drew buy?'),choices:['3','7','5'],key:1,
-     explain:t('“7 notebooks” 把数量和物品放在一起。3 美元和 5 美元都是价格。','“7 notebooks” pairs the number with the item. Both $3 and $5 are prices.')},
+    {story:'Lee reserves a court for 6 hours and plays for 2 hours. Only hours played cost money, at $3 per hour.',
+     ask:t('要付几个小时的钱？','How many hours will Lee pay for?'),choices:['6','2','3'],key:1,
+     explain:t('这次按实际使用时间收费。“hours played” 是 2 小时。6 小时是预订时间，3 美元是每小时单价。','This time, only hours played count. Lee played for 2 hours, reserved 6 and pays $3 per hour.')},
     {story:'One parcel costs $9 for packing plus $3 per kilogram. It weighs k kilograms.',
      ask:t('包装和运费一共多少美元？','Which rule gives the total in dollars?'),choices:['3 + 9 × k','9 + 3 × k','12 × k'],key:1,
      explain:t('包装费只付一次。每增加一公斤，多付 3 美元。总金额是 9 + 3 × k 美元。','Packing happens once. Add $3 per kilogram, so the total is 9 + 3 × k dollars.')},
@@ -138,6 +141,162 @@ function practice() {
 }
 const qs = () => questions();
 let screen = 'home', answers = [], selected = null, extra = null, extraIndex = null;
+// Optional, device-only practice record. No account, network request or school record.
+const saveKey = 'giis.algebra.free-review.v1';
+let saved = null, storageError = false, activeReview = null, saveConflict = false, storageBusy = false;
+const dateFormat = new Intl.DateTimeFormat('en-CA', {timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit'});
+function dayOf(date) {
+  const parts = dateFormat.formatToParts(date);
+  return ['year','month','day'].map(name=>parts.find(part=>part.type===name).value).join('-');
+}
+function dueDate(days) {
+  const [year,month,day]=dayOf(new Date(saved.completedAt)).split('-').map(Number);
+  return new Date(Date.UTC(year,month-1,day+days)).toISOString().slice(0,10);
+}
+function validAnswer(answer){return answer===null||[0,1,2].includes(answer)}
+function validDate(value){const date=new Date(value);return typeof value==='string'&&Number.isFinite(date.getTime())&&date.toISOString()===value}
+function readSaved(){
+  const raw=localStorage.getItem(saveKey);
+  if(raw===null)return null;
+  const record=JSON.parse(raw);
+  if(!record||![1,2].includes(record.version)||!Array.isArray(record.answers)||record.answers.length!==6||!record.answers.every(validAnswer)||!validDate(record.completedAt)||!record.reviews||typeof record.reviews!=='object')throw new Error('Saved report invalid');
+  for(const day of ['1','7']){
+    const response=record.reviews[day];
+    if(response!==undefined&&(!response||!validAnswer(response.answer)||!validDate(response.recordedAt)))throw new Error('Saved response invalid');
+  }
+  return {version:record.version,answers:record.answers,completedAt:record.completedAt,reviews:record.reviews};
+}
+function writeSaved(record){
+  try{localStorage.setItem(saveKey,JSON.stringify(record));saved=record;storageError=false;return true}
+  catch{storageError=true;return false}
+}
+// Lock all local record writes, so separate tabs cannot replace or resurrect a report.
+async function lockedWrite(action){
+  if(storageBusy)return;
+  storageBusy=true;
+  try{
+    if(!navigator.locks?.request)throw new Error('Local storage locking unavailable');
+    await navigator.locks.request(saveKey,action);
+  }catch{storageError=true}
+  finally{storageBusy=false}
+}
+async function saveReport(){
+  if(saved||answers.length!==6)return;
+  await lockedWrite(()=>{
+    const raw=localStorage.getItem(saveKey);
+    if(raw!==null){saveConflict=true;return;}
+    writeSaved({version:2,answers:[...answers],completedAt:new Date().toISOString(),reviews:{}});
+    saveConflict=false;
+  });
+}
+function showSaved(){
+  try{
+    const latest=readSaved();
+    if(!latest){storageError=true;return;}
+    saved=latest;answers=[...saved.answers];saveConflict=false;storageError=false;screen='report';
+  }catch{storageError=true}
+}
+function sameAttempt(record){
+  return saved && record.completedAt===saved.completedAt && record.version===saved.version &&
+    record.answers.every((value,i)=>value===saved.answers[i]);
+}
+async function clearSaved(){
+  let cleared=false;
+  await lockedWrite(()=>{
+    const latest=readSaved();
+    if(latest&&!sameAttempt(latest)){showSaved();return;}
+    localStorage.removeItem(saveKey);saved=null;storageError=false;saveConflict=false;cleared=true;
+  });
+  return cleared;
+}
+async function submitReview(answer){
+  await lockedWrite(()=>{
+    const latest=readSaved();
+    if(!latest||!sameAttempt(latest)){
+      saved=latest;answers=latest?[...latest.answers]:[];screen=latest?'report':'home';return;
+    }
+    saved=latest;
+    if(!activeReview||dayOf(new Date())<dueDate(activeReview)||saved.reviews[activeReview])return;
+    writeSaved({...saved,reviews:{...saved.reviews,[activeReview]:{answer,recordedAt:new Date().toISOString()}}});
+  });
+}
+// The saved first attempt determines both reviews, even if day one is missed.
+// Keep v1 reports tied to their original prompts, choices and answer keys.
+function reviewSkill(){
+  if(saved.version===1)return 0;
+  const target=nextSkill(saved.answers);
+  return target===null ? saved.answers.slice(3).indexOf(null) : target;
+}
+function reviewQuestion(day){
+  if(saved.version===2){
+    const week=day===7;
+    switch(reviewSkill()){
+      case 0: return week ? {
+        story:'A shuttle charges $3 per seat used. Of the 8 seats booked, only 6 were used.',
+        ask:t('要付几个座位的钱？','How many seats are billed?'),choices:['8 seats','3 seats','6 seats'],key:2,
+        explain:t('按使用的座位数收费。订了 8 个，坐了 6 个，每个 3 美元，共 18 美元。','The shuttle bills for the 6 occupied seats. The group reserved 8. At $3 each, that costs $18.')
+      } : {
+        story:'A club reserved 7 lanes but used 4. The pool charges $5 for each lane reserved.',
+        ask:t('要付几条泳道的钱？','How many lanes are billed?'),choices:['4 lanes','7 lanes','5 lanes'],key:1,
+        explain:t('按预订的泳道数收费。用了 4 条，订了 7 条，每条 5 美元，共 35 美元。','The pool bills for all 7 reserved lanes even though only 4 were used. Each costs $5, so the total is $35.')
+      };
+      case 1: return week ? {
+        story:'A group of n hikers pays $9 in total for one guide plus $4 per hiker for lunch.',
+        ask:t('全组共付多少美元？','Which expression gives the group total in dollars?'),choices:['9 + 4 × n','4 + 9 × n','(9 + 4) × n'],key:0,
+        explain:t('全组只付一次 9 美元的向导费。每人午餐 4 美元，共 9 + 4 × n 美元。','The group pays $9 once. Lunch adds $4 per person, so the total is 9 + 4 × n dollars.')
+      } : {
+        story:'A repair costs $3 per part plus one $8 visit fee. The repair uses n parts.',
+        ask:t('这次维修一共多少美元？','Which expression gives the repair cost in dollars?'),choices:['3 + 8 × n','(8 + 3) × n','8 + 3 × n'],key:2,
+        explain:t('上门费 8 美元只付一次。每个零件加 3 美元，所以是 8 + 3 × n。','The $8 visit fee is paid once. Each part adds $3, giving 8 + 3 × n.')
+      };
+      case 2: return week ? {
+        story:'Pat has $31. Each game costs $6 and a pass for the day costs $7. Pat must buy the pass before paying for games.',
+        ask:t('最多能玩几场？','How many games can Pat afford at most?'),choices:['3','5','4'],key:2,
+        explain:t('先买日票，还剩 24 美元。4 场刚好用完，5 场要花 37 美元。','After the pass, $24 remains. Four games use it exactly. Five would cost $37 including the pass.')
+      } : {
+        story:'With $23, Ana pays $5 for a basket and $4 per whole bag of apples.',
+        ask:t('买一个篮子后，最多还能买几整袋苹果？','How many whole bags can Ana afford with the basket?'),choices:['4','5','6'],key:0,
+        explain:t('23 − 5 = 18。4 袋连篮子共 21 美元，5 袋要 25 美元。','After buying the basket, Ana has $18 left. Four bags with the basket cost $21. Five would cost $25.')
+      };
+      case 3: return week ? {
+        story:'Plan A costs $2 per trip plus a $12 fee. Plan B costs $5 per trip with no fee.',
+        ask:t('乘几次时两种方案同价？','At how many trips do the plans cost the same?'),choices:['3','4','6'],key:1,
+        explain:t('每次省 3 美元，乘 4 次就能抵消 12 美元。两种方案都是 20 美元。','At 4 trips the $3 saving per trip covers the $12 fee. Both totals are $20.')
+      } : {
+        story:'Shop A charges $6 per shirt. Shop B charges $9 once and $3 per shirt.',
+        ask:t('买几件时两家同价？','For how many shirts do both shops charge the same total?'),choices:['3','2','4'],key:0,
+        explain:t('每件差 3 美元，3 件就抵消了 9 美元的固定费。两家都收 18 美元。','Three shirts save $3 each at B, covering its $9 fee. Both shops charge $18.')
+      };
+    }
+  }
+  return day===1?{
+    story:'Delivery costs $4 per kilogram. The parcel weighs 5 kilograms.',ask:t('哪个量表示包裹的重量？','Which quantity is the parcel’s weight?'),choices:['5 kg','4 kg','20 kg'],key:0,
+    explain:t('“weighs 5 kilograms” 表示重量 5 公斤。4 是费率（美元/公斤），4 × 5 算出 20 美元的运费。','“Weighs 5 kilograms” gives the weight of 5 kg. 4 is the rate in dollars per kilogram; 4 × 5 gives the $20 cost.')
+  }:{
+    story:'An electric scooter costs $2 per minute. The ride lasts 9 minutes.',ask:t('哪个量表示骑行的时长？','Which quantity describes the length of the ride?'),choices:['2 min','18 min','9 min'],key:2,
+    explain:t('“lasts 9 minutes” 表示时长 9 分钟。2 是费率（美元/分钟），2 × 9 算出 18 美元的费用。','“Lasts 9 minutes” gives the duration of 9 min. 2 is the rate in dollars per minute; 2 × 9 gives the $18 cost.')
+  };
+}
+function reviewTitle(){
+  if(saved.version===1)return t('读出数量和单位','Find the quantity and unit');
+  const skill=reviewSkill();
+  if(skill===3)return t('比较两种方案','Compare two plans');
+  const label=skills()[skill];
+  return saved.answers[3+skill]===null?t('未答题补练 · ','Skipped item practice · ')+label:label;
+}
+function reviewPanel(){
+  if(!saved)return `<section class="paper noprint"><h2>${t('下次回来接着练','Come back for review')}</h2><p>${t('可选择将本轮报告和两道复习题保存在这台设备的浏览器。不会发送答案、要求注册或记录学分；共享设备上他人可能看到本轮报告。','Optionally save this session’s report and two review questions in this browser. Nothing is sent, no account is required and no credit is recorded. Anyone sharing this browser could see the report.')}</p>${saveConflict?`<p class="note" role="alert">${t('此浏览器已有一份报告，未覆盖。可查看原报告，或在原报告中明确清除后重新开始。','This browser already has a saved report. It was not replaced. View the saved report, or clear it explicitly there before starting a new one.')}</p>${button('show-saved',t('查看原报告','View saved report'),'')}`:button('save-report',t('在此浏览器保存报告','Save report on this browser'),'')}</section>`;
+  return `<section class="paper noprint"><h2>${reviewTitle()} · ${t('隔日及一周复习','Next-day and week-later review')}</h2><p>${t('报告保存在此浏览器，可随时清除。到期后可自由作答或跳过，无需补完前一题。复习日期按芝加哥时间。','Your report stays in this browser and can be cleared anytime. When a review is due, answer or skip it; an earlier missed review does not block it. Dates use Chicago time.')}</p>${[1,7].map(day=>{
+    const response=saved.reviews[day], due=dueDate(day), available=dayOf(new Date())>=due;
+    const status=response?response.answer===null?t('已跳过','Skipped'):response.answer===reviewQuestion(day).key?t('首次答对','First answer correct'):t('首次答错','First answer incorrect'):available?t('已到期，尚未作答','Due, no response'):t('尚未到期','Not yet due');
+    return `<div class="evidence"><b>${day===1?t('隔日','Next day'):t('一周后','Week later')}</b><span>${due} · ${status}</span><span>${response||available?button('review-'+day,response?t('查看','View'):t('开始','Start'),''):''}</span></div>`;
+  }).join('')}</section>`;
+}
+function review(){
+  if(!saved||![1,7].includes(activeReview)||dayOf(new Date())<dueDate(activeReview))return report();
+  const q=reviewQuestion(activeReview), response=saved.reviews[activeReview];
+  return `<section class="sheet">${heading(t('独立复习','Independent review'))}<h1>${reviewTitle()}</h1><div class="paper"><p class="passage" lang="en">${q.story}</p><h2>${q.ask}</h2>${response?`<p>${response.answer===null?t('已跳过，未记录答案','Skipped, no answer recorded'):response.answer===q.key?t('首次答对','First answer correct'):t('首次答错','First answer incorrect')}</p>${response.answer===null?'':`<p>${t('你的答案','Your answer')} · ${q.choices[response.answer]}</p><div class="note">${q.explain}</div>`}`:`<p>${t('先独立作答，第一次提交的答案会保留。','Try without hints. Your first response is kept.')}</p><div class="choices">${q.choices.map((choice,i)=>`<button type="button" class="option" data-choice="${i}" aria-pressed="${selected===i}"><b>${'ABC'[i]}</b>${choice}</button>`).join('')}</div><div class="actions">${button('submit',t('提交首次答案','Submit first answer'),'primary',selected===null)}${button('skip',t('跳过','Skip'),'plain')}</div>`}<div class="actions">${button('report',t('回到报告','Back to report'),'')}</div></div></section>`;
+}
 const button = (name,label,kind='primary',disabled=false) => `<button type="button" data-act="${name}" class="${kind}" ${disabled?'disabled':''}>${label}</button>`;
 const heading = name => `<div class="kicker">${name}</div>`;
 function home(){
@@ -154,7 +313,7 @@ function info(){
   return `<section class="sheet">${heading(t('给家长','For parents'))}<h1>${t('孩子会算，读英文题时却卡住了吗？','Does the wording get in the way of the math?')}</h1>
   <div class="paper"><p>${t('让孩子先自己作答。前三题每题都有解说，接下来三题换了场景，交卷后才给答案。切换语言只翻译指示和解说，英文情境保持原文。','Let the learner try first. Each of the first three questions has a worked explanation. The next three use different stories and withhold feedback until the end. The source passages stay in English.')}</p>
   <p>${t('报告保留本轮第一次选择，略过会标成未答。再练不改分。题数有限，无法用来分班、证明进步或申请学分。','The report keeps the first response in this session and marks skipped items separately. Extra practice never changes the score. This short sample cannot measure growth, assign a grade level or earn credit.')}</p>
-  <p>${t('这是免费自助试学。电脑依固定答案批改，没有真人批改、入学、结业证书或自动扣款。关闭或刷新就会清除本轮作答。','This free practice uses fixed answer keys. It includes no teacher review, enrollment, certificate or billing. Closing or refreshing clears this session.')}</p></div>
+  <p>${t('这是免费自助试学。电脑依固定答案批改，没有真人批改、入学、结业证书或自动扣款。除非在报告页选择仅保存于此浏览器，否则关闭或刷新会清除本轮作答。','This free practice uses fixed answer keys. It includes no teacher review, enrollment, certificate or billing. Unless you choose to save the report in this browser, closing or refreshing clears the session.')}</p></div>
   <div class="actions">${button('start',t('开始试学 →','Start lesson →'))}${button('home',t('回首页','Back'),'')}</div></section>`;
 }
 function task(){
@@ -180,8 +339,8 @@ function feedback(){
   <div class="note ${right?'ok':''}">${!skipped&&!right&&q.help?`<p>${q.help[choice]}</p>`:''}<p>${q.explain}</p></div>
   <div class="actions">${button(bonus?'report':'next',bonus?t('回到报告','Back to report'):n===2?t('换三题自己试 →','Try three new problems →'):t('下一题 →','Next question →'))}</div></div></section>`;
 }
-function nextSkill(){
-  const transfer=answers.slice(3);
+function nextSkill(responses=answers){
+  const transfer=responses.slice(3);
   const missed=transfer.findIndex((answer,i)=>answer!==null && answer!==qs()[i+3].key);
   if(missed>=0)return missed;
   return transfer.includes(null) ? null : 3;
@@ -204,6 +363,9 @@ function report(){
     t('把只收一次的费用画底线，再圈出每买一件要多付的金额。','Underline the one-time fee and circle the amount added for each item.'),
     t('先扣固定费，再试算多买一次会不会超过预算。','Deduct the flat fee first. Check whether one more item would go over budget.'),
     t('这次三道新题都答对了。下一步可以比较两种方案。','All three new questions were correct. Try comparing two plans.')][idx];
+  const quantityTip=idx===0 && saved?.version!==1 ? (answers[3]===1
+    ? t('你选的是实际使用时间。找出收费按预订时间还是使用时间计算。','You chose time used. Check whether the bill depends on hours booked or hours used.')
+    : t('你选的是每小时的价格。先找出按什么计费，再找对应的小时数。','You chose a price per hour. Find what the studio bills for, then match it to a number of hours.')) : next;
   const details=items.map((q,i)=>`<details><summary>${i+1} · ${skills()[i%3]}　${mark(i)}</summary>
     <p lang="en">${q.story}</p><p>${q.ask}</p><p>${t('本轮作答　','Your response · ')}<b>${answers[i]===null?t('未答','Skipped'):q.choices[answers[i]]}</b></p><p>${q.explain}</p></details>`).join('');
   return `<section class="sheet"><div class="row">${heading(t('给家长　／　本轮结果','For families　/　This session'))}${button('print',t('列印报告','Print report'),'')}</div>
@@ -213,10 +375,11 @@ function report(){
     ${skills().map((s,i)=>`<div class="evidence"><b>${s}</b><span>${mark(i)}</span><span>${mark(i+3)}</span></div>`).join('')}
     <div class="note ${idx===3?'ok':''}" id="advice"><h3>${idx===null?t('还没有足够资料判断弱项','Not enough evidence to identify a gap'):idx<3?t('下一步，','Next · ')+skills()[idx]:t('可以进阶了','Try a challenge')}</h3>
     ${attempted<3?`<p>${t('新题有缺答，资料不完整。未答不代表不会。','Some new questions were skipped. A missing answer does not show a lack of skill.')}</p>`:''}
-    <p>${next}</p></div>
+    <p>${quantityTip}</p></div>
     <p class="fine">${t('只记本轮每题第一次提交的选择。题目固定且每项只有一道新题，无法证明持续进步或独立掌握。此报告不列入学业成绩。','First responses in this session only. With one fixed new item per skill this cannot establish growth or mastery. This is not an academic record.')}</p>
     <div class="actions">${button('extra',idx===null?t('自选一题练习 →','Choose a practice question →'):idx===3?t('免费挑战两种方案 →','Compare two plans →'):t('免费再练一题 →','Try a free follow-up →'))}
     </div></div>
+    ${reviewPanel()}
     <nav class="paper noprint" aria-label="${t('学分指南','Family credit guides')}">
       <p>${t('本次免费练习不授学分，也不能替换原校成绩。离开前可打印本页。','Practice earns no credit and cannot replace a grade. Print this report before leaving if you want a copy.')}</p>
       <a href="${t('/zh/credit-recovery','/credit-recovery')}">${t('查看单科补修清单','Check one-course retake options')}</a> ·
@@ -230,8 +393,9 @@ function render(focus=true){
   document.title='GIIS Learning · '+t('英文应用题试学','Algebra word problems');
   document.getElementById('lang').textContent=t('English','简体中文');
   document.getElementById('scope').textContent=t('GIIS 自学练习 · 免费 · 非学分 · 无真人批改','GIIS practice · Free · Non-credit · Automatically checked');
-  document.getElementById('privacy').textContent=t('答案仅保留在当前页面，刷新即清除。无需提供个人信息。','Answers stay on this page and clear on refresh. No personal details needed.');
-  app.innerHTML=({home,info,task,feedback,report,pick,extra:task,extraResult:feedback})[screen]();
+  document.getElementById('privacy').textContent=t('无需提供个人信息。报告可选择仅存于此浏览器，随时清除。','No personal details. Optionally save the report only in this browser and clear it at any time.');
+  app.innerHTML=({home,info,task,feedback,report,pick,extra:task,extraResult:feedback,review})[screen]();
+  if(storageError)app.insertAdjacentHTML('afterbegin',`<p class="note" role="alert">${t('浏览器未能读取、保存或清除报告。当前画面仍可使用，请检查浏览器存储。','The browser could not read, save or clear the report. The current page is still available. Check browser storage.')}</p>`);
   if(focus){app.focus({preventScroll:true});window.scrollTo(0,0)}
 }
 document.getElementById('lang').onclick=()=>{
@@ -239,9 +403,9 @@ document.getElementById('lang').onclick=()=>{
   const opened=Array.from(app.querySelectorAll('details'),d=>d.open);
   render(false);app.querySelectorAll('details').forEach((d,i)=>{d.open=opened[i]});
 };
-app.addEventListener('click',e=>{
+app.addEventListener('click',async e=>{
   const btn=e.target.closest('button');
-  if(!btn || btn.disabled || !app.contains(btn))return;
+  if(!btn || btn.disabled || !app.contains(btn)||storageBusy)return;
   if(btn.hasAttribute('data-choice')){
     selected=Number(btn.dataset.choice);
     app.querySelectorAll('[data-choice]').forEach(b=>b.setAttribute('aria-pressed',b===btn?'true':'false'));
@@ -250,10 +414,16 @@ app.addEventListener('click',e=>{
   }
   const action=btn.dataset.act;
   if(action==='print'){window.print();return}
-  if(action==='start'||action==='restart'){answers=[];extra=null;screen=action==='start'?'task':'home'}
+  if(action==='save-report'){await saveReport();}
+  else if(action==='show-saved'){showSaved();}
+  else if(action==='restart'&&saved&&!await clearSaved()){render();return}
+  else if(action==='start'||action==='restart'){answers=[];extra=null;saveConflict=false;screen=action==='start'?'task':'home'}
+  else if(/^review-[17]$/.test(action)&&saved){activeReview=Number(action.slice(-1));if(dayOf(new Date())>=dueDate(activeReview)||saved.reviews[activeReview])screen='review';}
   else if(action==='submit'||action==='skip'){
     if(action==='submit'&&selected===null)return;
-    if(screen==='extra'){extra=selected;screen='extraResult'}
+    if(screen==='review') {
+      await submitReview(action==='skip'?null:selected);
+    }else if(screen==='extra'){extra=selected;screen='extraResult'}
     else if(screen==='task'&&answers.length<6){
       answers.push(action==='skip'?null:selected);
       screen=answers.length<=3?'feedback':answers.length===6?'report':'task';
@@ -268,7 +438,16 @@ app.addEventListener('click',e=>{
   render();
 });
 if(location.hash==='#en'||location.hash==='#try-en')lang='en';
-if(['#try-en','#try-zh'].includes(location.hash))screen='task';
+window.addEventListener('storage',event=>{
+  if(event.key!==saveKey&&event.key!==null)return;
+  try{
+    const latest=readSaved();
+    if(saved){saved=latest;answers=latest?[...latest.answers]:[];selected=null;screen=latest?'report':'home';storageError=false;render(false);}
+  }catch{storageError=true;render(false)}
+});
+try{saved=readSaved();}catch{storageError=true}
+if(saved){answers=[...saved.answers];screen='report'}
+else if(['#try-en','#try-zh'].includes(location.hash))screen='task';
 render(false);
 </script>
 </body></html>
