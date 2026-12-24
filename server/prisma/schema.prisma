@@ -667,3 +667,196 @@ model SelfStudyFunnelDaily {
   @@id([day, event, lang, source])
   @@index([day])
 }
+
+// =============================================================================
+// Non-Credit Self-Study Subsystem (Strictly Isolated from Academic / Tuition DB)
+// Zero foreign keys or relations to Student, StudentAccount, Enrollment,
+// ParentAccount, Subscription, Application, ApplicationEvent, or SelfStudyFunnelDaily.
+// =============================================================================
+
+model SelfStudyOrder {
+  id                      String    @id @default(cuid())
+  /// SHA-256 hash of the initiating parent session token (immutable provenance).
+  ownerHash               String
+  sku                     String    /// e.g. "practice-algebra-i-noncredit"
+  amountCents             Int
+  currency                String    @default("usd")
+  /// pending | active | completed | refunded | disputed | chargeback_lost | abandoned
+  status                  String    @default("pending")
+  stripeCheckoutSessionId String?   @unique
+  stripePaymentIntentId   String?   @unique
+  stripeCustomerId        String?
+  purchaserEmail          String?
+  paidAt                  DateTime?
+  /// YYYY-MM in America/Chicago for cohort reporting (matches prototype paidMonth).
+  paidMonth               String?
+  /// Completion / non-credit receipt fields (never an academic transcript).
+  score                   Int?
+  receiptCode             String?   @unique
+  issuedAt                DateTime?
+  createdAt               DateTime  @default(now())
+  updatedAt               DateTime  @updatedAt
+
+  entitlement             SelfStudyEntitlement?
+  progress                SelfStudyProgress?
+  parentSessions          SelfStudyParentSession[]
+  learnerAlias            SelfStudyLearnerAlias?
+  handoff                 SelfStudyHandoff?
+  recoveryCode            SelfStudyRecoveryCode?
+  parentChannel           SelfStudyParentChannel?
+  recoveryTokens          SelfStudyRecoveryToken[]
+  attempts                SelfStudyAttempt[]
+  events                  SelfStudyEvent[]
+
+  @@index([ownerHash, sku])
+  @@index([sku, status])
+  @@index([sku, paidMonth])
+  @@index([purchaserEmail])
+}
+
+/// Separate entitlement record so access windows (e.g. 14-day pass) and
+/// dispute suspensions / revocations are explicit and auditable.
+model SelfStudyEntitlement {
+  id            String         @id @default(cuid())
+  orderId       String         @unique
+  order         SelfStudyOrder @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  /// active | suspended | revoked | expired
+  status        String         @default("active")
+  grantedAt     DateTime       @default(now())
+  /// Nullable: set to paidAt + 14 days for time-boxed passes, or null for perpetual.
+  expiresAt     DateTime?
+  revokedAt     DateTime?
+  /// "refunded" | "dispute_opened" | "chargeback_lost" | "admin_revoked" | ""
+  revokedReason String         @default("")
+  updatedAt     DateTime       @updatedAt
+
+  @@index([status, expiresAt])
+}
+
+/// Structured learning state (replaces JSON text blob on sim_orders).
+model SelfStudyProgress {
+  orderId          String         @id
+  order            SelfStudyOrder @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  completedLessons String[]       @default([])
+  diagnostic       Json?
+  remediation      Json?
+  independentCheck Json?
+  delayedReview    Json?
+  weeklyReview     Json?
+  assignment       Json?
+  exam             Json?
+  updatedAt        DateTime       @updatedAt
+}
+
+/// Tracks parent browser ownership & cross-device transfers (replaces sim_parents).
+/// Enforces "at most one current parent session per order" via nullable @unique
+/// `currentForOrderId` — no raw Postgres partial index required for `db push`.
+model SelfStudyParentSession {
+  sessionHash       String         @id
+  orderId           String
+  order             SelfStudyOrder @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  /// Set to orderId while active; set to null when transferred to a new device.
+  currentForOrderId String?        @unique
+  createdAt         DateTime       @default(now())
+  updatedAt         DateTime       @updatedAt
+
+  @@index([orderId])
+}
+
+/// Optional separate learner browser linked via 10-min handoff code (replaces sim_aliases).
+model SelfStudyLearnerAlias {
+  orderId   String         @id
+  order     SelfStudyOrder @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  tokenHash String         @unique
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+}
+
+/// Ephemeral 10-minute code to pair one learner browser (replaces sim_handoffs).
+model SelfStudyHandoff {
+  orderId    String         @id
+  order      SelfStudyOrder @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  codeDigest String         @unique
+  expiresAt  DateTime
+  createdAt  DateTime       @default(now())
+}
+
+/// Optional offline GIIS-P-XXXX-... recovery card (replaces sim_recovery).
+model SelfStudyRecoveryCode {
+  orderId   String         @id
+  order     SelfStudyOrder @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  codeHash  String         @unique
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+}
+
+/// Verified parent email bound to a self-study order for cross-device recovery
+/// (replaces sim_parent_channels). Normalized lowercase email is hashed with
+/// HMAC-SHA256 (keyed by SELF_STUDY_EMAIL_PEPPER / JWT_SECRET) for indexed lookup.
+model SelfStudyParentChannel {
+  orderId    String         @id
+  order      SelfStudyOrder @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  emailHash  String
+  verifiedAt DateTime       @default(now())
+
+  @@index([emailHash])
+}
+
+/// Single-use, time-limited email recovery / bind tokens (replaces sim_parent_challenges).
+model SelfStudyRecoveryToken {
+  id                 String         @id @default(cuid())
+  orderId            String
+  order              SelfStudyOrder @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  /// "restore" | "bind"
+  purpose            String
+  /// Optional: if started from a browser session, binds confirmation to that browser.
+  requestSessionHash String?
+  emailHash          String
+  /// Snapshot of current parent sessionHash at issuance; prevents stale token replay.
+  parentSessionHash  String
+  tokenHash          String         @unique
+  expiresAt          DateTime
+  usedAt             DateTime?
+  createdAt          DateTime       @default(now())
+
+  @@index([orderId, purpose])
+  @@index([expiresAt])
+}
+
+/// Idempotent graded-submission ledger (replaces sim_attempts).
+model SelfStudyAttempt {
+  orderId   String
+  order     SelfStudyOrder @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  kind      String         /// "assignment" | "exam"
+  digest    String
+  createdAt DateTime       @default(now())
+
+  @@id([orderId, kind, digest])
+}
+
+/// Immutable audit & idempotency log for self-study Stripe / lifecycle events.
+model SelfStudyEvent {
+  id            String          @id @default(cuid())
+  orderId       String?
+  order         SelfStudyOrder? @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  stripeEventId String?         @unique
+  type          String          /// e.g. "checkout.session.completed", "charge.refunded", "charge.dispute.created", "recovery_transferred"
+  payloadDigest String
+  metadata      Json?
+  createdAt     DateTime        @default(now())
+
+  @@index([orderId, createdAt])
+  @@index([type])
+}
+
+/// Aggregate privacy-preserving funnel counter (replaces sim_starts).
+model SelfStudyStart {
+  ownerHash String
+  sku       String
+  stage     String /// "trial" | "checkout"
+  month     String /// YYYY-MM in America/Chicago
+  createdAt DateTime @default(now())
+
+  @@id([ownerHash, sku, stage])
+  @@index([sku, month, stage])
+}

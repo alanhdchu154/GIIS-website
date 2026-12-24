@@ -3,6 +3,8 @@ const router = express.Router();
 const Stripe = require('stripe');
 
 const prisma = require('../lib/prisma');
+const mailer = require('../lib/mailer');
+const selfStudyWebhooks = require('../selfStudy/stripeWebhooks');
 const stripe = process.env.STRIPE_SECRET_KEY ? Stripe(process.env.STRIPE_SECRET_KEY) : null;
 
 /** Number of consecutive invoice.payment_failed events before we soft-lock the student (T-103). */
@@ -101,19 +103,27 @@ router.post('/', async (req, res) => {
   {
     if (!event.id) return res.status(400).json({ error: 'Missing event ID.' });
     try {
+      const postCommitAlerts = [];
       await prisma.$transaction(async tx => {
         await tx.processedStripeEvent.create({ data: { eventId: event.id, type: event.type } });
         const handlers = {
-          'checkout.session.completed': handleCheckoutCompleted,
-          'checkout.session.async_payment_succeeded': handleCheckoutCompleted,
+          'checkout.session.completed': (obj, db) => handleCheckoutCompleted(obj, db, event.id),
+          'checkout.session.async_payment_succeeded': (obj, db) => handleCheckoutCompleted(obj, db, event.id),
           'customer.subscription.updated': handleSubscriptionUpdated,
           'customer.subscription.deleted': handleSubscriptionDeleted,
           'invoice.payment_succeeded': handlePaymentSucceeded,
           'invoice.payment_failed': handlePaymentFailed,
-          'charge.refunded': handleChargeRefunded,
+          'charge.refunded': (obj, db) => handleChargeRefunded(obj, db, event.id),
+          'charge.dispute.created': (obj, db) => handleDisputeCreated(obj, db, event.id, postCommitAlerts),
+          'charge.dispute.closed': (obj, db) => handleDisputeClosed(obj, db, event.id),
         };
         if (handlers[event.type]) await handlers[event.type](event.data.object, tx);
       }, { timeout: 15000 });
+      for (const alert of postCommitAlerts) {
+        mailer.sendSelfStudyDisputeAlert(alert).catch((e) => {
+          console.error('[webhook] Failed to send self-study dispute alert:', e.message);
+        });
+      }
       return res.json({ received: true });
     } catch (err) {
       if (err.code === 'P2002') {
@@ -327,7 +337,10 @@ async function recordApplicationPaymentConfirmation(session, subscriptionRecord,
 
 // ─── Event handlers ───────────────────────────────────────────────────────────
 
-async function handleCheckoutCompleted(session, db = prisma) {
+async function handleCheckoutCompleted(session, db = prisma, eventId = null) {
+  if (await selfStudyWebhooks.isSelfStudyCheckoutSession(session, db)) {
+    return selfStudyWebhooks.handleCheckoutCompleted(session, eventId, db);
+  }
   const planType = session.metadata?.planType || 'unknown';
   const maxStudents = Number(session.metadata?.maxStudents || 1);
 
@@ -555,7 +568,10 @@ async function handlePaymentFailed(invoice, db = prisma) {
   // TODO (T-402 email templates): notify parent and link to Stripe Customer Portal (T-101).
 }
 
-async function handleChargeRefunded(charge, db = prisma) {
+async function handleChargeRefunded(charge, db = prisma, eventId = null) {
+  if (await selfStudyWebhooks.isSelfStudyCharge(charge, db)) {
+    return selfStudyWebhooks.handleChargeRefunded(charge, eventId, db);
+  }
   // Resolve only exact invoice/PaymentIntent relationships. A shared Stripe
   // customer is never sufficient evidence for choosing a child's subscription.
   let subscriptionIds = [];
@@ -627,6 +643,51 @@ async function handleChargeRefunded(charge, db = prisma) {
   if (account) await deactivateStudent(account, 'refund_issued', db);
 }
 
+async function handleDisputeCreated(dispute, db = prisma, eventId = null, postCommitAlerts = null) {
+  if (await selfStudyWebhooks.isSelfStudyDispute(dispute, db, stripe)) {
+    const result = await selfStudyWebhooks.handleDisputeCreated(dispute, eventId, db);
+    if (result?.sendAlert && result.alert) {
+      if (Array.isArray(postCommitAlerts)) {
+        postCommitAlerts.push(result.alert);
+      } else {
+        mailer.sendSelfStudyDisputeAlert(result.alert).catch((e) => {
+          console.error('[webhook] Failed to send self-study dispute alert:', e.message);
+        });
+      }
+    }
+    return result;
+  }
+  await db.auditLog.create({
+    data: {
+      action: `stripe_dispute_created:${dispute.id || 'unknown'}`,
+      studentId: null,
+      actorRole: 'system',
+      actorEmail: 'stripe-webhook',
+    },
+  });
+  return { handled: true, legacy: true };
+}
+
+async function handleDisputeClosed(dispute, db = prisma, eventId = null) {
+  if (await selfStudyWebhooks.isSelfStudyDispute(dispute, db, stripe)) {
+    return selfStudyWebhooks.handleDisputeClosed(dispute, eventId, db);
+  }
+  await db.auditLog.create({
+    data: {
+      action: `stripe_dispute_closed:${dispute.id || 'unknown'}:${dispute.status || 'unknown'}`,
+      studentId: null,
+      actorRole: 'system',
+      actorEmail: 'stripe-webhook',
+    },
+  });
+  return { handled: true, legacy: true };
+}
+
 module.exports = router;
 module.exports.resolveWebhookVerificationMode = resolveWebhookVerificationMode;
 module.exports.recordApplicationPaymentConfirmation = recordApplicationPaymentConfirmation;
+
+module.exports.handleCheckoutCompleted = handleCheckoutCompleted;
+module.exports.handleChargeRefunded = handleChargeRefunded;
+module.exports.handleDisputeCreated = handleDisputeCreated;
+module.exports.handleDisputeClosed = handleDisputeClosed;

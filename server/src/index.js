@@ -35,6 +35,7 @@ const adminEmailLogRoutes = require('./routes/admin-email-logs');
 const enrollmentVerificationRoutes = require('./routes/enrollment-verification');
 const staffRoutes = require('./routes/staff');
 const publicSelfStudyFunnelRoutes = require('./routes/public-self-study-funnel');
+const selfStudyRoutes = require('./routes/self-study');
 
 if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 16) {
   console.warn('[warn] Set a strong JWT_SECRET in .env (16+ chars) before production.');
@@ -162,6 +163,10 @@ const funnelLimiter = rateLimit({
 
 app.use('/api/admin/staff', staffRoutes);
 app.use('/api/public/self-study-funnel', funnelLimiter, publicSelfStudyFunnelRoutes);
+app.use('/api/self-study/checkout', publicWriteLimiter);
+app.use('/api/self-study/recovery', authLimiter);
+app.use('/api/self-study', selfStudyRoutes);
+app.use('/api/admin/self-study', selfStudyRoutes.createAdminSelfStudyRouter());
 
 app.use((req, res) => {
   res.status(404).json({ error: 'Not found', path: req.path });

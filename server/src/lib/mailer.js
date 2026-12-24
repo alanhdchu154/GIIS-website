@@ -844,6 +844,37 @@ async function sendStaffAccessEmail({ email, displayName, accessUrl, purpose = '
   });
 }
 
+
+function sendSelfStudyRecoveryEmail({ email, verifyUrl, expiresMinutes = 15, lang = 'en' }) {
+  const safeUrl = escapeHtml(verifyUrl);
+  const mins = Number(expiresMinutes) || 15;
+  const isZh = lang === 'zh';
+  const subject = isZh
+    ? 'GIIS 代數 I 自主學習 — 跨裝置復原連結'
+    : 'GIIS Algebra I Self-Study — Cross-Device Recovery Link';
+  const html = isZh
+    ? `<p>您好，</p><p>請點擊下方一次性連結，將您的 GIIS 非學分代數 I 自主學習存取權移轉到此裝置：</p><p><a href="${safeUrl}">復原自主學習存取權</a></p><p>此連結將於 ${mins} 分鐘後失效且僅能使用一次。如果您沒有申請此連結，請直接忽略這封郵件。</p>`
+    : `<p>Hello,</p><p>Use this single-use link to transfer your GIIS non-credit Algebra I self-study access to this device:</p><p><a href="${safeUrl}">Restore Self-Study Access</a></p><p>This link expires in ${mins} minutes and can only be used once. If you did not request it, you can safely ignore this email.</p>`;
+  const text = isZh
+    ? `您好，\n\n請開啟此一次性連結以復原您的 GIIS 非學分代數 I 自主學習存取權：\n${verifyUrl}\n\n此連結將於 ${mins} 分鐘後失效且僅能使用一次。`
+    : `Hello,\n\nOpen this single-use link to transfer your GIIS non-credit Algebra I self-study access to this device:\n${verifyUrl}\n\nThis link expires in ${mins} minutes and can only be used once.`;
+  return send({ to: email, subject, html, text });
+}
+
+function sendSelfStudyDisputeAlert({ orderId, disputeId, amountCents, currency = 'usd', reason = 'unspecified', purchaserEmail = '' }) {
+  const amountStr = `${String(currency || 'usd').toUpperCase()} ${(Number(amountCents || 0) / 100).toFixed(2)}`;
+  const safeOrder = escapeHtml(orderId || 'unknown');
+  const safeDispute = escapeHtml(disputeId || 'unknown');
+  const safeReason = escapeHtml(reason || 'unspecified');
+  const safeEmail = escapeHtml(purchaserEmail || 'n/a');
+  return send({
+    to: ADMIN_EMAIL,
+    subject: `[GIIS Alert] Stripe dispute opened on self-study order ${orderId || 'unknown'}`,
+    html: `<p>A Stripe charge dispute was opened for a non-credit self-study order. Access has been automatically suspended.</p><ul><li>Order ID: ${safeOrder}</li><li>Dispute ID: ${safeDispute}</li><li>Amount: ${escapeHtml(amountStr)}</li><li>Reason: ${safeReason}</li><li>Purchaser email: ${safeEmail}</li></ul>`,
+    text: `Stripe dispute opened for self-study order ${orderId || 'unknown'} (dispute ${disputeId || 'unknown'}, ${amountStr}, reason: ${reason || 'unspecified'}, purchaser: ${purchaserEmail || 'n/a'}). Entitlement has been automatically suspended.`,
+  });
+}
+
 module.exports = {
   ADMIN_EMAIL,
   ADMISSIONS_EMAIL,
@@ -867,4 +898,6 @@ module.exports = {
   sendGraduationDocumentPackage,
   sendStaffAccessEmail,
   staffAccessExpiryLabel,
+  sendSelfStudyRecoveryEmail,
+  sendSelfStudyDisputeAlert,
 };
