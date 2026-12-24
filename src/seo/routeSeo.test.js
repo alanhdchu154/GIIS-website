@@ -37,8 +37,9 @@ describe('route-aware search metadata', () => {
     const sitemap = fs.readFileSync(path.join(publicDir, 'sitemap.xml'), 'utf8');
     const redirects = fs.readFileSync(path.join(publicDir, '_redirects'), 'utf8');
 
+    const staticSitemapUrls = ['https://genesisideas.school/try/algebra/'];
     const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
-    expect(urls.sort()).toEqual(INDEXABLE_PATHS.map(route => getRouteSeo(route).canonicalUrl).sort());
+    expect(urls.sort()).toEqual([...INDEXABLE_PATHS.map(route => getRouteSeo(route).canonicalUrl), ...staticSitemapUrls].sort());
     for (const route of INDEXABLE_PATHS) {
       const entry = route === '/' ? '/index.html' : '/_entries' + route + '.html';
       expect(redirects.split('\n')).toContain(route + '  ' + entry + '  200');

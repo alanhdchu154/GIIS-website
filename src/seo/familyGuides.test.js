@@ -77,10 +77,11 @@ test('Chinese links lead to Chinese guides', () => {
   }
 });
 
-test('anonymous practice stays outside the index and cannot submit answers', () => {
+test('anonymous practice is indexable, listed in sitemap, and keeps strict zero-PII boundaries', () => {
   const markup = fs.readFileSync('public/try/algebra/index.html', 'utf8');
   const html = new DOMParser().parseFromString(markup, 'text/html');
-  expect(html.querySelector('meta[name="robots"]').content).toContain('noindex');
+  expect(html.querySelector('meta[name="robots"]').content).toBe('index,follow');
+  expect(html.querySelector('link[rel="canonical"]').href).toBe('https://genesisideas.school/try/algebra/');
   expect(html.querySelector('meta[http-equiv="Content-Security-Policy"]').content).toMatch(/form-action 'none'; connect-src 'self'/);
   expect(html.querySelector('form, script[src], iframe, input, textarea, object, embed')).toBeNull();
   expect(html.querySelector('meta[name="referrer"]').content).toBe('no-referrer');
@@ -89,7 +90,18 @@ test('anonymous practice stays outside the index and cannot submit answers', () 
   ]);
   expect(markup).not.toMatch(/sessionStorage|indexedDB|document\.cookie|XMLHttpRequest/);
   expect(markup).toContain("'/api/public/self-study-funnel'");
-  expect(fs.readFileSync('public/sitemap.xml', 'utf8')).not.toContain('/try/algebra');
+  const sitemap = fs.readFileSync('public/sitemap.xml', 'utf8');
+  expect(sitemap).toContain('<loc>https://genesisideas.school/try/algebra/</loc>');
+  expect(sitemap).toContain('xmlns:xhtml="http://www.w3.org/1999/xhtml"');
+  for (const [en, zh] of [
+    ['/transfer-students', '/zh/transfer-students'],
+    ['/credit-recovery', '/zh/credit-recovery'],
+    ['/algebra-word-problems', '/zh/algebra-word-problems'],
+  ]) {
+    expect(sitemap).toContain('hreflang="en" href="https://genesisideas.school' + en + '"');
+    expect(sitemap).toContain('hreflang="zh-Hans" href="https://genesisideas.school' + zh + '"');
+    expect(sitemap).toContain('hreflang="x-default" href="https://genesisideas.school' + en + '"');
+  }
 });
 
 

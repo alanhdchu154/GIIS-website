@@ -256,9 +256,10 @@ describe('saved-record compatibility and invariants', () => {
     expect(again.doc.querySelector('#summary')).not.toBeNull();
   });
 
-  test('page keeps noindex, same-origin connect-src, and no form or third-party scripts', () => {
+  test('page is indexable with canonical, same-origin connect-src, and no form or third-party scripts', () => {
     const html = new DOMParser().parseFromString(markup, 'text/html');
-    expect(html.querySelector('meta[name="robots"]').content).toBe('noindex,nofollow');
+    expect(html.querySelector('meta[name="robots"]').content).toBe('index,follow');
+    expect(html.querySelector('link[rel="canonical"]').href).toBe('https://genesisideas.school/try/algebra/');
     expect(html.querySelector('meta[http-equiv="Content-Security-Policy"]').content)
       .toBe("default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'self'");
     expect(html.querySelector('form, script[src], iframe')).toBeNull();
