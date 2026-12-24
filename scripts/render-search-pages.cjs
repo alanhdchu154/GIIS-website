@@ -55,6 +55,29 @@ function guideBody({ guide, lang, questions }) {
     h2(g.routineTitle) + list(g.routine, 'ol') + h2(g.practiceTitle) + p(g.practiceText) + p(g.notice) + landingLinks + h2(g.faqTitle) + faq;
 }
 
+const footerPracticeLinks = lang => {
+  const zh = lang === 'zh';
+  return [
+    ['/try/algebra/?src=home#try-' + (zh ? 'zh' : 'en'), zh ? '免费代数 I 练习' : 'Free Algebra 1 Practice'],
+    [zh ? '/zh/algebra-linear-equations-practice' : '/algebra-linear-equations-practice', zh ? '线性方程应用题练习' : 'Linear Equations Word Problems'],
+    [zh ? '/zh/algebra-1-placement-check' : '/algebra-1-placement-check', zh ? '代数 I 准备度自测' : 'Algebra 1 Readiness Self-Check'],
+  ];
+};
+function faqSchema(page) {
+  if (!page || !['algebra', 'linear', 'placement'].includes(page.guide)) return '';
+  const lang = page.lang === 'zh' ? 'zh' : 'en';
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    inLanguage: lang === 'zh' ? 'zh-Hans' : 'en',
+    mainEntity: page.questions.map(q => ({
+      '@type': 'Question',
+      name: q[lang][0],
+      acceptedAnswer: { '@type': 'Answer', text: q[lang][1] },
+    })),
+  };
+  return '<script data-rh="true" type="application/ld+json">' + JSON.stringify(data).replace(/</g, '\\u003c') + '</script>';
+}
 function render(template, route) {
   const page = route && pages[route];
   const isHome = route === '/';
@@ -91,6 +114,8 @@ function render(template, route) {
     if (isHome) {
       head.push('<script data-rh="true" type="application/ld+json">' + homeSchema + '</script>');
     }
+    const faq = faqSchema(page);
+    if (faq) head.push(faq);
     const links = (isHome ? page.links : ['/', ...page.links]).map(link => {
       assert(Object.hasOwn(pages, link), 'Unknown public link ' + link);
       return '<a href="' + escape(link) + '">' + escape(pages[link].title) + '</a>';
@@ -99,7 +124,10 @@ function render(template, route) {
     const summary = page.guide ? guideBody(page) :
       p(page.description) + '<p lang="zh-CN">' + escape(page.zh) + '</p>';
     body = '<main style="max-width:48rem;margin:auto;padding:2rem 1rem;line-height:1.6;color:#1a2d5a">' +
-      '<h1>' + escape(heading) + '</h1>' + summary + '<nav>' + links.join(' · ') + '</nav></main>';
+      '<h1>' + escape(heading) + '</h1>' + summary + '<nav>' + links.join(' · ') + '</nav>' +
+      '<footer aria-label="' + (page.lang === 'zh' ? '代数练习' : 'Algebra practice') + '">' +
+      '<p>' + footerPracticeLinks(page.lang).map(([href, label]) => '<a href="' + escape(href) + '">' + escape(label) + '</a>').join(' · ') +
+      '</p></footer></main>';
   }
 
   // Netlify needs the two form declarations just once, on the root document.

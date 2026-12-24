@@ -15,6 +15,9 @@ const NAV_COLS = [
       { en: 'Lesson Library', zh: '课程库', to: '/lessons' },
       { en: 'Academic Pathways', zh: '学习路径', to: '/pathways' },
       { en: 'Algebra Word Problems', zh: '英文数学应用题', to: '/algebra-word-problems' },
+      { en: 'Linear Equations Word Problems', zh: '线性方程应用题练习', to: '/algebra-linear-equations-practice' },
+      { en: 'Algebra 1 Readiness Self-Check', zh: '代数 I 准备度自测', to: '/algebra-1-placement-check' },
+      { en: 'Free Algebra 1 Practice', zh: '免费代数 I 练习', practice: true },
       { en: 'Course Catalog', zh: '课程目录', to: '/academics#course-catalog' },
     ],
   },
@@ -109,7 +112,18 @@ function Footer({ language }) {
             </p>
             <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: '10px' }}>
               {col.links.map((l) => (
-                <li key={l.to}>
+                <li key={l.to || l.en}>
+                  {l.practice ? (
+                  <a
+                    href={en ? '/try/algebra/?src=home#try-en' : '/try/algebra/?src=home#try-zh'}
+                    referrerPolicy="no-referrer"
+                    style={{ color: 'rgba(255,255,255,0.65)', textDecoration: 'none', fontSize: '14px', transition: 'color 0.15s' }}
+                    onMouseEnter={linkHover}
+                    onMouseLeave={linkLeave}
+                  >
+                    {en ? l.en : l.zh}
+                  </a>
+                  ) : (
                   <Link
                     to={localizePath(l.to, language)}
                     style={{ color: 'rgba(255,255,255,0.65)', textDecoration: 'none', fontSize: '14px', transition: 'color 0.15s' }}
@@ -118,6 +132,7 @@ function Footer({ language }) {
                   >
                     {en ? l.en : l.zh}
                   </Link>
+                  )}
                 </li>
               ))}
             </ul>

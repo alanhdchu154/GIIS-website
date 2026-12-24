@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import FaqJsonLd from "../../../seo/FaqJsonLd";
 import Nav from '../../main/Nav';
 import pages from '../../../seo/publicPages.json';
 import guideContent from '../../../seo/guideContent.json';
@@ -22,6 +23,7 @@ export default function AlgebraLandingPage({ language, toggleLanguage, kind = 'l
   return (
     <>
       <div className="row"><Nav language={language} toggleLanguage={toggleLanguage} /></div>
+      <FaqJsonLd questions={page.questions} lang={lang} />
       <article className="credit-guide cg-words">
         <header className="cg-head">
           <div className="cg-width">

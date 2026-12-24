@@ -161,7 +161,12 @@ describe('first HTML response before JavaScript', () => {
   test('only the home page has Helmet-managed school structured data', () => {
     for (const route of [...INDEXABLE_PATHS, null]) {
       const schemas = doc(route).querySelectorAll('script[type="application/ld+json"]');
-      expect(schemas).toHaveLength(route === '/' ? 1 : 0);
+      const faqRoutes = new Set(['/algebra-word-problems', '/zh/algebra-word-problems', '/algebra-linear-equations-practice', '/zh/algebra-linear-equations-practice', '/algebra-1-placement-check', '/zh/algebra-1-placement-check']);
+      expect(schemas).toHaveLength(route === '/' || faqRoutes.has(route) ? 1 : 0);
+      if (faqRoutes.has(route)) {
+        expect(schemas[0].getAttribute('data-rh')).toBe('true');
+        expect(JSON.parse(schemas[0].textContent)['@type']).toBe('FAQPage');
+      }
       if (route === '/') {
         expect(schemas[0].getAttribute('data-rh')).toBe('true');
         const [site, school] = JSON.parse(schemas[0].textContent);

@@ -46,9 +46,10 @@ describe('Algebra 1 SEO landing pages', () => {
     const zh = pages[route].lang === 'zh' ? route : pages[route].alternate;
     const alts = [...html.querySelectorAll('link[rel="alternate"]')].map(a => [a.hreflang, a.getAttribute('href')]);
     expect(alts).toEqual([['en', ORIGIN + en], ['zh-Hans', ORIGIN + zh], ['x-default', ORIGIN + en]]);
-    const ctas = [...html.querySelectorAll('a[href^="/try/algebra/"]')].map(a => a.getAttribute('href'));
+    const ctas = [...html.querySelectorAll('a[href^="/try/algebra/"]')].filter(a => !a.closest('footer')).map(a => a.getAttribute('href'));
     expect(ctas.length).toBeGreaterThanOrEqual(2);
     ctas.forEach(href => expect(href).toBe('/try/algebra/?src=guide-' + lang + '#try-' + lang));
+    expect(html.querySelector('footer a[href^="/try/algebra/"]').getAttribute('href')).toBe('/try/algebra/?src=home#try-' + lang);
   });
 
   test.each(ROUTES)('%s keeps conservative, non-credit claims', (route, kind, lang) => {
