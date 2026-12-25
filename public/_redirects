@@ -74,6 +74,9 @@
 /welcome  /_entries/private.html  200
 /verify/enrollment/:token  /_entries/private.html  200
 /verify/:code  /_entries/private.html  200
+/self-study/algebra  /_entries/private.html  200
+/self-study/recover  /_entries/private.html  200
+/self-study/verify/:code  /_entries/private.html  200
 /privacy  /_entries/privacy.html  200
 /terms  /_entries/terms.html  200
 

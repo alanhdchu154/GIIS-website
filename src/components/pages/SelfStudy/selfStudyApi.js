@@ -1,0 +1,112 @@
+import { getApiBase } from '../../../config/apiBase';
+
+export class SelfStudyApiError extends Error {
+  constructor(message, { status = 0, code = 'UNAVAILABLE' } = {}) {
+    super(message || code);
+    this.name = 'SelfStudyApiError';
+    this.status = status;
+    this.code = code;
+  }
+}
+
+function buildUrl(path) {
+  const base = getApiBase();
+  const cleanPath = path.startsWith('/') ? path : '/' + path;
+  return base + '/api/self-study' + cleanPath;
+}
+
+async function callApi(path, { method = 'GET', body } = {}) {
+  const headers = {};
+  if (body !== undefined) {
+    headers['Content-Type'] = 'application/json';
+  }
+  let response;
+  try {
+    response = await fetch(buildUrl(path), {
+      method,
+      headers,
+      credentials: 'include',
+      cache: 'no-store',
+      body: body !== undefined ? JSON.stringify(body) : undefined,
+    });
+  } catch (err) {
+    throw new SelfStudyApiError('Unable to reach the self-study service.', {
+      status: 0,
+      code: 'NETWORK_ERROR',
+    });
+  }
+
+  let data = null;
+  try {
+    data = await response.json();
+  } catch (_) {
+    data = null;
+  }
+
+  if (!response.ok) {
+    throw new SelfStudyApiError(data?.error || 'Request failed.', {
+      status: response.status,
+      code: data?.code || 'HTTP_' + response.status,
+    });
+  }
+  return data;
+}
+
+export function fetchHealth() {
+  return callApi('/health');
+}
+
+export function fetchState() {
+  return callApi('/state');
+}
+
+export function recordTrial() {
+  return callApi('/trial', { method: 'POST', body: {} });
+}
+
+export function createCheckout({ email } = {}) {
+  const payload = { serviceIntent: 'self-study' };
+  const trimmed = typeof email === 'string' ? email.trim() : '';
+  if (trimmed) payload.email = trimmed;
+  return callApi('/checkout', { method: 'POST', body: payload });
+}
+
+export function postSelfStudyAction(action, body = {}) {
+  const clean = String(action || '').replace(/^\/+/, '');
+  return callApi('/' + clean, { method: 'POST', body });
+}
+
+export function startEmailRecovery({ email, lang = 'en' }) {
+  return callApi('/recovery/start', {
+    method: 'POST',
+    body: { email: String(email || '').trim(), lang: lang === 'zh' ? 'zh' : 'en' },
+  });
+}
+
+export function confirmEmailRecovery(token) {
+  return callApi('/recovery/confirm', {
+    method: 'POST',
+    body: { token: String(token || '').trim() },
+  });
+}
+
+export async function verifyReceipt(code) {
+  const clean = String(code || '').trim();
+  if (!clean) {
+    return { valid: false };
+  }
+  try {
+    return await callApi('/verify/' + encodeURIComponent(clean));
+  } catch (err) {
+    if (err instanceof SelfStudyApiError && err.status === 404) {
+      return { valid: false, code: err.code };
+    }
+    throw err;
+  }
+}
+
+export function redirectToCheckoutUrl(url) {
+  if (typeof window !== 'undefined' && url) {
+    window.location.assign(url);
+  }
+}

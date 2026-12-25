@@ -84,6 +84,9 @@ const AlgebraLandingPage = lazy(() => import('./components/pages/TransferStudent
 const GraduateStoriesPage = lazy(() => import('./components/pages/Graduates/GraduateStoriesPage'));
 const RefundPolicyPage = lazy(() => import('./components/pages/RefundPolicy/RefundPolicyPage'));
 const G9ReadinessAssessmentPage = lazy(() => import('./components/pages/Placement/G9ReadinessAssessmentPage'));
+const SelfStudyAlgebraPage = lazy(() => import('./components/pages/SelfStudy/SelfStudyAlgebraPage'));
+const SelfStudyRecoverPage = lazy(() => import('./components/pages/SelfStudy/SelfStudyRecoverPage'));
+const SelfStudyVerifyPage = lazy(() => import('./components/pages/SelfStudy/SelfStudyVerifyPage'));
 
 const LANGUAGE_STORAGE_KEY = 'giis-language';
 
@@ -144,7 +147,8 @@ function App() {
   const isEnrollmentVerification = location.pathname.startsWith('/enrollment-verification') || location.pathname.startsWith('/verify/enrollment/');
   const isParent = location.pathname.startsWith('/parent');
   const isApplicationStatus = location.pathname === '/application/status';
-  const hideChrome = isTranscript || isAdmin || isLearn || isProfile || isParent || isEnrollmentVerification || isApplicationStatus;
+  const isSelfStudy = location.pathname.startsWith('/self-study');
+  const hideChrome = isTranscript || isAdmin || isLearn || isProfile || isParent || isEnrollmentVerification || isApplicationStatus || isSelfStudy;
 
   return (
      <>
@@ -244,6 +248,9 @@ function App() {
          <Route path="/welcome" element={<WelcomePage language={language} />} />
          <Route path="/verify/enrollment/:token" element={<EnrollmentVerificationPublicPage />} />
          <Route path="/verify/:code" element={<VerifyPage />} />
+         <Route path="/self-study/algebra" element={<SelfStudyAlgebraPage language={language} toggleLanguage={toggleLanguage} />} />
+         <Route path="/self-study/recover" element={<SelfStudyRecoverPage language={language} toggleLanguage={toggleLanguage} />} />
+         <Route path="/self-study/verify/:code" element={<SelfStudyVerifyPage language={language} toggleLanguage={toggleLanguage} />} />
          <Route path="/privacy" element={<PrivacyPolicy language={language} />} />
          <Route path="/terms" element={<TermsOfUse language={language} />} />
          <Route path="*" element={<NotFound language={language} />} />

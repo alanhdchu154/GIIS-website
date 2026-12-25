@@ -1,0 +1,58 @@
+/* One English document, regardless of the surrounding interface language. */
+.giis-self-study .proof.cert{container-type:inline-size;min-width:0;width:100%;max-width:1056px;margin:0 auto;border:0;text-align:center}
+.giis-self-study .proof .proof-sheet{width:100%;aspect-ratio:11/8.5;position:relative;color:#1a2d5a;background:#fcf8ef;box-shadow:0 8px 28px #19346316;font-family:Baskerville,'Times New Roman',serif}
+.giis-self-study .proof-frame{position:absolute;inset:0;width:100%;height:100%}
+.giis-self-study .proof-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.giis-self-study .proof-book{width:16cqw;height:6.67cqw;display:block;margin-bottom:.65cqw}
+.giis-self-study .proof-brand,.proof-line,.proof-course,.proof-stats span,.proof-number>span{text-transform:uppercase;line-height:1.3;font-weight:600}
+.giis-self-study .proof-brand{font:600 2.1cqw/1.2 Georgia,serif;letter-spacing:.53cqw;padding-left:.53cqw}
+.giis-self-study .proof .proof-sheet h1{font:normal 6.42cqw/1.12 Baskerville,'Times New Roman',serif;letter-spacing:-.16cqw;margin:2.75cqw 0 1.23cqw}
+.giis-self-study .proof-line{display:flex;align-items:center;gap:1.35cqw;font:600 1.21cqw/1.25 system-ui,sans-serif;letter-spacing:.28cqw;color:#835f16}
+.giis-self-study .proof-line::before,.proof-line::after{content:"";width:8.8cqw;height:1px;background:#b8962e}
+.giis-self-study .proof-course{margin-top:4.85cqw;font:600 1.42cqw/1.15 Georgia,serif;letter-spacing:.32cqw}
+.giis-self-study .proof .proof-sheet h2{font:italic 4.9cqw/1.2 Baskerville,'Times New Roman',serif;letter-spacing:-.05cqw;margin:.87cqw auto 1.35cqw}
+.giis-self-study .proof .proof-caption,.proof .proof-limit{font:normal 1.82cqw/1.4 Baskerville,'Times New Roman',serif;margin:0;color:#4c4137}
+.giis-self-study .proof-caption span{color:#996d16;padding:0 .48cqw}
+.giis-self-study .proof-stats{display:flex;align-items:center;margin:3.25cqw 0 3.6cqw}
+.giis-self-study .proof-stats>div{width:30cqw;display:flex;flex-direction:column;align-items:center;gap:.56cqw}
+.giis-self-study .proof-stats svg{width:1.4cqw;height:5.95cqw}
+.giis-self-study .proof-stats b{font:normal 2.48cqw/1.2 Georgia,serif;font-variant-numeric:lining-nums}
+.giis-self-study .proof-stats span,.proof-number>span{color:#835f16;font:650 1.08cqw/1.5 system-ui,sans-serif;letter-spacing:.19cqw}
+.giis-self-study .proof-number{display:flex;flex-direction:column;align-items:center;gap:.45cqw}
+.giis-self-study .proof-number>span{color:#30456e}
+.giis-self-study .proof-number a{color:inherit;text-decoration-color:#b8962e;text-underline-offset:.27cqw}
+.giis-self-study .proof-number code{display:block;font:normal 1.29cqw/1.45 'Courier New',monospace;letter-spacing:.025cqw}
+.giis-self-study .proof .proof-limit{font:normal 1.24cqw/1.35 system-ui,sans-serif;color:#554f48;margin-top:1.3cqw}
+.giis-self-study .proof>.actions{margin-top:23px;justify-content:center}
+@media screen and (max-width:760px){
+ .proof>.actions{margin-top:16px}
+ .proof>.small{margin:10px auto;max-width:38em}
+}
+@container (max-width:530px){
+ @media screen{
+  .proof .proof-sheet{aspect-ratio:4/5}
+  .proof-book{width:24cqw;height:10cqw;margin-bottom:2cqw}
+  .proof-brand{font-size:3.15cqw}
+  .proof .proof-sheet h1{font-size:7.1cqw;margin:5cqw 0 2cqw}
+  .proof-line{font-size:2.3cqw}
+  .proof-course{font-size:2.6cqw;margin-top:7.5cqw}
+  .proof .proof-sheet h2{font-size:6.7cqw;margin-top:2cqw}
+  .proof .proof-caption{font-size:3.5cqw;width:80%;margin-top:1cqw}
+  .proof-caption span{display:block;height:0;color:transparent}
+  .proof-stats{margin:5.4cqw 0 6cqw}
+  .proof-stats>div{width:42cqw;gap:1.5cqw}
+  .proof-stats svg{width:2.1cqw;height:8.9cqw}
+  .proof-stats b{font-size:3.57cqw}
+  .proof-stats span,.proof-number>span{font-size:2.2cqw}
+  .proof-number code{font-size:2.75cqw;line-height:1.75}
+  .proof .proof-limit{width:70%;font-size:2.85cqw;margin-top:1.75cqw}
+ }
+}
+@page self-study {size:letter landscape;margin:0}
+@media print{
+ html:has(.proof-sheet),.giis-self-study:has(.proof-sheet){page:self-study;margin:0;padding:0;background:white}
+ .giis-self-study:has(.proof-sheet) main.wrap,.giis-self-study:has(.proof-sheet) .workspace{padding:0;margin:0;width:11in;max-width:none;min-height:0;display:block}
+ .giis-self-study:has(.proof-sheet) main> :not(.proof,.workspace),.proof>.small,.proof>.actions{display:none!important}
+ .proof.cert{width:11in;height:8.5in;max-width:none;margin:0;break-inside:avoid}
+ .proof .proof-sheet{width:11in;height:8.5in;box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
