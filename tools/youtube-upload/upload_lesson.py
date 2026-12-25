@@ -209,8 +209,12 @@ def build_description(script: dict, lesson_dir: Path) -> str:
         "  • Complete the dashboard assignment",
         "  • Book an advisor check-in if anything is fuzzy",
         "",
-        "Learn more about GIIS: https://genesisofideas.school",
-        "Enrollment options and advisor-supported plans: https://genesisofideas.school/pricing",
+        "Learn more about GIIS: https://genesisideas.school",
+        "Enrollment options and advisor-supported plans: https://genesisideas.school/pricing",
+        "",
+        "Free practice from GIIS (free, no account required):",
+        "Try the free Algebra I diagnostic: https://genesisideas.school/try/algebra/?src=yt",
+        "Browse the free lesson library: https://genesisideas.school/lessons",
     ]
     if "ap " in course.lower():
         parts += [
