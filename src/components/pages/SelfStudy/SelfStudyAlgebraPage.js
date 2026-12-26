@@ -371,6 +371,7 @@ export default function SelfStudyAlgebraPage({ language, toggleLanguage }) {
   const [state, setState] = useState(null);
   const [tab, setTab] = useState('course');
   const [busy, setBusy] = useState(false);
+  const [reflections, setReflections] = useState({});
   const [error, setError] = useState('');
   const running = useRef(false);
   const serial = useRef(0);
@@ -489,7 +490,42 @@ export default function SelfStudyAlgebraPage({ language, toggleLanguage }) {
       </nav>
     ) : null;
 
-  const sharedProps = { state, t, lang, tab, go, act, busy };
+  const reflectionStorageKey = 'giis_ss_reflections:' + (state?.orderId || 'local');
+
+  useEffect(() => {
+    try {
+      const raw = window.sessionStorage.getItem(reflectionStorageKey);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+          setReflections(parsed);
+          return;
+        }
+      }
+    } catch (_err) {
+      // Ignore storage errors in restricted environments.
+    }
+    setReflections({});
+  }, [reflectionStorageKey]);
+
+  const onReflect = useCallback(
+    (questionId, reason) => {
+      setReflections((prev) => {
+        const next = { ...prev };
+        if (!reason) delete next[questionId];
+        else next[questionId] = reason;
+        try {
+          window.sessionStorage.setItem(reflectionStorageKey, JSON.stringify(next));
+        } catch (_err) {
+          // Ignore storage errors.
+        }
+        return next;
+      });
+    },
+    [reflectionStorageKey]
+  );
+
+  const sharedProps = { state, t, lang, tab, go, act, busy, reflections, onReflect };
 
   return (
     <SelfStudyShell language={lang} toggleLanguage={toggleLanguage} nav={nav}>

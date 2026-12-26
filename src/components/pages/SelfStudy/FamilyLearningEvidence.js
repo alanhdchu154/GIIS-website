@@ -1,4 +1,5 @@
 import React from 'react';
+import { ParentMisconceptionMap } from './MisconceptionMap';
 
 function outcomeLabel(outcome, t) {
   return {
@@ -112,7 +113,7 @@ function nextRecommendation(state, t, lang) {
   };
 }
 
-export default function FamilyLearningEvidence({ state, t, lang, go }) {
+export default function FamilyLearningEvidence({ state, t, lang, go, reflections, onReflect }) {
   const diagnosis = state.diagnostic?.result;
   const next = nextRecommendation(state, t, lang);
   return <section data-testid="learning-evidence">
@@ -124,6 +125,7 @@ export default function FamilyLearningEvidence({ state, t, lang, go }) {
         ? t('Recommendation recorded', '已记录建议') : outcomeLabel('unavailable', t)}</strong></div>
       {diagnosis && <p className="small">{diagnosis.next.title[lang]} · {diagnosis.next.reason[lang]}</p>}
     </div>
+    <ParentMisconceptionMap diagnosticResult={diagnosis} reflections={reflections} onReflect={onReflect} t={t} lang={lang} />
     <PracticeRows {...{ remediation: state.remediation, diagnosis, t }}/>
     <ResponseRow id="first" title={t('First independent response', '首次独立作答')} review={state.independentCheck} t={t}/>
     <ResponseRow id="daily" title={t('Next-day review', '隔日复习')} review={state.delayedReview} t={t}/>

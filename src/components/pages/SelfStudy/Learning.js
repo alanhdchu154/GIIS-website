@@ -99,7 +99,7 @@ export function Verify({ id, t }) {
   </article>;
 }
 
-export function ProgressReport({ state, t, lang, go, sample }) {
+export function ProgressReport({ state, t, lang, go, sample, reflections, onReflect }) {
   const { assignment, exam } = state;
   const parts = [
     [t('Lessons completed', '已学课程'), (sample ? 3 : state.completedLessons.length) + ' / 3'],
@@ -115,7 +115,7 @@ export function ProgressReport({ state, t, lang, go, sample }) {
     {sample ? <div className="example"><strong>{t('What to practice next', '接下来练什么')}</strong>
       <p>{t('On the kayak problem, revisit the budget. Subtract the $6 starting fee before dividing by $4. Try one extra hour to check your limit.',
         '皮划艇那道预算题值得再练。把起步价 6 美元扣掉，再除以每小时的 4 美元。试算多租 1 小时会不会超支。')}</p>
-    </div> : <FamilyLearningEvidence {...{ state, t, lang, go }}/>}
+    </div> : <FamilyLearningEvidence {...{ state, t, lang, go, reflections, onReflect }}/>}
     <Scope t={t}/>
     <div className="actions"><button className="primary" data-testid="return" onClick={() => go('course')}>{t('Return to course', '返回课程')} →</button>
       <button onClick={() => window.print()}>{t('Print / Save PDF', '打印或保存 PDF')}</button></div>

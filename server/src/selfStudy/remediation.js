@@ -1,6 +1,7 @@
 'use strict';
 
 const { StudyError } = require('./payments');
+const { resolveMisconception } = require('./misconceptions');
 const text = (en, zh) => ({ en, zh });
 const version = 'fixed-fee-v1';
 
@@ -25,7 +26,37 @@ const ruleExplanation = text('The total is 9 + 2n: $9 once, then $2 for each pos
 const foundationExplanation = text('At zero posters the per-poster part is $2 × 0 = $0. The $9 order fee remains.',
   '印 0 张时，按张数收费的部分是 2 × 0 = 0 美元。9 美元的订购费仍然要付。');
 
-const fixedFee = { version, question, foundation, hints, ruleExplanation, foundationExplanation };
+const fixedFee = {
+  version,
+  question,
+  foundation,
+  hints,
+  ruleExplanation,
+  foundationExplanation,
+  distractors: {
+    main: {
+      b: { misconceptionId: 'alg1_rate_fixed_fee_swapped', pinpoint: hints.b },
+      c: { misconceptionId: 'alg1_fixed_fee_multiplied', pinpoint: hints.c },
+    },
+    foundation: {
+      a: {
+        misconceptionId: 'alg1_fixed_fee_dropped',
+        pinpoint: text(
+          '$0 drops the one-time $9 order fee. At 0 posters, the per-poster part is $0 but $9 still applies.',
+          '$0 漏掉了每单一次性的 9 美元固定费。印 0 张时按张计费为 0，但 9 美元仍需支付。'
+        ),
+      },
+      b: {
+        misconceptionId: 'alg1_rate_fixed_fee_swapped',
+        pinpoint: text(
+          '$2 is the price per poster, not the starting order fee. At 0 posters, only the $9 starting fee applies.',
+          '$2 是每张海报的单价，不是订单起始费。印 0 张时只需支付 9 美元起始费。'
+        ),
+      },
+    },
+  },
+};
+
 const readingUnits = {
   version: 'read-units-v1',
   example: text('Worked example: “Rina paddles for 4 hours at $5 per hour.” Underline “for 4 hours” (duration = 4 hours). “$5 per hour” is the rate, not the duration. Read each number together with its unit.',
@@ -50,6 +81,22 @@ const readingUnits = {
     '“for 3 hours” 表示时长 3 小时。7 的单位是美元/小时（$/h）。'),
   foundationExplanation: text('“for 2 hours” is a duration of 2 h. Dollars ($) measure money, and dollars per hour ($/h) measure a rate.',
     '“for 2 hours” 表示时长 2 小时。美元（$）衡量金额，美元/小时（$/h）衡量费率。'),
+  distractors: {
+    main: {
+      b: { misconceptionId: 'alg1_rate_as_quantity', pinpoint: text('“$7 per hour” gives the price for one hour. Look for the phrase “for ... hours” to find the duration.', '“$7 per hour” 给出每小时的价格。找 “for ... hours” 这一短语，辨认时长。') },
+      c: { misconceptionId: 'alg1_total_cost_as_quantity', pinpoint: text('7 × 3 gives dollars, not hours. Look for the number describing how long Sam rents the bike.', '7 × 3 算出的是美元。找出描述 Sam 租了多久的数字。') },
+    },
+    foundation: {
+      a: {
+        misconceptionId: 'alg1_fixed_fee_as_quantity',
+        pinpoint: text('2 $ uses dollars, which measure money rather than time; duration uses hours (2 h).', '2 $ 的单位是美元（衡量金额），时长应用小时表示（2 h）。'),
+      },
+      b: {
+        misconceptionId: 'alg1_rate_as_quantity',
+        pinpoint: text('2 $/h is a rate per hour, not a duration; “for 2 hours” is 2 h.', '2 $/h 是每小时费率而非时长；“for 2 hours” 对应 2 h。'),
+      },
+    },
+  },
 };
 
 function definitionFor(first) {
@@ -62,12 +109,13 @@ function definitionFor(first) {
 function viewRemediation(first, saved) {
   const definition = definitionFor(first);
   if (!definition) return null;
-  const { version, question, foundation, hints, ruleExplanation, foundationExplanation, example } = definition;
+  const { version, question, foundation, hints, ruleExplanation, foundationExplanation, example, distractors } = definition;
   const history = saved?.version === version ? saved.history : [];
   const last = history.at(-1);
   let stage = 'initial';
   let outcome = null;
   let feedback = null;
+  let misconception = null;
   if (last) {
     if (last.answer === null) {
       stage = 'done';
@@ -78,6 +126,10 @@ function viewRemediation(first, saved) {
       stage = 'done';
       outcome = last.answer === 'c' ? 'foundation-correct' : 'foundation-missed';
       feedback = foundationExplanation;
+      if (last.answer !== 'c' && distractors.foundation[last.answer]) {
+        const d = distractors.foundation[last.answer];
+        misconception = resolveMisconception(d.misconceptionId, d.pinpoint);
+      }
     } else if (last.answer === 'a') {
       stage = 'done';
       outcome = last.stage === 'initial' ? 'correct' : 'after-hint';
@@ -85,6 +137,10 @@ function viewRemediation(first, saved) {
     } else {
       stage = last.stage === 'initial' ? 'retry' : 'foundation';
       feedback = hints[last.answer];
+      if (distractors.main[last.answer]) {
+        const d = distractors.main[last.answer];
+        misconception = resolveMisconception(d.misconceptionId, d.pinpoint);
+      }
     }
   }
   // The family report needs the recorded response outcomes, without exposing
@@ -92,24 +148,18 @@ function viewRemediation(first, saved) {
   const attempts = saved && saved.version !== version ? null : history.map(({ stage, answer }) => ({
     stage, outcome: answer === null ? 'skipped' : answer === (stage === 'foundation' ? 'c' : 'a') ? 'correct' : 'incorrect',
   }));
-  return { version, stage, outcome, feedback, attempts, ...(example ? { example } : {}),
-    question: stage === 'done' ? null : stage === 'foundation' ? foundation : question };
+  return { version, stage, outcome, feedback, misconception, attempts, ...(example ? { example } : {}),
+    ...(stage === 'done' ? {} : { question: stage === 'foundation' ? foundation : question }) };
 }
 
-function advanceRemediation(first, saved, stage, answer) {
+function recordRemediation(first, saved, stage, answer, now) {
   const definition = definitionFor(first);
-  if (!definition) throw new StudyError(409, 'PRACTICE_NOT_ASSIGNED');
-  const { version } = definition;
-  if (!['initial', 'retry', 'foundation'].includes(stage) ||
-      ![null, 'a', 'b', 'c'].includes(answer)) throw new StudyError(400, 'INVALID_PRACTICE_RESPONSE');
-  const history = saved?.version === version ? saved.history : [];
+  if (!definition) throw new StudyError(409, 'REMEDIATION_NOT_AVAILABLE');
   const current = viewRemediation(first, saved);
-  if (current.stage !== stage) {
-    // A retry after an ambiguous response or another tab must never consume another step.
-    if (history.some(entry => entry.stage === stage)) return saved;
-    throw new StudyError(409, 'PRACTICE_STEP_CHANGED');
-  }
-  return { version, history: [...history, { stage, answer }] };
+  if (stage !== current.stage || current.stage === 'done') throw new StudyError(409, 'REMEDIATION_STAGE_MISMATCH');
+  if (![null, 'a', 'b', 'c'].includes(answer)) throw new StudyError(400, 'INVALID_REMEDIATION_RESPONSE');
+  const history = saved?.version === definition.version ? saved.history : [];
+  return { version: definition.version, history: [...history, { stage, answer, at: now.toISOString() }] };
 }
 
-module.exports = { viewRemediation, advanceRemediation };
+module.exports = { viewRemediation, recordRemediation, REMEDIATION_DEFINITIONS: { fixedFee, readingUnits } };

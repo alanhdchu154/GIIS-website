@@ -573,4 +573,192 @@ describe('Self-Study paid frontend', () => {
       r.unmount();
     }
   });
+
+  test('Misconception Layers 1-3: diagnostic breakdown, 3-step chain, reflection pills, and Parent Misconception Map (EN & ZH)', async () => {
+    window.sessionStorage.clear();
+    const sharedMisconception = {
+      misconceptionId: 'alg1_fixed_fee_multiplied',
+      subject: 'algebra-1',
+      skillId: 1,
+      bilingualLabel: {
+        en: 'One-time fee multiplied by quantity',
+        zh: '把一次性固定费也乘上了数量',
+      },
+      distractorRule: 'Charges the flat fee on every unit.',
+      pinpointExplanation: {
+        en: 'This treats the one-time fee as if it repeated for every unit.',
+        zh: '这会把一次性固定费按每个单位重复收取。',
+      },
+      stepBroken: 'write_rule',
+      stepsIntact: ['read_quantities'],
+      microCheck: {
+        prompt: {
+          en: 'With a $9 order fee plus $2 per poster, how many times do you pay $9 for 4 posters?',
+          zh: '每单收 9 美元固定费、每张海报 2 美元，买 4 张海报时 9 美元要付几次？',
+        },
+        expected: {
+          en: 'Once ($9 + $2 × 4 = $17).',
+          zh: '只付 1 次（9 + 2 × 4 = 17 美元）。',
+        },
+      },
+    };
+
+    const diagResult = {
+      version: 'linear-cost-v1',
+      route: 'separate-fees',
+      next: {
+        title: { en: 'Separate the fixed fee from the rate', zh: '分开固定费用与费率' },
+        reason: {
+          en: 'The fee or expression response suggests practising which part of the total grows with quantity.',
+          zh: '费用或列式这题显示，可以先练总价中哪一部分会随数量增加。',
+        },
+        exercise: {
+          en: 'Printing starts at $9, plus $2 per poster.',
+          zh: '印刷先收 9 美元，每张再收 2 美元。',
+        },
+      },
+      items: [
+        {
+          questionId: 'arithmetic',
+          prompt: { en: 'Calculate 5 + 3 × 2.', zh: '计算 5 + 3 × 2。' },
+          step: 'compute',
+          selectedOptionId: 'b',
+          selectedLabel: { en: '11', zh: '11' },
+          correctOptionId: 'b',
+          correctLabel: { en: '11', zh: '11' },
+          correct: true,
+          misconception: null,
+        },
+        {
+          questionId: 'reading',
+          prompt: { en: 'How long does Lee skate?', zh: 'Lee 滑了几个小时？' },
+          step: 'read_quantities',
+          selectedOptionId: 'c',
+          selectedLabel: { en: '2', zh: '2' },
+          correctOptionId: 'c',
+          correctLabel: { en: '2', zh: '2' },
+          correct: true,
+          misconception: null,
+        },
+        {
+          questionId: 'rate',
+          prompt: { en: 'Which part of the total grows when you add tickets?', zh: '买更多张票时，总价中的哪一部分会增加？' },
+          step: 'write_rule',
+          selectedOptionId: 'c',
+          selectedLabel: { en: 'Both parts', zh: '两部分都会增加' },
+          correctOptionId: 'b',
+          correctLabel: { en: 'The subtotal for all tickets', zh: '所有票的票价小计' },
+          correct: false,
+          misconception: {
+            ...sharedMisconception,
+            pinpointExplanation: {
+              en: 'Choosing “both parts” treats the one-time $7 booking fee as if it repeated for every ticket.',
+              zh: '选“两部分都会增加”等于把一次性的 7 美元订票费也按每张票重复计算了。',
+            },
+          },
+        },
+        {
+          questionId: 'expression',
+          prompt: { en: 'Which expression gives the total cost for h hours?', zh: '哪个式子表示滑 h 小时的总费用？' },
+          step: 'write_rule',
+          selectedOptionId: 'c',
+          selectedLabel: { en: '11h', zh: '11h' },
+          correctOptionId: 'a',
+          correctLabel: { en: '8 + 3h', zh: '8 + 3h' },
+          correct: false,
+          misconception: {
+            ...sharedMisconception,
+            pinpointExplanation: {
+              en: '11h adds $8 + $3 first and multiplies both by h, charging the $8 entry fee every hour.',
+              zh: '11h 把 8 + 3 合在一起乘以 h，等于每小时都重复收一次 8 美元入场费。',
+            },
+          },
+        },
+      ],
+      misconceptionSummary: {
+        totalItems: 4,
+        correctCount: 2,
+        missedCount: 2,
+        intactSteps: ['read_quantities', 'compute'],
+        brokenSteps: ['write_rule'],
+        strengths: [],
+        groupedMisconceptions: [],
+      },
+    };
+
+    const activeState = makeActiveState({
+      diagnostic: {
+        questions: [],
+        result: diagResult,
+      },
+    });
+
+    global.fetch = jest.fn((url) => {
+      if (url.endsWith('/api/self-study/health')) {
+        return jsonResponse({ ok: true, salesEnabled: false, stripeConfigured: true, priceConfigured: true });
+      }
+      if (url.endsWith('/api/self-study/state')) {
+        return jsonResponse(activeState);
+      }
+      throw new Error('Unexpected fetch: ' + url);
+    });
+
+    const enView = renderRoute('/self-study/algebra', { language: 'en' });
+
+    // Open diagnostic result view
+    fireEvent.click(await screen.findByTestId('open-diagnostic'));
+    expect(await screen.findByTestId('diagnostic-misconception-breakdown')).toBeInTheDocument();
+
+    // Layer 1: pinpoint feedback & 1-step microCheck on missed items
+    expect(screen.getByTestId('pinpoint-rate')).toHaveTextContent("one-time $7 booking fee");
+    expect(screen.getByTestId('pinpoint-expression')).toHaveTextContent("11h adds $8 + $3");
+    expect(screen.getByTestId('microcheck-rate')).toHaveTextContent("how many times do you pay $9");
+
+    // Layer 2: 3-step chain marks read_quantities intact (✓) and write_rule broken (✕)
+    const chains = screen.getAllByTestId('step-checkpoint-chain');
+    expect(chains.length).toBeGreaterThanOrEqual(2);
+    expect(chains[0].querySelector('[data-step-id="read_quantities"]')).toHaveAttribute('data-step-status', 'intact');
+    expect(chains[0].querySelector('[data-step-id="write_rule"]')).toHaveAttribute('data-step-status', 'broken');
+
+    // Open Family Report before tagging any slip -> both missed items group under 1 root misconception
+    fireEvent.click(screen.getByTestId('report'));
+    const parentMap = await screen.findByTestId('parent-misconception-map');
+    expect(parentMap).toBeInTheDocument();
+    expect(screen.getByTestId('misconception-map-strengths')).toHaveTextContent("2 / 4");
+    const groupCard = screen.getByTestId('misconception-group-alg1_fixed_fee_multiplied');
+    expect(groupCard).toHaveTextContent(/2 questions share this root cause/i);
+    expect(screen.queryByTestId('misconception-map-slips')).not.toBeInTheDocument();
+
+    // Layer 3: tap "Arithmetic slip" on 'expression' -> separates it into slips box, leaving 'rate' in concept gap
+    fireEvent.click(screen.getByTestId('reflect-expression-slip'));
+    expect(screen.getByTestId('misconception-map-slips')).toBeInTheDocument();
+    expect(screen.getByTestId('slip-item-expression')).toHaveTextContent(/Arithmetic slip/i);
+    expect(screen.getByTestId('misconception-group-alg1_fixed_fee_multiplied')).toHaveTextContent(/1 question/i);
+
+    // Re-render in ZH and verify full bilingual parity + sessionStorage persistence of reflections
+    enView.unmount();
+    renderRoute('/self-study/algebra', { language: 'zh' });
+    fireEvent.click(await screen.findByTestId('report'));
+    await screen.findByTestId('parent-misconception-map');
+    expect(screen.getByTestId('parent-misconception-map')).toHaveTextContent(/错因地图/);
+    expect(screen.getByTestId('misconception-map-strengths')).toHaveTextContent(/学生已经做对的部分/);
+    expect(screen.getByTestId('misconception-group-alg1_fixed_fee_multiplied')).toHaveTextContent(/把一次性固定费也乘上了数量/);
+    expect(screen.getByTestId('misconception-map-slips')).toHaveTextContent(/算错粗心/);
+  });
+
+  test('fail-closed: salesEnabled=false still hides purchase CTAs with misconception upgrade in place', async () => {
+    global.fetch = jest.fn((url) => {
+      if (url.endsWith('/api/self-study/health')) {
+        return jsonResponse({ ok: true, salesEnabled: false, stripeConfigured: true, priceConfigured: true });
+      }
+      if (url.endsWith('/api/self-study/state')) {
+        return jsonResponse(makeVisitorState());
+      }
+      throw new Error('Unexpected fetch: ' + url);
+    });
+
+    renderRoute('/self-study/algebra', { language: 'en' });
+    expect(await screen.findByTestId('sales-paused-notice')).toBeInTheDocument();
+    expect(screen.queryByTestId('checkout-submit')).not.toBeInTheDocument();
+  });
 });

@@ -182,3 +182,37 @@
  .giis-self-study .paper{padding:20px;box-shadow:none;max-width:none}
  .giis-self-study .example,.giis-self-study .line{break-inside:avoid}
 }
+
+/* Misconception-Driven Learning (Layers 1-3) & Parent Misconception Map */
+.giis-self-study .ss-diagnostic-breakdown,.giis-self-study .ss-misconception-map{margin:20px 0}
+.giis-self-study .ss-strengths-box{background:#eef6f0;border:1px solid #b9d8c2;border-radius:8px;padding:14px 16px;margin:12px 0}
+.giis-self-study .ss-slips-box{background:#fdf8ec;border:1px solid #e3cf9d;border-radius:8px;padding:14px 16px;margin:14px 0}
+.giis-self-study .ss-misconception-card{background:#fff;border:1px solid var(--line,#d8d3c8);border-left:4px solid #99621e;border-radius:8px;padding:14px 16px;margin:12px 0}
+.giis-self-study .ss-inline-misconception{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line,#d8d3c8)}
+.giis-self-study .ss-misconception-head{gap:8px;align-items:flex-start;flex-wrap:wrap;margin-bottom:6px}
+.giis-self-study .ss-misconception-badge{display:inline-block;font-size:12px;font-weight:650;padding:3px 9px;border-radius:999px;background:#f4ead8;color:#6e4310;border:1px solid #dfc59a}
+.giis-self-study .ss-choice-line{margin:4px 0 6px}
+.giis-self-study .ss-pinpoint{margin:6px 0 10px}
+.giis-self-study .ss-step-chain-wrap{margin:10px 0}
+.giis-self-study .ss-step-chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.giis-self-study .ss-step-pill{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid #d5d0c5;background:#f7f5f0;color:#4a4a4a}
+.giis-self-study .ss-step-pill.is-intact{background:#e7f4ea;border-color:#9cc9a7;color:#1b5e2b}
+.giis-self-study .ss-step-pill.is-broken{background:#fdecea;border-color:#e5a59e;color:#8e241c}
+.giis-self-study .ss-step-arrow{color:#777;font-size:12px}
+.giis-self-study .ss-step-note{margin:6px 0 0}
+.giis-self-study .ss-intact-row{margin-top:8px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.giis-self-study .ss-micro-check{background:#f8f6f1;border:1px solid #e3ded2;border-radius:6px;padding:10px 12px;margin:10px 0;font-size:14px}
+.giis-self-study .ss-micro-label{font-weight:650;color:var(--navy,#1b365d)}
+.giis-self-study .ss-micro-expected{margin:4px 0 0}
+.giis-self-study .ss-compact-list{margin:8px 0 0;padding-left:18px}
+.giis-self-study .ss-compact-list li{margin:6px 0}
+.giis-self-study .ss-reflection-row{margin-top:10px;padding-top:8px;border-top:1px dashed #e2ddd2}
+.giis-self-study .ss-reflection-label{display:block;margin-bottom:6px}
+.giis-self-study .ss-reflection-pills{display:flex;flex-wrap:wrap;gap:6px}
+.giis-self-study .ss-reflection-pill{font-size:12px;padding:5px 10px;min-height:32px;border-radius:999px;border:1px solid #c9c3b6;background:#fff;color:#2b2b2b;cursor:pointer}
+.giis-self-study .ss-reflection-pill.is-active{background:var(--navy,#1b365d);color:#fff;border-color:var(--navy,#1b365d)}
+@media print{
+ .giis-self-study .ss-reflection-row{display:none!important}
+ .giis-self-study .ss-misconception-card,.giis-self-study .ss-strengths-box,.giis-self-study .ss-slips-box{break-inside:avoid;border-color:#999!important}
+ .giis-self-study .ss-step-pill{border-color:#888!important}
+}

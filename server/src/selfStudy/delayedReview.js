@@ -2,6 +2,7 @@
 
 const { StudyError } = require('./payments');
 const { viewCheck } = require('./independentCheck');
+const { resolveMisconception } = require('./misconceptions');
 const text = (en, zh) => ({ en, zh });
 const calendar = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit' });
 
@@ -34,9 +35,30 @@ const weeklyExplanations = {
   c: text('10s repeats the one-time fee. Add $7 once and $3 for each sheet.',
     '10s 把一次性费用重复计入了。先加一次 7 美元，再按每版 3 美元计算。'),
 };
-const daily = { days: 1, question, explanations, correct: 'c' };
-const weekly = { days: 7, question: weeklyQuestion, explanations: weeklyExplanations, correct: 'b' };
 
+const daily = {
+  days: 1, question, explanations, correct: 'c',
+  distractors: {
+    a: { misconceptionId: 'alg1_rate_fixed_fee_swapped', pinpoint: explanations.a },
+    b: { misconceptionId: 'alg1_fixed_fee_multiplied', pinpoint: explanations.b },
+  },
+};
+const weekly = {
+  days: 7, question: weeklyQuestion, explanations: weeklyExplanations, correct: 'b',
+  distractors: {
+    a: { misconceptionId: 'alg1_rate_fixed_fee_swapped', pinpoint: weeklyExplanations.a },
+    c: { misconceptionId: 'alg1_fixed_fee_multiplied', pinpoint: weeklyExplanations.c },
+  },
+};
+
+const readingDailyExplanations = {
+  a: text('“weighs 5 kilograms” gives the weight of 5 kg. $4 per kilogram is the rate.',
+    '“weighs 5 kilograms” 表示重量 5 公斤。每公斤 4 美元是费率。'),
+  b: text('4 is the rate in dollars per kilogram. The parcel weighs 5 kg.',
+    '4 的单位是美元/公斤。包裹重 5 公斤。'),
+  c: text('4 × 5 gives the delivery cost of $20. The weight is 5 kg.',
+    '4 × 5 算出 20 美元的运费。重量为 5 公斤。'),
+};
 const readingDaily = {
   days: 1, correct: 'a',
   question: {
@@ -45,14 +67,20 @@ const readingDaily = {
       '读英文：“Delivery costs $4 per kilogram. The parcel weighs 5 kilograms.” 哪个量表示包裹的重量？'),
     options: [{ id: 'a', label: '5 kg' }, { id: 'b', label: '4 kg' }, { id: 'c', label: '20 kg' }],
   },
-  explanations: {
-    a: text('“weighs 5 kilograms” gives the weight of 5 kg. $4 per kilogram is the rate.',
-      '“weighs 5 kilograms” 表示重量 5 公斤。每公斤 4 美元是费率。'),
-    b: text('4 is the rate in dollars per kilogram. The parcel weighs 5 kg.',
-      '4 的单位是美元/公斤。包裹重 5 公斤。'),
-    c: text('4 × 5 gives the delivery cost of $20. The weight is 5 kg.',
-      '4 × 5 算出 20 美元的运费。重量为 5 公斤。'),
+  explanations: readingDailyExplanations,
+  distractors: {
+    b: { misconceptionId: 'alg1_rate_as_quantity', pinpoint: readingDailyExplanations.b },
+    c: { misconceptionId: 'alg1_total_cost_as_quantity', pinpoint: readingDailyExplanations.c },
   },
+};
+
+const readingWeeklyExplanations = {
+  a: text('2 is the rate in dollars per minute. The ride lasts 9 minutes.',
+    '2 的单位是美元/分钟。骑行持续 9 分钟。'),
+  b: text('2 × 9 gives the cost of $18. The ride lasts 9 minutes.',
+    '2 × 9 算出 18 美元的费用。骑行持续 9 分钟。'),
+  c: text('“lasts 9 minutes” gives the duration of 9 min. $2 per minute is the rate.',
+    '“lasts 9 minutes” 表示时长 9 分钟。每分钟 2 美元是费率。'),
 };
 const readingWeekly = {
   days: 7, correct: 'c',
@@ -62,13 +90,10 @@ const readingWeekly = {
       '读英文：“An electric scooter costs $2 per minute. The ride lasts 9 minutes.” 哪个量表示骑行的时长？'),
     options: [{ id: 'a', label: '2 min' }, { id: 'b', label: '18 min' }, { id: 'c', label: '9 min' }],
   },
-  explanations: {
-    a: text('2 is the rate in dollars per minute. The ride lasts 9 minutes.',
-      '2 的单位是美元/分钟。骑行持续 9 分钟。'),
-    b: text('2 × 9 gives the cost of $18. The ride lasts 9 minutes.',
-      '2 × 9 算出 18 美元的费用。骑行持续 9 分钟。'),
-    c: text('“lasts 9 minutes” gives the duration of 9 min. $2 per minute is the rate.',
-      '“lasts 9 minutes” 表示时长 9 分钟。每分钟 2 美元是费率。'),
+  explanations: readingWeeklyExplanations,
+  distractors: {
+    a: { misconceptionId: 'alg1_rate_as_quantity', pinpoint: readingWeeklyExplanations.a },
+    b: { misconceptionId: 'alg1_total_cost_as_quantity', pinpoint: readingWeeklyExplanations.b },
   },
 };
 
@@ -103,14 +128,16 @@ function viewReview(definition, first, remediation, check, saved, now) {
   // Both reviews are anchored to the same recorded first response. A missed
   // next-day exercise does not delay or stand in for the week-later response.
   const dueDate = dayAfter(check.recordedAt, definition.days);
-  const { question, explanations, correct } = chosen;
+  const { question, explanations, correct, distractors } = chosen;
   if (!dueDate || (saved && saved.questionId !== question.id)) {
     return { status: 'unknown', dueDate: null, question: null, result: null };
   }
   if (saved) {
     const outcome = saved.answer === null ? 'skipped' : saved.answer === correct ? 'correct' : 'incorrect';
+    const distractor = outcome === 'incorrect' && distractors[saved.answer] ? distractors[saved.answer] : null;
+    const misconception = distractor ? resolveMisconception(distractor.misconceptionId, distractor.pinpoint) : null;
     return { status: 'completed', dueDate, question, result: { firstAnswer: saved.answer, outcome,
-      recordedAt: saved.recordedAt, feedback: saved.answer === null ? null : explanations[saved.answer] } };
+      recordedAt: saved.recordedAt, feedback: saved.answer === null ? null : explanations[saved.answer], misconception } };
   }
   if (localDay(now) < dueDate) return { status: 'scheduled', dueDate, question: null, result: null };
   return { status: 'due', dueDate, question, result: null };
@@ -132,4 +159,10 @@ const recordDelayedReview = (...args) => recordReview(daily, ...args);
 const viewWeeklyReview = (...args) => viewReview(weekly, ...args);
 const recordWeeklyReview = (...args) => recordReview(weekly, ...args);
 
-module.exports = { viewDelayedReview, recordDelayedReview, viewWeeklyReview, recordWeeklyReview };
+module.exports = {
+  viewDelayedReview,
+  recordDelayedReview,
+  viewWeeklyReview,
+  recordWeeklyReview,
+  REVIEW_DEFINITIONS: { daily, weekly, readingDaily, readingWeekly },
+};
