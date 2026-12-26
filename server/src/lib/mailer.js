@@ -875,6 +875,192 @@ function sendSelfStudyDisputeAlert({ orderId, disputeId, amountCents, currency =
   });
 }
 
+
+function sendTryMisconceptionReportEmail({
+  email,
+  lang = 'en',
+  misconceptionIds = [],
+  scoreCorrect = null,
+  scoreTotal = null,
+  videoAnchors = [],
+  handoffUrl = 'https://genesisideas.school/self-study/algebra',
+  unsubscribeUrl = '',
+}) {
+  const isZh = lang === 'zh';
+  const safeHandoffUrl = escapeHtml(handoffUrl);
+  const safeUnsubUrl = escapeHtml(unsubscribeUrl);
+  const hasScore = Number.isFinite(scoreCorrect) && Number.isFinite(scoreTotal) && scoreTotal > 0;
+  const scoreLine = hasScore
+    ? (isZh ? `新题得分：${scoreCorrect} / ${scoreTotal}` : `Transfer score: ${scoreCorrect} / ${scoreTotal}`)
+    : '';
+
+  const anchorsHtml = (videoAnchors || [])
+    .filter((a) => a && a.url)
+    .map((a) => {
+      const label = isZh ? (a.label?.zh || a.title || a.misconceptionId) : (a.label?.en || a.title || a.misconceptionId);
+      const sec = a.durationSec ? ` (${a.durationSec}s)` : '';
+      return `<li style="margin:6px 0"><a href="${escapeHtml(a.url)}" style="color:#1b365d;font-weight:600">${escapeHtml(label)}${escapeHtml(sec)} ↗</a></li>`;
+    })
+    .join('');
+
+  const anchorsText = (videoAnchors || [])
+    .filter((a) => a && a.url)
+    .map((a) => {
+      const label = isZh ? (a.label?.zh || a.title || a.misconceptionId) : (a.label?.en || a.title || a.misconceptionId);
+      return `- ${label}: ${a.url}`;
+    })
+    .join('\n');
+
+  const count = Array.isArray(misconceptionIds) ? misconceptionIds.length : 0;
+  const subject = isZh
+    ? 'GIIS 代数 I 错因地图与 30 秒补救影片'
+    : 'Your GIIS Algebra I Misconception Map + 30s Video Fixes';
+
+  const html = `
+<div style="font-family:Inter,sans-serif;max-width:560px;margin:0 auto;color:#1a1d24">
+  <div style="background:#1a1a2e;padding:24px 28px;border-radius:12px 12px 0 0">
+    <p style="color:#d5a836;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin:0 0 6px">Genesis of Ideas International School</p>
+    <h1 style="color:#fff;font-size:20px;font-weight:800;margin:0">${isZh ? '你的代数 I 错因地图' : 'Your Algebra I Misconception Map'}</h1>
+  </div>
+  <div style="background:#fff;border:1px solid #e8ecf5;border-top:none;padding:24px 28px;border-radius:0 0 12px 12px">
+    ${scoreLine ? `<p style="font-weight:700;margin-top:0">${escapeHtml(scoreLine)}</p>` : ''}
+    <p>${isZh
+      ? `本次免费诊断已为你标记 ${count} 个核心错因，并整理了对应的 30 秒教学补救片段。48 小时后我们也会寄出 1 道换新数字的验证题，帮你确认是否真正掌握。`
+      : `Your free diagnostic pinpointed ${count} core misconception${count === 1 ? '' : 's'} with targeted 30-second video fixes below. In 48 hours, we will also send a 1-question fresh-number check to verify retention.`}</p>
+    ${anchorsHtml ? `<h2 style="font-size:15px;margin:18px 0 8px">${isZh ? '30 秒精准补救片段' : 'Targeted 30-Second Video Fixes'}</h2><ul style="padding-left:18px;margin:0 0 18px">${anchorsHtml}</ul>` : ''}
+    <p style="margin:20px 0"><a href="${safeHandoffUrl}" style="display:inline-block;background:#1b365d;color:#fff;padding:11px 18px;border-radius:8px;text-decoration:none;font-weight:700">${isZh ? '带着这份错因地图继续自主学习 →' : 'Continue with Your Misconception Map →'}</a></p>
+    ${safeUnsubUrl ? `<p style="font-size:12px;color:#6b7280;margin-top:22px"><a href="${safeUnsubUrl}" style="color:#6b7280">${isZh ? '一键退订后续提醒邮件' : 'Unsubscribe from future study reminders'}</a></p>` : ''}
+  </div>
+</div>`.trim();
+
+  const text = [
+    isZh ? 'GIIS 代数 I 错因地图' : 'GIIS Algebra I Misconception Map',
+    scoreLine,
+    anchorsText ? (isZh ? '30 秒精准补救片段：\n' : 'Targeted 30-second video fixes:\n') + anchorsText : '',
+    `${isZh ? '继续自主学习：' : 'Continue self-study: '}${handoffUrl}`,
+    unsubscribeUrl ? `${isZh ? '退订提醒：' : 'Unsubscribe: '}${unsubscribeUrl}` : '',
+  ].filter(Boolean).join('\n\n');
+
+  return send({ to: email, subject, html, text });
+}
+
+function sendSelfStudyReviewReminderEmail({
+  email,
+  lang = 'en',
+  dueItems = [],
+  returnUrl = 'https://genesisideas.school/self-study/algebra',
+  unsubscribeUrl = '',
+  kind = 'review_due',
+}) {
+  const isZh = lang === 'zh';
+  const safeReturnUrl = escapeHtml(returnUrl);
+  const safeUnsubUrl = escapeHtml(unsubscribeUrl);
+  const is48h = kind === 'try_48h_check';
+  const labels = (dueItems || [])
+    .map((item) => (isZh ? (item.labelZh || item.labelEn || item.misconceptionId) : (item.labelEn || item.labelZh || item.misconceptionId)))
+    .filter(Boolean);
+  const primaryLabel = labels[0] || (isZh ? '线性费用应用题' : 'Linear cost word problems');
+
+  const subject = is48h
+    ? (isZh ? `48 小时 1 题验证：${primaryLabel}` : `48-Hour 1-Question Check: ${primaryLabel}`)
+    : (isZh ? `今日待复习：${primaryLabel}（1 分钟清除错因）` : `Due Today: ${primaryLabel} (1-Min Mastery Check)`);
+
+  const listHtml = labels.length
+    ? `<ul style="padding-left:18px;margin:12px 0">${labels.map((l) => `<li style="margin:4px 0">${escapeHtml(l)}</li>`).join('')}</ul>`
+    : '';
+
+  const html = `
+<div style="font-family:Inter,sans-serif;max-width:560px;margin:0 auto;color:#1a1d24">
+  <div style="background:#1a1a2e;padding:22px 26px;border-radius:12px 12px 0 0">
+    <p style="color:#d5a836;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin:0 0 6px">GIIS Algebra I Self-Study</p>
+    <h1 style="color:#fff;font-size:19px;font-weight:800;margin:0">${is48h
+      ? (isZh ? '48 小时快速验证题已准备好' : 'Your 48-Hour Verification Check Is Ready')
+      : (isZh ? '今日错因间隔复习提醒' : 'Time for Your Misconception Review')}</h1>
+  </div>
+  <div style="background:#fff;border:1px solid #e8ecf5;border-top:none;padding:22px 26px;border-radius:0 0 12px 12px">
+    <p>${isZh
+      ? '系统已为你换上全新数字与生活情境。连续在不同情境下答对 2 次，该错因就会正式标记为「已清除」：'
+      : 'We generated a fresh question with new numbers and a new scenario. Two correct answers in different contexts mark this misconception as cleared:'}</p>
+    ${listHtml}
+    <p style="margin:18px 0"><a href="${safeReturnUrl}" style="display:inline-block;background:#1b365d;color:#fff;padding:11px 18px;border-radius:8px;text-decoration:none;font-weight:700">${isZh ? '一键开始 1 分钟复习 →' : 'Start 1-Minute Review →'}</a></p>
+    ${safeUnsubUrl ? `<p style="font-size:12px;color:#6b7280;margin-top:20px"><a href="${safeUnsubUrl}" style="color:#6b7280">${isZh ? '退订复习提醒邮件' : 'Unsubscribe from study reminders'}</a></p>` : ''}
+  </div>
+</div>`.trim();
+
+  const text = [
+    subject,
+    labels.length ? labels.map((l) => `- ${l}`).join('\n') : '',
+    `${isZh ? '一键复习链接：' : 'Open review: '}${returnUrl}`,
+    unsubscribeUrl ? `${isZh ? '退订：' : 'Unsubscribe: '}${unsubscribeUrl}` : '',
+  ].filter(Boolean).join('\n\n');
+
+  return send({ to: email, subject, html, text });
+}
+
+function sendSelfStudyWeeklyParentDigest({
+  email,
+  lang = 'en',
+  masteryDelta = {},
+  returnUrl = 'https://genesisideas.school/self-study/algebra',
+  unsubscribeUrl = '',
+}) {
+  const isZh = lang === 'zh';
+  const safeReturnUrl = escapeHtml(returnUrl);
+  const safeUnsubUrl = escapeHtml(unsubscribeUrl);
+  const initialCount = Number(masteryDelta.initialMisconceptionCount || 0);
+  const clearedCount = Number(masteryDelta.clearedCount || 0);
+  const remainingCount = Number(masteryDelta.activeCount || 0) + Number(masteryDelta.clearingCount || 0);
+
+  const subject = isZh
+    ? `GIIS 家长周报：已清除 ${clearedCount} 个错因，剩余 ${remainingCount} 个待巩固`
+    : `GIIS Weekly Parent Summary: ${clearedCount} Misconception${clearedCount === 1 ? '' : 's'} Cleared`;
+
+  const clearedChipsHtml = (masteryDelta.clearedItems || []).length
+    ? `<ul style="padding-left:18px;margin:10px 0">${masteryDelta.clearedItems.map((it) => `<li style="margin:4px 0">${escapeHtml(isZh ? it.labelZh : it.labelEn)}</li>`).join('')}</ul>`
+    : '';
+
+  const scoreCompare = masteryDelta.initialIndependentScore && masteryDelta.latestIndependentScore
+    ? (isZh
+        ? `独立解题率：${masteryDelta.initialIndependentScore.percent}% → ${masteryDelta.latestIndependentScore.percent}%`
+        : `Independent check accuracy: ${masteryDelta.initialIndependentScore.percent}% → ${masteryDelta.latestIndependentScore.percent}%`)
+    : '';
+
+  const nextStep = remainingCount > 0
+    ? (isZh ? `建议本周完成剩余 ${remainingCount} 个错因的 1 分钟间隔复习题。` : `Recommended next step: complete the 1-minute spaced review for the remaining ${remainingCount} misconception${remainingCount === 1 ? '' : 's'}.`)
+    : (isZh ? '目前检出的错因已全部清除，可随时打开家长实证报告打印留存。' : 'All diagnosed misconceptions are cleared — open the family mastery proof card anytime to print or save as PDF.');
+
+  const html = `
+<div style="font-family:Inter,sans-serif;max-width:560px;margin:0 auto;color:#1a1d24">
+  <div style="background:#1a1a2e;padding:22px 26px;border-radius:12px 12px 0 0">
+    <p style="color:#d5a836;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin:0 0 6px">GIIS Family Learning Digest</p>
+    <h1 style="color:#fff;font-size:19px;font-weight:800;margin:0">${isZh ? '30 秒家长进度摘要' : '30-Second Parent Progress Summary'}</h1>
+  </div>
+  <div style="background:#fff;border:1px solid #e8ecf5;border-top:none;padding:22px 26px;border-radius:0 0 12px 12px">
+    <p style="font-weight:700;margin-top:0">${isZh
+      ? `起始检出：${initialCount} 个错因 · 已清除：${clearedCount} 个 · 待巩固：${remainingCount} 个`
+      : `Diagnosed: ${initialCount} · Cleared: ${clearedCount} · Remaining: ${remainingCount}`}</p>
+    ${scoreCompare ? `<p>${escapeHtml(scoreCompare)}</p>` : ''}
+    ${clearedChipsHtml ? `<p style="margin-bottom:4px"><b>${isZh ? '已清除的根因：' : 'Cleared root causes:'}</b></p>${clearedChipsHtml}` : ''}
+    <p>${escapeHtml(nextStep)}</p>
+    <p style="margin:18px 0"><a href="${safeReturnUrl}" style="display:inline-block;background:#1b365d;color:#fff;padding:11px 18px;border-radius:8px;text-decoration:none;font-weight:700">${isZh ? '查看完整前后对比实证报告 →' : 'View Before vs. After Mastery Proof →'}</a></p>
+    ${safeUnsubUrl ? `<p style="font-size:12px;color:#6b7280;margin-top:20px"><a href="${safeUnsubUrl}" style="color:#6b7280">${isZh ? '退订每周家长摘要' : 'Unsubscribe from weekly parent digests'}</a></p>` : ''}
+  </div>
+</div>`.trim();
+
+  const text = [
+    subject,
+    isZh
+      ? `起始检出：${initialCount} · 已清除：${clearedCount} · 待巩固：${remainingCount}`
+      : `Diagnosed: ${initialCount} · Cleared: ${clearedCount} · Remaining: ${remainingCount}`,
+    scoreCompare,
+    nextStep,
+    `${isZh ? '查看报告：' : 'Open report: '}${returnUrl}`,
+    unsubscribeUrl ? `${isZh ? '退订：' : 'Unsubscribe: '}${unsubscribeUrl}` : '',
+  ].filter(Boolean).join('\n\n');
+
+  return send({ to: email, subject, html, text });
+}
+
 module.exports = {
   ADMIN_EMAIL,
   ADMISSIONS_EMAIL,
@@ -900,4 +1086,7 @@ module.exports = {
   staffAccessExpiryLabel,
   sendSelfStudyRecoveryEmail,
   sendSelfStudyDisputeAlert,
+  sendTryMisconceptionReportEmail,
+  sendSelfStudyReviewReminderEmail,
+  sendSelfStudyWeeklyParentDigest,
 };

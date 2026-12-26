@@ -152,3 +152,15 @@ curl -fsS https://api.genesisideas.school/health
 If `/health` fails, switch PM2 back to the previous release folder with the same `pm2 delete` / `pm2 start --cwd` steps, then `pm2 save`. Leave additive tables in place unless a restore from the `pg_dump` backup is explicitly approved.
 
 The frontend is deployed separately by Netlify from `origin/main`. This SOP covers the Lightsail API only.
+
+## Automated Self-Study Recall & Weekly Parent Digest Cron
+
+Schedule a daily cron job (or systemd timer) on the Lightsail host to trigger Day-2/Day-7 spaced-review reminders, 48-hour `/try/*` check-ins, and Sunday weekly parent digests:
+
+```cron
+# /etc/cron.d/giis-self-study-nudges (runs daily at 14:00 UTC / 8:00 AM CST)
+0 14 * * * ubuntu curl -fsS -X POST http://127.0.0.1:4000/api/internal/cron/self-study-nudges \
+  -H "Content-Type: application/json" \
+  -H "X-Internal-Cron-Secret: ${INTERNAL_CRON_SECRET}" \
+  -d '{"dryRun":false}' >> /var/log/giis-nudges.log 2>&1
+```

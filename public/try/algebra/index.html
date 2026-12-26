@@ -107,6 +107,11 @@ ul,ol{padding-left:1.32em}li{margin:7px 0}.notice{margin:15px 0 0;color:var(--mu
 </div></template>
 <noscript>请启用 JavaScript 开始试学。 Enable JavaScript to try the lesson.</noscript>
 <script>
+const TRY_VIDEO_ANCHORS = {"alg1_rate_as_quantity":{"videoId":"GPYIE5QAt48","startSec":41,"endSec":66,"label":{"en":"Hours are the quantity; $5 per hour is the rate","zh":"小时数才是数量；每小时 5 美元是费率"},"url":"https://www.youtube.com/watch?v=GPYIE5QAt48&t=41s"},"alg1_fixed_fee_as_quantity":{"videoId":"GPYIE5QAt48","startSec":33,"endSec":61,"label":{"en":"The $10 tip is a one-time dollar amount, not the hours worked","zh":"10 美元小费是一次性金额，不是工作小时数"},"url":"https://www.youtube.com/watch?v=GPYIE5QAt48&t=33s"},"alg1_billing_basis_mismatch":{"videoId":"xUxspucPUio","startSec":189,"endSec":213,"label":{"en":"The minutes used are the billed quantity multiplied by the per-minute rate","zh":"实际使用的分钟数才是计费数量，再乘以每分钟费率"},"url":"https://www.youtube.com/watch?v=xUxspucPUio&t=189s"},"alg1_total_cost_as_quantity":{"videoId":"GPYIE5QAt48","startSec":487,"endSec":516,"label":{"en":"The solution is 7 hours, not $7; the dollar total is the cost, not the hours","zh":"答案是 7 小时，不是 7 美元；美元总额是费用，不是小时数"},"url":"https://www.youtube.com/watch?v=GPYIE5QAt48&t=487s"},"alg1_fixed_fee_multiplied":{"videoId":"GPYIE5QAt48","startSec":33,"endSec":66,"label":{"en":"The one-time tip is added once, not once per hour","zh":"一次性小费只加一次，不是每小时都加"},"url":"https://www.youtube.com/watch?v=GPYIE5QAt48&t=33s"},"alg1_rate_fixed_fee_swapped":{"videoId":"xUxspucPUio","startSec":189,"endSec":213,"label":{"en":"Keep the $20 monthly fee fixed and multiply the per-minute rate by minutes","zh":"20 美元月费保持固定，用每分钟费率乘以分钟数"},"url":"https://www.youtube.com/watch?v=xUxspucPUio&t=189s"},"alg1_budget_round_up_over_limit":{"videoId":"VNkzlhcaMxo","startSec":24,"endSec":49,"label":{"en":"A budget is an at-most limit: 4x ≤ 50, not a rounded-up count","zh":"预算是“最多”限制：4x ≤ 50，不能把余数向上取整"},"url":"https://www.youtube.com/watch?v=VNkzlhcaMxo&t=24s"},"alg1_budget_forgot_fixed_fee":{"videoId":"GPYIE5QAt48","startSec":487,"endSec":516,"label":{"en":"Subtract the one-time $10 tip before dividing by the $5 hourly rate","zh":"先减去一次性的 10 美元小费，再除以每小时 5 美元"},"url":"https://www.youtube.com/watch?v=GPYIE5QAt48&t=487s"},"alg1_budget_undercount_leftover":{"videoId":"VNkzlhcaMxo","startSec":24,"endSec":49,"label":{"en":"Budget answers are a range under a limit, not a single stopped-short count","zh":"预算答案是不超过上限的范围，而不是少算一次后停下"},"url":"https://www.youtube.com/watch?v=VNkzlhcaMxo&t=24s"},"alg1_compare_fixed_diff_as_answer":{"videoId":"Qo-l5LF1amA","startSec":8,"endSec":35,"label":{"en":"The plans meet at 3⅓ hours, not at the $10 upfront difference","zh":"两个方案在 3⅓ 小时处同价，而不是在 10 美元起步差额处"},"url":"https://www.youtube.com/watch?v=Qo-l5LF1amA&t=8s"},"alg1_compare_rate_or_off_by_one":{"videoId":"Qo-l5LF1amA","startSec":17,"endSec":39,"label":{"en":"Check both plan totals at the crossing, then compare after it","zh":"在交点核对两边总价，再比较交点之后谁更贵"},"url":"https://www.youtube.com/watch?v=Qo-l5LF1amA&t=17s"},"alg1_order_of_operations_left_to_right":{"videoId":"xUxspucPUio","startSec":115,"endSec":136,"label":{"en":"Do not read left to right: multiply before adding","zh":"不要从左到右先加后乘：先乘后加"},"url":"https://www.youtube.com/watch?v=xUxspucPUio&t=115s"},"alg1_fixed_fee_grows_with_qty":{"videoId":"GPYIE5QAt48","startSec":33,"endSec":66,"label":{"en":"The one-time tip stays fixed; it is not charged again for each hour","zh":"一次性小费保持不变，不会随每一小时再收一次"},"url":"https://www.youtube.com/watch?v=GPYIE5QAt48&t=33s"}};
+let handoffToken = null;
+let handoffEmailStatus = "";
+let handoffEmailError = "";
+let handoffBusy = false;
 'use strict';
 const app = document.getElementById('app');
 let lang = 'zh-CN';
@@ -696,13 +701,30 @@ function buildMisconceptionMap(items=qs(), resp=answers, refs=reflections){
   };
 }
 
+function tryHandoffBoxHtml(){
+  const handoffHref = handoffToken ? '/self-study/algebra?handoff=' + encodeURIComponent(handoffToken) : '/self-study/algebra';
+  return `<div class="noprint" id="try-handoff-box" style="margin-top:16px;padding-top:14px;border-top:1px dashed #d8d2c5">
+    <p style="margin:0 0 8px"><b>${t('把这份错因地图寄到信箱＋48 小时后 1 题验证','Email me this Misconception Map + 48-hour 1-question check')}</b></p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <input id="handoff-email" type="email" autocomplete="email" placeholder="${t('选填家长或学生邮箱','Optional parent or student email')}" style="flex:1;min-width:200px;padding:9px 11px;border:1px solid #c9c3b6;border-radius:6px;font-size:14px">
+      <button type="button" data-act="send-handoff-email" ${handoffBusy?'disabled':''}>${t('寄给我','Email report')}</button>
+    </div>
+    ${handoffEmailStatus ? `<p class="fine" role="status" style="margin:6px 0 0;color:#175c2f">${handoffEmailStatus}</p>` : ''}
+    ${handoffEmailError ? `<p class="fine" role="alert" style="margin:6px 0 0;color:#8e241c">${handoffEmailError}</p>` : ''}
+    <div style="margin-top:12px">
+      <button type="button" data-act="continue-self-study" data-handoff-href="${handoffHref}">${t('带着这份错因地图继续自主学习 →','Continue with this Misconception Map →')}</button>
+    </div>
+  </div>`;
+}
 function misconceptionMapHtml(items){
   const map=buildMisconceptionMap(items, answers, reflections);
   const qTag = i => t(`第 ${i+1} 题`, `Q${i+1}`);
   if(map.totalMissed===0){
     const attemptedCount=answers.filter(a=>a!==null).length;
     if(attemptedCount===0) return '';
-    return `<section class="paper map-card" id="misconception-map">
+    
+
+  return `<section class="paper map-card" id="misconception-map">
       <h2>${t('错因地图：为什么会错？','Misconception Map: Why You Missed It')}</h2>
       <div class="strengths-box"><h3>${t('已作答题目全部正确','All attempted questions were correct')}</h3>
       <p>${t('读题找数量、列出算式与检查预算三步都保持稳健，没有检测到明显观念盲点。','Reading quantities, writing the rule, and checking budget limits all held steady with no misconception detected.')}</p></div>
@@ -743,6 +765,7 @@ function misconceptionMapHtml(items){
       ${sharedLead}
       <p>${t(m.pinpointExplanation.zh, m.pinpointExplanation.en)}</p>
       <p class="micro-check"><b>${t('1 步确认：','1-step check: ')}</b>${t(m.microCheck.prompt.zh, m.microCheck.prompt.en)} — ${t(m.microCheck.expected.zh, m.microCheck.expected.en)}</p>
+      ${TRY_VIDEO_ANCHORS[m.id] ? `<p class="noprint" style="margin:8px 0 0"><a href="${TRY_VIDEO_ANCHORS[m.id].url}" target="_blank" rel="noopener noreferrer" data-video-anchor="${m.id}">${t('看 30 秒补救片 ↗','Watch 30s fix ↗')}</a> <small>· ${t(TRY_VIDEO_ANCHORS[m.id].label.zh, TRY_VIDEO_ANCHORS[m.id].label.en)}</small></p>` : ''}
     </div>`;
   }).join('') : `<div class="strengths-box"><h3>${t('未标记出核心观念缺口','No core concept gap flagged')}</h3>
     <p>${t('本轮错题都标成了粗心或用猜的，建议先慢一步检查数字与验算，再看是否需要补练。','Every missed item was marked as an arithmetic slip or guess. Double-check numbers and plug answers back in before prescribing extra remediation.')}</p></div>`;
@@ -766,6 +789,7 @@ function misconceptionMapHtml(items){
     ${clustersHtml}
     ${slipsHtml}
     ${transferReflectHtml}
+    ${tryHandoffBoxHtml()}
   </section>`;
 }
 
@@ -989,6 +1013,62 @@ app.addEventListener('click',async e=>{
   }
   const action=btn.dataset.act;
   if(action==='print'){window.print();return}
+
+  if(action==='send-handoff-email'||action==='continue-self-study'){
+    const map=buildMisconceptionMap();
+    const ids=map.clusters.map(c=>c.misconceptionId);
+    const items=qs();
+    const scoreCorrect=answers.slice(3).filter((a,i)=>a===items[i+3].key).length;
+    const emailEl=app.querySelector('#handoff-email');
+    const email=action==='send-handoff-email'&&emailEl?String(emailEl.value||'').trim():'';
+    if(action==='send-handoff-email'&&!email){
+      handoffEmailError=t('请先输入有效的电子邮箱。','Please enter a valid email address.');
+      handoffEmailStatus='';
+      render(false);
+      return;
+    }
+    handoffBusy=true;handoffEmailError='';handoffEmailStatus='';
+    try{
+      if(typeof fetch==='function'){
+        const res=await fetch('/api/public/try-handoff',{
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({
+            subject:'algebra-i',
+            lang:lang==='en'?'en':'zh',
+            source:funnelSource,
+            misconceptionIds:ids,
+            scoreCorrect,
+            scoreTotal:3,
+            ...(email?{email}:{})
+          })
+        });
+        const data=await res.json().catch(()=>null);
+        if(res.ok&&data&&data.token){
+          handoffToken=data.token;
+          if(action==='send-handoff-email'){
+            handoffEmailStatus=t('已保存错因地图并安排 48 小时验证提醒。','Saved! Your Misconception Map and 48-hour check are on the way.');
+          }else{
+            window.location.href=data.handoffUrl||('/self-study/algebra?handoff='+encodeURIComponent(data.token));
+            return;
+          }
+        }else{
+          if(action==='continue-self-study'){window.location.href='/self-study/algebra';return;}
+          handoffEmailError=(data&&data.error)||t('暂时无法发送，请稍后再试或直接打印本页。','Could not send right now. Please try again or print this report.');
+        }
+      }else if(action==='continue-self-study'){
+        window.location.href='/self-study/algebra';return;
+      }
+    }catch(_err){
+      if(action==='continue-self-study'){window.location.href='/self-study/algebra';return;}
+      handoffEmailError=t('网络暂时不可用，您仍可先打印或保存在本机浏览器。','Offline right now — you can still print or save this report locally.');
+    }finally{
+      handoffBusy=false;
+    }
+    render(false);
+    return;
+  }
+
   if(action==='save-report'){await saveReport();}
   else if(action==='show-saved'){showSaved();if(screen==='report')track('report_view','report_view');}
   else if(action==='restart'&&saved&&!await clearSaved()){render();return}
@@ -1024,7 +1104,7 @@ app.addEventListener('click',async e=>{
   selected=null;
   render();
 });
-const ALLOWED_SOURCES=new Set(['direct','transfer-en','transfer-zh','guide-en','guide-zh','home','courses','other']);
+const ALLOWED_SOURCES=new Set(['direct','transfer-en','transfer-zh','guide-en','guide-zh','home','courses','yt','yt-shorts','other']);
 const funnelSource=(()=>{
   try{
     const raw=new URLSearchParams(location.search||'').get('src');

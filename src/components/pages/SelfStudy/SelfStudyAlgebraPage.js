@@ -5,6 +5,8 @@ import {
   createCheckout,
   fetchHealth,
   fetchState,
+  fetchTryHandoff,
+  applyTryHandoff,
   postSelfStudyAction,
   recordTrial,
   redirectToCheckoutUrl,
@@ -12,6 +14,7 @@ import {
 import SelfStudyShell from './SelfStudyShell';
 import CostExplorer from './CostExplorer';
 import Diagnostic from './Diagnostic';
+import ReviewQueueCard from './ReviewQueueCard';
 import Completion from './Completion';
 import { Learning, ProgressReport } from './Learning';
 import { FamilyAccess } from './FamilyAccess';
@@ -372,6 +375,20 @@ export default function SelfStudyAlgebraPage({ language, toggleLanguage }) {
   const [tab, setTab] = useState('course');
   const [busy, setBusy] = useState(false);
   const [reflections, setReflections] = useState({});
+  const [handoffToken] = useState(() => {
+    try { return new URLSearchParams(window.location.search).get('handoff') || ''; } catch (_) { return ''; }
+  });
+  const [handoffPreview, setHandoffPreview] = useState(null);
+  const handoffAppliedRef = useRef(false);
+
+  useEffect(() => {
+    if (!handoffToken) return;
+    let active = true;
+    fetchTryHandoff(handoffToken).then((data) => {
+      if (active && data) setHandoffPreview(data);
+    });
+    return () => { active = false; };
+  }, [handoffToken]);
   const [error, setError] = useState('');
   const running = useRef(false);
   const serial = useRef(0);
@@ -525,6 +542,14 @@ export default function SelfStudyAlgebraPage({ language, toggleLanguage }) {
     [reflectionStorageKey]
   );
 
+  useEffect(() => {
+    if (!paid || !handoffToken || handoffAppliedRef.current) return;
+    handoffAppliedRef.current = true;
+    applyTryHandoff(handoffToken)
+      .then((nextState) => { if (nextState) setState(nextState); })
+      .catch(() => {});
+  }, [paid, handoffToken]);
+
   const sharedProps = { state, t, lang, tab, go, act, busy, reflections, onReflect };
 
   return (
@@ -613,6 +638,32 @@ export default function SelfStudyAlgebraPage({ language, toggleLanguage }) {
         <ProgressReport {...sharedProps} sample={!paid} />
       ) : paid ? (
         <div data-testid="unlocked-workspace">
+          {handoffPreview && (
+            <div className="ss-handoff-banner" data-testid="handoff-banner">
+              <strong>
+                {t(
+                  `Carried over ${(handoffPreview.misconceptionIds || []).length} diagnosed misconception(s) from your free check`,
+                  `已从免费试学带入 ${(handoffPreview.misconceptionIds || []).length} 个已检出错因`
+                )}
+              </strong>
+              <p className="small" style={{ margin: '4px 0 0' }}>
+                {t(
+                  'Your misconceptions are pre-loaded into your review queue below — no need to redo the same diagnostic.',
+                  '系统已直接把这些错因排入下方复习队列，无需重复做相同诊断题。'
+                )}
+              </p>
+              {Array.isArray(handoffPreview.videoAnchors) && handoffPreview.videoAnchors.length > 0 && (
+                <div className="ss-handoff-anchors">
+                  {handoffPreview.videoAnchors.map((a) => (
+                    <a key={a.misconceptionId} href={a.url} target="_blank" rel="noopener noreferrer" className="ss-video-link">
+                      {lang === 'zh' ? (a.label?.zh || a.title) : (a.label?.en || a.title)} ↗
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+          <ReviewQueueCard lang={lang} t={t} onStateChange={setState} />
           {checkoutParam === 'success' && (
             <div className="ss-banner ss-banner-success" role="status" data-testid="checkout-success-banner">
               <strong>

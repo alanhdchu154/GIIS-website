@@ -900,3 +900,47 @@ model MisconceptionStatsDaily {
   @@index([subject, day])
   @@index([misconceptionId, day])
 }
+
+/// Free /try/* -> /self-study/* misconception handoff & optional 48h reminder.
+/// Strictly isolated from academic/tuition tables (zero @relation).
+model SelfStudyTryHandoff {
+  token            String    @id
+  subject          String    @default("algebra-i")
+  lang             String    @default("en")
+  source           String    @default("direct")
+  misconceptionIds String[]  @default([])
+  scoreCorrect     Int?
+  scoreTotal       Int?
+  email            String?
+  unsubscribedAt   DateTime?
+  reminderSentAt   DateTime?
+  claimedOrderId   String?
+  expiresAt        DateTime
+  createdAt        DateTime  @default(now())
+
+  @@index([expiresAt])
+  @@index([createdAt])
+}
+
+/// Idempotency ledger for automated self-study recall & weekly parent digest emails.
+/// Strictly isolated from academic/tuition tables (zero @relation).
+model SelfStudyNudgeLog {
+  id            String   @id @default(cuid())
+  nudgeKey      String   @unique
+  kind          String   /// "try_48h_check" | "review_due" | "weekly_parent_digest"
+  recipientHash String
+  status        String   @default("sent") /// "sent" | "skipped" | "failed"
+  sentAt        DateTime @default(now())
+
+  @@index([kind, sentAt])
+  @@index([recipientHash])
+}
+
+/// Opt-out preference & unsubscribe token for self-study recall/digest emails.
+/// Strictly isolated from academic/tuition tables (zero @relation).
+model SelfStudyNudgePreference {
+  orderId          String    @id
+  unsubscribeToken String    @unique
+  unsubscribedAt   DateTime?
+  updatedAt        DateTime  @updatedAt
+}

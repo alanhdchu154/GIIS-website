@@ -1,3 +1,4 @@
+const { computeMasteryDelta } = require('./masteryDelta');
 // Node 20 + Prisma 5.22 PostgreSQL store for the isolated Non-Credit Self-Study subsystem.
 // Replaces the prototype's node:sqlite store with async Serializable Prisma transactions.
 // Strictly isolated: zero reads or writes to Student, ParentAccount, Subscription, or Application.
@@ -141,6 +142,8 @@ function buildStateView(order, { trialCompleted, isLearnerAlias, hasMoved, now, 
           hasRecoveryCard: Boolean(order.recoveryCode),
         }
       : {}),
+    masteryDelta: computeMasteryDelta(progress),
+    appliedHandoff: progress?.delayedReview?.handoffMeta || null,
     certificate:
       order?.status === 'completed' && order.receiptCode
         ? {
@@ -918,8 +921,63 @@ function createPrismaSelfStudyStore({ db = defaultPrisma, clock = () => new Date
     };
   }
 
+
+  async function applyTryHandoff(token, handoffToken) {
+    const cleaned = String(handoffToken || '').trim();
+    if (!cleaned || cleaned.length > 128) {
+      throw new StudyError(400, 'INVALID_HANDOFF_TOKEN', 'Handoff token is invalid.');
+    }
+    return withSerializableRetry(db, async (tx) => {
+      const now = clock();
+      const order = await requireActiveOrderInTx(tx, token);
+      const handoff = await tx.selfStudyTryHandoff.findUnique({ where: { token: cleaned } });
+      if (!handoff || new Date(handoff.expiresAt) <= now) {
+        throw new StudyError(404, 'HANDOFF_NOT_FOUND', 'Handoff token not found or expired.');
+      }
+      const progress = await ensureProgressInTx(tx, order);
+      const existingMastery = extractMasteryMap(progress.delayedReview);
+      const nextMastery = { ...existingMastery };
+      const nowIso = now.toISOString();
+      for (const id of handoff.misconceptionIds || []) {
+        if (!nextMastery[id]) {
+          nextMastery[id] = {
+            misconceptionId: id,
+            status: 'active',
+            consecutiveCorrect: 0,
+            intervalDays: 1,
+            nextReviewAt: nowIso,
+            attempts: 0,
+            lastSeed: null,
+            lastOutcome: null,
+            updatedAt: nowIso,
+          };
+        }
+      }
+      const mergedDelayed = mergeMasteryIntoDelayedReview(progress.delayedReview, nextMastery);
+      mergedDelayed.handoffMeta = {
+        token: handoff.token,
+        misconceptionIds: handoff.misconceptionIds || [],
+        scoreCorrect: handoff.scoreCorrect,
+        scoreTotal: handoff.scoreTotal,
+        appliedAt: nowIso,
+      };
+      await tx.selfStudyProgress.update({
+        where: { orderId: order.id },
+        data: { delayedReview: mergedDelayed },
+      });
+      if (!handoff.claimedOrderId) {
+        await tx.selfStudyTryHandoff.update({
+          where: { token: handoff.token },
+          data: { claimedOrderId: order.id },
+        });
+      }
+      return buildStateInTx(tx, token);
+    });
+  }
+
   return {
     getState,
+    applyTryHandoff,
     recordTrial,
     createOrReusePendingOrder,
     saveCheckoutSessionId,

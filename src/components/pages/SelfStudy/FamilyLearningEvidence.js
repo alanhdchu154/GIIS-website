@@ -113,6 +113,75 @@ function nextRecommendation(state, t, lang) {
   };
 }
 
+
+function MasteryProofCard({ masteryDelta, t, lang }) {
+  if (!masteryDelta || (masteryDelta.initialMisconceptionCount === 0 && !masteryDelta.initialIndependentScore && !masteryDelta.latestIndependentScore)) {
+    return null;
+  }
+  const initialCount = masteryDelta.initialMisconceptionCount || 0;
+  const clearedCount = masteryDelta.clearedCount || 0;
+  const remainingCount = (masteryDelta.activeCount || 0) + (masteryDelta.clearingCount || 0);
+  const initScore = masteryDelta.initialIndependentScore;
+  const latestScore = masteryDelta.latestIndependentScore;
+
+  return (
+    <div className="ss-mastery-proof" data-testid="mastery-proof-card">
+      <div className="ss-mastery-proof-head">
+        <div>
+          <p className="kicker" style={{ margin: 0 }}>
+            {t('Before vs. After Mastery Proof', '前后对比掌握度实证卡')}
+          </p>
+          <h3 style={{ margin: '4px 0 0' }}>
+            {t('Quantified Misconception Progress', '可量化的错因清除进度')}
+          </h3>
+        </div>
+        <button
+          type="button"
+          className="noprint ss-print-proof-btn"
+          data-testid="print-mastery-proof"
+          onClick={() => typeof window !== 'undefined' && typeof window.print === 'function' && window.print()}
+        >
+          {t('Print / Save PDF Summary', '打印 / 保存 PDF 报告')}
+        </button>
+      </div>
+
+      <div className="ss-mastery-metrics">
+        <div className="ss-metric-box">
+          <span className="small">{t('Day 1 Diagnosed', '起始检出错因')}</span>
+          <strong data-testid="proof-initial-count">{initialCount}</strong>
+        </div>
+        <div className="ss-metric-box is-cleared">
+          <span className="small">{t('Cleared (2/2 Fresh)', '新题连对已清除')}</span>
+          <strong data-testid="proof-cleared-count">{clearedCount} / {initialCount}</strong>
+        </div>
+        <div className="ss-metric-box">
+          <span className="small">{t('Remaining to Review', '待复习巩固')}</span>
+          <strong data-testid="proof-remaining-count">{remainingCount}</strong>
+        </div>
+        {(initScore || latestScore) && (
+          <div className="ss-metric-box">
+            <span className="small">{t('Independent Accuracy', '独立解题正确率')}</span>
+            <strong data-testid="proof-score-delta">
+              {initScore ? `${initScore.percent}%` : '—'} → {latestScore ? `${latestScore.percent}%` : '—'}
+            </strong>
+          </div>
+        )}
+      </div>
+
+      {Array.isArray(masteryDelta.clearedItems) && masteryDelta.clearedItems.length > 0 && (
+        <div className="ss-cleared-chips" data-testid="proof-cleared-chips">
+          <span className="small">{t('Cleared root causes:', '已清除根因：')}</span>
+          {masteryDelta.clearedItems.map((item) => (
+            <span key={item.misconceptionId} className="ss-cleared-chip">
+              ✓ {lang === 'zh' ? item.labelZh : item.labelEn}
+            </span>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function FamilyLearningEvidence({ state, t, lang, go, reflections, onReflect }) {
   const diagnosis = state.diagnostic?.result;
   const next = nextRecommendation(state, t, lang);
@@ -125,6 +194,7 @@ export default function FamilyLearningEvidence({ state, t, lang, go, reflections
         ? t('Recommendation recorded', '已记录建议') : outcomeLabel('unavailable', t)}</strong></div>
       {diagnosis && <p className="small">{diagnosis.next.title[lang]} · {diagnosis.next.reason[lang]}</p>}
     </div>
+    <MasteryProofCard masteryDelta={state.masteryDelta} t={t} lang={lang} />
     <ParentMisconceptionMap diagnosticResult={diagnosis} reflections={reflections} onReflect={onReflect} t={t} lang={lang} />
     <PracticeRows {...{ remediation: state.remediation, diagnosis, t }}/>
     <ResponseRow id="first" title={t('First independent response', '首次独立作答')} review={state.independentCheck} t={t}/>

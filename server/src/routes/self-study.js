@@ -309,6 +309,12 @@ function createSelfStudyRouter({
 
   // ── Learner Device Handoff & Optional Offline Recovery Card ─────────────────
 
+  router.post('/handoff/apply', asyncHandler(async (req, res) => {
+    const token = resolveSessionToken(req, res, env);
+    const state = await studyStore.applyTryHandoff(token, req.body?.token);
+    res.json(state);
+  }));
+
   router.post('/handoff', asyncHandler(async (req, res) => {
     const token = resolveSessionToken(req, res, env);
     const result = await studyStore.createHandoff(token);

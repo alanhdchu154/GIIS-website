@@ -150,3 +150,31 @@ export function submitReviewQueueItem({ misconceptionId, correct, answerIndex, e
     body: { misconceptionId, correct, answerIndex, expectedIndex, seed },
   });
 }
+
+export async function fetchTryHandoff(token) {
+  const clean = String(token || '').trim();
+  if (!clean) return null;
+  const base = getApiBase();
+  let response;
+  try {
+    response = await fetch(base + '/api/public/try-handoff/' + encodeURIComponent(clean), {
+      method: 'GET',
+      cache: 'no-store',
+    });
+  } catch (_) {
+    return null;
+  }
+  if (!response.ok) return null;
+  try {
+    return await response.json();
+  } catch (_) {
+    return null;
+  }
+}
+
+export function applyTryHandoff(token) {
+  return callApi('/handoff/apply', {
+    method: 'POST',
+    body: { token: String(token || '').trim() },
+  });
+}
