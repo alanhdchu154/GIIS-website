@@ -37,6 +37,7 @@ const staffRoutes = require('./routes/staff');
 const publicSelfStudyFunnelRoutes = require('./routes/public-self-study-funnel');
 const publicMisconceptionTelemetryRoutes = require('./routes/public-misconception-telemetry');
 const publicTryHandoffRoutes = require('./routes/public-try-handoff');
+const publicTuitionCreditRoutes = require('./routes/public-tuition-credit');
 const internalSelfStudyNudgesRoutes = require('./routes/internal-self-study-nudges');
 const selfStudyRoutes = require('./routes/self-study');
 
@@ -168,6 +169,7 @@ app.use('/api/admin/staff', staffRoutes);
 app.use('/api/public/self-study-funnel', funnelLimiter, publicSelfStudyFunnelRoutes);
 app.use('/api/public', funnelLimiter, publicMisconceptionTelemetryRoutes);
 app.use('/api/public', publicWriteLimiter, publicTryHandoffRoutes);
+app.use('/api/public', funnelLimiter, publicTuitionCreditRoutes);
 app.use('/api/public', funnelLimiter, internalSelfStudyNudgesRoutes.createPublicUnsubscribeRouter());
 app.use('/api/internal/cron', internalSelfStudyNudgesRoutes);
 app.use('/api/self-study/checkout', publicWriteLimiter);

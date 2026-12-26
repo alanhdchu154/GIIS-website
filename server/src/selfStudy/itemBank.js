@@ -87,6 +87,38 @@ const CONCEPT_NODES = Object.freeze({
     title: text('Compare two linear plans & break-even point', '比较两个方案并找同价点'),
     prerequisites: ['alg1_write_rule', 'alg1_check_budget'],
   },
+  alg1_solving_equations: {
+    id: 'alg1_solving_equations',
+    subject: 'algebra-1',
+    unitSlug: 'solving-linear-equations',
+    skillId: 4,
+    title: text('Solve one- & two-step linear equations with distribution', '解一元一次方程与分配律'),
+    prerequisites: ['alg1_order_of_operations'],
+  },
+  alg1_slope_intercepts: {
+    id: 'alg1_slope_intercepts',
+    subject: 'algebra-1',
+    unitSlug: 'slope-and-intercepts',
+    skillId: 5,
+    title: text('Compute slope (rise/run) and identify y-intercept', '计算斜率与识别 y 截距'),
+    prerequisites: ['alg1_linear_rate_concept'],
+  },
+  alg1_systems_equations: {
+    id: 'alg1_systems_equations',
+    subject: 'algebra-1',
+    unitSlug: 'systems-of-equations',
+    skillId: 6,
+    title: text('Solve systems of linear equations by substitution or elimination', '用代入法或消元法解二元一次方程组'),
+    prerequisites: ['alg1_solving_equations', 'alg1_compare_plans'],
+  },
+  alg1_linear_inequalities: {
+    id: 'alg1_linear_inequalities',
+    subject: 'algebra-1',
+    unitSlug: 'linear-inequalities',
+    skillId: 7,
+    title: text('Solve linear inequalities & negative-division sign flip', '解一元一次不等式与负数变号规则'),
+    prerequisites: ['alg1_solving_equations'],
+  },
 });
 
 const MISCONCEPTION_RULES = Object.freeze({
@@ -427,6 +459,234 @@ const MISCONCEPTION_RULES = Object.freeze({
       'When you add 1 more unit, do you pay the entry fee a second time or only the per-unit rate?',
       '多加 1 个单位时，入场固定费会再收第二次，还是只多付一次单价？'
     ),
+  },
+  alg1_sign_not_flipped_across_equals: {
+    misconceptionId: 'alg1_sign_not_flipped_across_equals',
+    subject: 'algebra-1',
+    unitSlug: 'solving-linear-equations',
+    conceptNodeId: 'alg1_solving_equations',
+    skillId: 4,
+    bilingualLabel: text('Sign not flipped across equals', '移项忘记变号'),
+    distractorRule: 'Adds the constant to the other side instead of subtracting (or vice versa).',
+    pinpointExplanation: text(
+      'To undo +b on the left side, subtract b from BOTH sides — moving a term across "=" reverses its sign.',
+      '要消掉左边的 +b，必须等式两边同时减去 b——跨过等号移项时正负号必须反过来。'
+    ),
+    stepBroken: text('Undoing the constant term on both sides', '在等式两边做常数项的逆运算'),
+    stepsIntact: [text('Identified the variable term to isolate', '已识别要孤立的变量项')],
+    microCheck: {
+      prompt: text('In x + 7 = 15, what is the first operation on both sides?', '在 x + 7 = 15 中，两边第一步应该做什么运算？'),
+      expected: text('Subtract 7 from both sides -> x = 8', '两边同时减 7 -> x = 8'),
+    },
+  },
+  alg1_distribution_second_term_missed: {
+    misconceptionId: 'alg1_distribution_second_term_missed',
+    subject: 'algebra-1',
+    unitSlug: 'solving-linear-equations',
+    conceptNodeId: 'alg1_solving_equations',
+    skillId: 4,
+    bilingualLabel: text('Distribution missed second term', '分配律漏乘括号第二项'),
+    distractorRule: 'Expands a(x + c) as ax + c instead of ax + ac.',
+    pinpointExplanation: text(
+      'The outside multiplier must multiply EVERY term inside the parentheses: a(x + c) = ax + ac, not ax + c.',
+      '括号外面的系数必须乘进括号里的每一项：a(x + c) = ax + ac，不能只乘 x 而漏掉 c。'
+    ),
+    stepBroken: text('Distributing the factor across all terms inside parentheses', '将括号外的系数分配到括号内每一项'),
+    stepsIntact: [text('Multiplied the outside factor by the variable term', '已把括号外系数乘到变量项')],
+    microCheck: {
+      prompt: text('Expand 3(x + 4). What is the constant term?', '展开 3(x + 4)，常数项是多少？'),
+      expected: text('3 × 4 = 12, so 3x + 12', '3 × 4 = 12，所以是 3x + 12'),
+    },
+  },
+  alg1_divided_only_one_term: {
+    misconceptionId: 'alg1_divided_only_one_term',
+    subject: 'algebra-1',
+    unitSlug: 'solving-linear-equations',
+    conceptNodeId: 'alg1_solving_equations',
+    skillId: 4,
+    bilingualLabel: text('Divided only one term by coefficient', '两边同除系数时漏除常数项'),
+    distractorRule: 'Divides ax and RHS by a while leaving +b untouched.',
+    pinpointExplanation: text(
+      'Either subtract the constant first before dividing, or divide EVERY term on both sides by the coefficient.',
+      '要么先减掉常数项再除以系数，要么把等式两边的每一项都一起除以系数。'
+    ),
+    stepBroken: text('Isolating the variable term before dividing by the coefficient', '先孤立变量项再同除系数'),
+    stepsIntact: [text('Recognized the coefficient multiplying x', '已识别 x 前面的系数')],
+    microCheck: {
+      prompt: text('In 2x + 6 = 14, if you divide everything by 2 first, what do you get?', '在 2x + 6 = 14 中，如果先整体除以 2 会得到什么？'),
+      expected: text('x + 3 = 7, so x = 4', 'x + 3 = 7，所以 x = 4'),
+    },
+  },
+  alg1_slope_run_over_rise: {
+    misconceptionId: 'alg1_slope_run_over_rise',
+    subject: 'algebra-1',
+    unitSlug: 'slope-and-intercepts',
+    conceptNodeId: 'alg1_slope_intercepts',
+    skillId: 5,
+    bilingualLabel: text('Slope inverted (run over rise)', '斜率颠倒成 Δx / Δy'),
+    distractorRule: 'Computes (x2 - x1) / (y2 - y1) instead of (y2 - y1) / (x2 - x1).',
+    pinpointExplanation: text(
+      'Slope is always vertical rise divided by horizontal run: (y₂ - y₁) / (x₂ - x₁). Put y-change on top.',
+      '斜率永远是“纵变除以横变”：(y₂ - y₁) / (x₂ - x₁)，y 的变化必须在分子。'
+    ),
+    stepBroken: text('Placing Δy in the numerator and Δx in the denominator', '把 Δy 放分子、Δx 放分母'),
+    stepsIntact: [text('Computed both coordinate differences accurately', '已正确算出坐标差值')],
+    microCheck: {
+      prompt: text('From (1, 2) to (3, 10), what is Δy and what is Δx?', '从 (1, 2) 到 (3, 10)，Δy 和 Δx 分别是多少？'),
+      expected: text('Δy = 8, Δx = 2, so slope = 8/2 = 4', 'Δy = 8，Δx = 2，所以斜率 = 8/2 = 4'),
+    },
+  },
+  alg1_slope_sign_order_swapped: {
+    misconceptionId: 'alg1_slope_sign_order_swapped',
+    subject: 'algebra-1',
+    unitSlug: 'slope-and-intercepts',
+    conceptNodeId: 'alg1_slope_intercepts',
+    skillId: 5,
+    bilingualLabel: text('Swapped point order in slope formula', '斜率公式分子分母减法顺序不一致'),
+    distractorRule: 'Uses (y2 - y1) / (x1 - x2), flipping the sign of the slope.',
+    pinpointExplanation: text(
+      'Start from the SAME point in both numerator and denominator: if the top is y₂ - y₁, the bottom must be x₂ - x₁.',
+      '分子和分母必须从同一个点开始减：如果分子是 y₂ - y₁，分母就必须是 x₂ - x₁。'
+    ),
+    stepBroken: text('Matching subtraction order between numerator and denominator', '保持分子与分母的相减顺序一致'),
+    stepsIntact: [text('Put y-difference over x-difference', '已将 y 差放分子、x 差放分母')],
+    microCheck: {
+      prompt: text('If a line rises as x increases from left to right, is the slope positive or negative?', '直线从左往右上升时，斜率是正还是负？'),
+      expected: text('Positive', '正数'),
+    },
+  },
+  alg1_slope_intercept_swapped: {
+    misconceptionId: 'alg1_slope_intercept_swapped',
+    subject: 'algebra-1',
+    unitSlug: 'slope-and-intercepts',
+    conceptNodeId: 'alg1_slope_intercepts',
+    skillId: 5,
+    bilingualLabel: text('Swapped slope and y-intercept', '把斜率 m 和截距 b 对调'),
+    distractorRule: 'Reads b as the slope and m as the y-intercept in y = mx + b.',
+    pinpointExplanation: text(
+      'In y = mx + b, the number multiplying x is the slope m (rate of change), and the standalone constant b is the y-intercept (value when x = 0).',
+      '在 y = mx + b 中，乘在 x 前面的 m 是斜率（变化率），单独的常数 b 才是 y 截距（x = 0 时的值）。'
+    ),
+    stepBroken: text('Distinguishing the coefficient of x from the constant term', '区分 x 的系数与常数项'),
+    stepsIntact: [text('Read both numerical parameters from the equation', '已读出方程中的两个数值参数')],
+    microCheck: {
+      prompt: text('In y = 3x + 7, what is y when x = 0?', '在 y = 3x + 7 中，当 x = 0 时 y 是多少？'),
+      expected: text('y = 7 (that is the y-intercept b)', 'y = 7（这就是 y 截距 b）'),
+    },
+  },
+  alg1_system_solved_only_one_var: {
+    misconceptionId: 'alg1_system_solved_only_one_var',
+    subject: 'algebra-1',
+    unitSlug: 'systems-of-equations',
+    conceptNodeId: 'alg1_systems_equations',
+    skillId: 6,
+    bilingualLabel: text('Stopped after solving only one variable', '方程组只解出一个未知数就停下'),
+    distractorRule: 'Finds x correctly but forgets to substitute back to compute y (or uses x for both).',
+    pinpointExplanation: text(
+      'Finding x is only half the solution — plug x back into either original equation to get the matching y for the ordered pair (x, y).',
+      '算出 x 只完成了一半——把 x 代回任意一条原方程，算出对应的 y 才是完整解 (x, y)。'
+    ),
+    stepBroken: text('Back-substituting to find the second coordinate', '代回原方程求出第二个未知数'),
+    stepsIntact: [text('Eliminated one variable and solved for x', '已成功消元并解出 x')],
+    microCheck: {
+      prompt: text('If x = 4 and x + y = 10, what is the full ordered pair (x, y)?', '如果 x = 4 且 x + y = 10，完整解 (x, y) 是什么？'),
+      expected: text('(4, 6)', '(4, 6)'),
+    },
+  },
+  alg1_elimination_sign_error: {
+    misconceptionId: 'alg1_elimination_sign_error',
+    subject: 'algebra-1',
+    unitSlug: 'systems-of-equations',
+    conceptNodeId: 'alg1_systems_equations',
+    skillId: 6,
+    bilingualLabel: text('Elimination sign error when combining equations', '加减消元时正负号出错'),
+    distractorRule: 'Adds instead of subtracts matching-sign terms, or forgets to subtract the right-hand constant.',
+    pinpointExplanation: text(
+      'Opposite signs (+y and -y) cancel when you ADD equations; same signs (+y and +y) cancel when you SUBTRACT every term — including the right-hand side.',
+      '异号项（+y 和 -y）相加消元；同号项（+y 和 +y）相减消元，而且等号右边的常数也必须一起相减。'
+    ),
+    stepBroken: text('Applying addition or subtraction consistently across every term', '对等式两边每一项一致地做加减消元'),
+    stepsIntact: [text('Aligned like terms vertically', '已把同类项对齐')],
+    microCheck: {
+      prompt: text('To cancel +y and -y in two equations, should you add or subtract the equations?', '两条方程里分别是 +y 和 -y，应该相加还是相减来消元？'),
+      expected: text('Add the equations (+y + (-y) = 0)', '相加（+y + (-y) = 0）'),
+    },
+  },
+  alg1_substitution_into_same_eq: {
+    misconceptionId: 'alg1_substitution_into_same_eq',
+    subject: 'algebra-1',
+    unitSlug: 'systems-of-equations',
+    conceptNodeId: 'alg1_systems_equations',
+    skillId: 6,
+    bilingualLabel: text('Substituted back into the same equation', '代入法代回同一条原方程'),
+    distractorRule: 'Substitutes an expression derived from Equation 1 back into Equation 1 instead of Equation 2.',
+    pinpointExplanation: text(
+      'Substituting into the same equation always collapses to 0 = 0. Always plug the expression from Equation 1 into Equation 2.',
+      '代回同一条方程一定会化简成 0 = 0。一定要把从方程 1 变形出的表达式代入方程 2。'
+    ),
+    stepBroken: text('Substituting into the second (unused) equation', '代入另一条尚未使用的方程'),
+    stepsIntact: [text('Isolated one variable cleanly in Equation 1', '已从方程 1 清晰解出一个变量')],
+    microCheck: {
+      prompt: text('If you isolate y from Equation 1, which equation do you substitute y into?', '如果从方程 1 解出 y，下一步要代进哪条方程？'),
+      expected: text('Equation 2', '方程 2'),
+    },
+  },
+  alg1_inequality_forgot_negative_flip: {
+    misconceptionId: 'alg1_inequality_forgot_negative_flip',
+    subject: 'algebra-1',
+    unitSlug: 'linear-inequalities',
+    conceptNodeId: 'alg1_linear_inequalities',
+    skillId: 7,
+    bilingualLabel: text('Forgot to flip inequality sign on negative division', '同除负数时忘记翻转不等号'),
+    distractorRule: 'Divides both sides of -ax > c by -a without reversing > to <.',
+    pinpointExplanation: text(
+      'Multiplying or dividing both sides of an inequality by a NEGATIVE number reverses the direction of the inequality sign (e.g., > becomes <).',
+      '不等式两边同时乘以或除以一个负数时，不等号方向必须翻转（例如 > 变成 <）。'
+    ),
+    stepBroken: text('Reversing the inequality direction when dividing by a negative', '除以负数时翻转不等号方向'),
+    stepsIntact: [text('Divided the boundary number accurately', '已正确算出边界数值')],
+    microCheck: {
+      prompt: text('Solve -2x > 6. Does x = -4 make -2(-4) > 6 true?', '解 -2x > 6：把 x = -4 代入 -2(-4) > 6 成立吗？'),
+      expected: text('Yes, 8 > 6 is true, so x < -3 (sign flipped!)', '成立，8 > 6，所以是 x < -3（不等号翻转！）'),
+    },
+  },
+  alg1_inequality_strict_vs_inclusive: {
+    misconceptionId: 'alg1_inequality_strict_vs_inclusive',
+    subject: 'algebra-1',
+    unitSlug: 'linear-inequalities',
+    conceptNodeId: 'alg1_linear_inequalities',
+    skillId: 7,
+    bilingualLabel: text('Confused strict (<, >) with inclusive (≤, ≥)', '混淆严格不等号（<, >）与含等号（≤, ≥）'),
+    distractorRule: 'Uses > instead of ≥ for "at least" or < instead of ≤ for "at most".',
+    pinpointExplanation: text(
+      '"At least" (≥) and "at most" (≤) INCLUDE the boundary value; "more than" (>) and "fewer than" (<) EXCLUDE it.',
+      '“至少(≥)”和“最多(≤)”包含边界值本身；“多于(>)”和“少于(<)”不包含边界值。'
+    ),
+    stepBroken: text('Checking whether the exact boundary value satisfies the condition', '检验边界值本身是否满足条件'),
+    stepsIntact: [text('Found the correct boundary number and direction', '已找对边界数值与方向')],
+    microCheck: {
+      prompt: text('If a bag can hold at most 15 lb, is exactly 15 lb allowed?', '如果包最多装 15 磅，刚好 15 磅允许吗？'),
+      expected: text('Yes -> w ≤ 15', '允许 -> w ≤ 15'),
+    },
+  },
+  alg1_inequality_boundary_wrong_side: {
+    misconceptionId: 'alg1_inequality_boundary_wrong_side',
+    subject: 'algebra-1',
+    unitSlug: 'linear-inequalities',
+    conceptNodeId: 'alg1_linear_inequalities',
+    skillId: 7,
+    bilingualLabel: text('Shaded or chose wrong side of inequality boundary', '选错不等式边界的解区间方向'),
+    distractorRule: 'Solves the boundary correctly but picks the opposite ray without testing a sample point.',
+    pinpointExplanation: text(
+      'Always test an easy number (like x = 0) in the original inequality to confirm which side of the boundary belongs to the solution.',
+      '把一个简单测试数（例如 x = 0）代回原不等式，立刻就能确认解在边界的哪一侧。'
+    ),
+    stepBroken: text('Verifying the solution ray with a test point', '用测试点验证解区间方向'),
+    stepsIntact: [text('Calculated the boundary value accurately', '已正确算出边界值')],
+    microCheck: {
+      prompt: text('For x - 3 > 5, does x = 0 work or does x = 10 work?', '对于 x - 3 > 5，是 x = 0 成立还是 x = 10 成立？'),
+      expected: text('x = 10 works (7 > 5), so x > 8', 'x = 10 成立（7 > 5），所以是 x > 8'),
+    },
   },
 });
 
@@ -830,6 +1090,213 @@ const ITEM_TEMPLATES = Object.freeze({
       });
     },
   },
+  solving_linear_equations: {
+    id: 'solving_linear_equations',
+    unitSlug: 'solving-linear-equations',
+    skillId: 4,
+    conceptNodeId: 'alg1_solving_equations',
+    misconceptions: ['alg1_sign_not_flipped_across_equals', 'alg1_distribution_second_term_missed', 'alg1_divided_only_one_term'],
+    generate(rng, seed) {
+      const a = randInt(rng, 2, 5);
+      const c = randInt(rng, 2, 6);
+      const xAns = randInt(rng, 3, 9);
+      const rhs = a * (xAns + c);
+      const usedVals = new Set([xAns]);
+      const takeDistinct = (cand) => { let v = cand; while (usedVals.has(v)) v += 1; usedVals.add(v); return v; };
+      const signWrong = takeDistinct(Math.round((rhs + a * c) / a));
+      const distWrong = takeDistinct(xAns + c * (a - 1));
+      const divWrong = takeDistinct(Math.round(rhs / a) + c);
+
+      const prompt = text(
+        'Solve for x: ' + a + '(x + ' + c + ') = ' + rhs,
+        '求解 x：' + a + '(x + ' + c + ') = ' + rhs
+      );
+      const entries = [
+        { isCorrect: true, label: text('x = ' + xAns, 'x = ' + xAns), misconceptionId: null, help: text('', '') },
+        {
+          isCorrect: false,
+          label: text('x = ' + signWrong, 'x = ' + signWrong),
+          misconceptionId: 'alg1_sign_not_flipped_across_equals',
+          help: text('Subtract ' + (a * c) + ' from ' + rhs + ' (do not add it) to undo +' + (a * c) + '.', '消掉 +' + (a * c) + ' 时要两边同时减 ' + (a * c) + '，不能加。'),
+        },
+        {
+          isCorrect: false,
+          label: text('x = ' + distWrong, 'x = ' + distWrong),
+          misconceptionId: 'alg1_distribution_second_term_missed',
+          help: text('Multiply ' + a + ' by BOTH x and ' + c + ': ' + a + '(x + ' + c + ') = ' + a + 'x + ' + (a * c) + '.', a + ' 必须同时乘进 x 和 ' + c + '：' + a + '(x + ' + c + ') = ' + a + 'x + ' + (a * c) + '。'),
+        },
+        {
+          isCorrect: false,
+          label: text('x = ' + divWrong, 'x = ' + divWrong),
+          misconceptionId: 'alg1_divided_only_one_term',
+          help: text('After dividing both sides by ' + a + ', you get x + ' + c + ' = ' + (xAns + c) + ', then subtract ' + c + '.', '两边除以 ' + a + ' 后得到 x + ' + c + ' = ' + (xAns + c) + '，再减去 ' + c + '。'),
+        },
+      ];
+      return finalizeGeneratedItem({
+        templateId: 'solving_linear_equations',
+        seed,
+        skillId: 4,
+        conceptNodeId: 'alg1_solving_equations',
+        prompt,
+        entries,
+        primaryMisconceptionId: 'alg1_distribution_second_term_missed',
+        rng,
+      });
+    },
+  },
+
+  slope_and_intercepts: {
+    id: 'slope_and_intercepts',
+    unitSlug: 'slope-and-intercepts',
+    skillId: 5,
+    conceptNodeId: 'alg1_slope_intercepts',
+    misconceptions: ['alg1_slope_run_over_rise', 'alg1_slope_sign_order_swapped', 'alg1_slope_intercept_swapped'],
+    generate(rng, seed) {
+      const m = randInt(rng, 2, 5);
+      const x1 = randInt(rng, 1, 4);
+      const dx = randInt(rng, 2, 4);
+      const x2 = x1 + dx;
+      const b = randInt(rng, 1, 6);
+      const y1 = m * x1 + b;
+      const y2 = m * x2 + b;
+      const interceptDistractor = b === m ? b + 3 : b;
+
+      const prompt = text(
+        'A line passes through (' + x1 + ', ' + y1 + ') and (' + x2 + ', ' + y2 + '). What is its slope m?',
+        '一条直线经过 (' + x1 + ', ' + y1 + ') 和 (' + x2 + ', ' + y2 + ')，它的斜率 m 是多少？'
+      );
+      const entries = [
+        { isCorrect: true, label: text(String(m), String(m)), misconceptionId: null, help: text('', '') },
+        {
+          isCorrect: false,
+          label: text('1/' + m, '1/' + m),
+          misconceptionId: 'alg1_slope_run_over_rise',
+          help: text('Slope is rise over run: (' + y2 + ' - ' + y1 + ') / (' + x2 + ' - ' + x1 + ') = ' + (y2 - y1) + '/' + dx + ' = ' + m + '.', '斜率是 Δy/Δx = (' + y2 + ' - ' + y1 + ') / (' + x2 + ' - ' + x1 + ') = ' + m + '，不是 Δx/Δy。'),
+        },
+        {
+          isCorrect: false,
+          label: text('-' + m, '-' + m),
+          misconceptionId: 'alg1_slope_sign_order_swapped',
+          help: text('As x goes from ' + x1 + ' to ' + x2 + ', y rises from ' + y1 + ' to ' + y2 + ', so the slope is positive (' + m + ').', 'x 增大时 y 也增大，斜率为正（' + m + '），分子分母减法顺序要一致。'),
+        },
+        {
+          isCorrect: false,
+          label: text(String(interceptDistractor), String(interceptDistractor)),
+          misconceptionId: 'alg1_slope_intercept_swapped',
+          help: text('That is the y-intercept b, not the slope m.', '那是 y 截距 b，不是斜率 m。'),
+        },
+      ];
+      return finalizeGeneratedItem({
+        templateId: 'slope_and_intercepts',
+        seed,
+        skillId: 5,
+        conceptNodeId: 'alg1_slope_intercepts',
+        prompt,
+        entries,
+        primaryMisconceptionId: 'alg1_slope_run_over_rise',
+        rng,
+      });
+    },
+  },
+
+  systems_of_equations: {
+    id: 'systems_of_equations',
+    unitSlug: 'systems-of-equations',
+    skillId: 6,
+    conceptNodeId: 'alg1_systems_equations',
+    misconceptions: ['alg1_system_solved_only_one_var', 'alg1_elimination_sign_error', 'alg1_substitution_into_same_eq'],
+    generate(rng, seed) {
+      const xAns = randInt(rng, 4, 9);
+      const yAns = randInt(rng, 1, xAns - 2);
+      const sum = xAns + yAns;
+      const diff = xAns - yAns;
+
+      const prompt = text(
+        'Solve the system: x + y = ' + sum + ' and x - y = ' + diff + '. What is the ordered pair (x, y)?',
+        '解方程组：x + y = ' + sum + ' 且 x - y = ' + diff + '，解 (x, y) 是什么？'
+      );
+      const entries = [
+        { isCorrect: true, label: text('(' + xAns + ', ' + yAns + ')', '(' + xAns + ', ' + yAns + ')'), misconceptionId: null, help: text('', '') },
+        {
+          isCorrect: false,
+          label: text('(' + xAns + ', ' + xAns + ')', '(' + xAns + ', ' + xAns + ')'),
+          misconceptionId: 'alg1_system_solved_only_one_var',
+          help: text('After finding x = ' + xAns + ', substitute into x + y = ' + sum + ' to get y = ' + yAns + '.', '算出 x = ' + xAns + ' 后，代回 x + y = ' + sum + ' 得 y = ' + yAns + '。'),
+        },
+        {
+          isCorrect: false,
+          label: text('(' + yAns + ', ' + xAns + ')', '(' + yAns + ', ' + xAns + ')'),
+          misconceptionId: 'alg1_elimination_sign_error',
+          help: text('Add the two equations: 2x = ' + (sum + diff) + ', so x = ' + xAns + ' (larger than y since x - y = ' + diff + ').', '两式相加得 2x = ' + (sum + diff) + '，所以 x = ' + xAns + '、y = ' + yAns + '。'),
+        },
+        {
+          isCorrect: false,
+          label: text('Infinitely many solutions (0 = 0)', '无穷多组解（0 = 0）'),
+          misconceptionId: 'alg1_substitution_into_same_eq',
+          help: text('0 = 0 only happens if you substitute into the SAME equation. Substitute into the OTHER equation.', '只有代回同一条原方程才会得到 0 = 0，请代入另一条方程。'),
+        },
+      ];
+      return finalizeGeneratedItem({
+        templateId: 'systems_of_equations',
+        seed,
+        skillId: 6,
+        conceptNodeId: 'alg1_systems_equations',
+        prompt,
+        entries,
+        primaryMisconceptionId: 'alg1_elimination_sign_error',
+        rng,
+      });
+    },
+  },
+
+  linear_inequalities: {
+    id: 'linear_inequalities',
+    unitSlug: 'linear-inequalities',
+    skillId: 7,
+    conceptNodeId: 'alg1_linear_inequalities',
+    misconceptions: ['alg1_inequality_forgot_negative_flip', 'alg1_inequality_strict_vs_inclusive', 'alg1_inequality_boundary_wrong_side'],
+    generate(rng, seed) {
+      const k = randInt(rng, 2, 5);
+      const bound = randInt(rng, 2, 7);
+      const rhs = k * bound;
+
+      const prompt = text(
+        'Solve the inequality: -' + k + 'x > ' + rhs,
+        '解不等式：-' + k + 'x > ' + rhs
+      );
+      const entries = [
+        { isCorrect: true, label: text('x < -' + bound, 'x < -' + bound), misconceptionId: null, help: text('', '') },
+        {
+          isCorrect: false,
+          label: text('x > -' + bound, 'x > -' + bound),
+          misconceptionId: 'alg1_inequality_forgot_negative_flip',
+          help: text('Dividing both sides by -' + k + ' reverses ">" into "<", giving x < -' + bound + '.', '两边同除以负数 -' + k + ' 时，">" 必须翻转为 "<"，得到 x < -' + bound + '。'),
+        },
+        {
+          isCorrect: false,
+          label: text('x ≤ -' + bound, 'x ≤ -' + bound),
+          misconceptionId: 'alg1_inequality_strict_vs_inclusive',
+          help: text('The original inequality is strict (>), so the boundary -' + bound + ' is NOT included.', '原不等式是严格大于（>），边界 -' + bound + ' 不包含在解里。'),
+        },
+        {
+          isCorrect: false,
+          label: text('x > ' + bound, 'x > ' + bound),
+          misconceptionId: 'alg1_inequality_boundary_wrong_side',
+          help: text('Check x = ' + (bound + 1) + ': -' + k + '(' + (bound + 1) + ') = -' + (k * (bound + 1)) + ', which is NOT greater than ' + rhs + '.', '代入 x = ' + (bound + 1) + ' 验证：-' + k + '(' + (bound + 1) + ') 不大于 ' + rhs + '。'),
+        },
+      ];
+      return finalizeGeneratedItem({
+        templateId: 'linear_inequalities',
+        seed,
+        skillId: 7,
+        conceptNodeId: 'alg1_linear_inequalities',
+        prompt,
+        entries,
+        primaryMisconceptionId: 'alg1_inequality_forgot_negative_flip',
+        rng,
+      });
+    },
+  },
 });
 
 const MISCONCEPTION_TO_TEMPLATE = Object.freeze({
@@ -846,6 +1313,18 @@ const MISCONCEPTION_TO_TEMPLATE = Object.freeze({
   alg1_compare_rate_or_off_by_one: 'compare_plans',
   alg1_order_of_operations_left_to_right: 'order_of_operations',
   alg1_fixed_fee_grows_with_qty: 'rate_concept',
+  alg1_sign_not_flipped_across_equals: 'solving_linear_equations',
+  alg1_distribution_second_term_missed: 'solving_linear_equations',
+  alg1_divided_only_one_term: 'solving_linear_equations',
+  alg1_slope_run_over_rise: 'slope_and_intercepts',
+  alg1_slope_sign_order_swapped: 'slope_and_intercepts',
+  alg1_slope_intercept_swapped: 'slope_and_intercepts',
+  alg1_system_solved_only_one_var: 'systems_of_equations',
+  alg1_elimination_sign_error: 'systems_of_equations',
+  alg1_substitution_into_same_eq: 'systems_of_equations',
+  alg1_inequality_forgot_negative_flip: 'linear_inequalities',
+  alg1_inequality_strict_vs_inclusive: 'linear_inequalities',
+  alg1_inequality_boundary_wrong_side: 'linear_inequalities',
 });
 
 function generateItem(templateId, seed = 'default') {

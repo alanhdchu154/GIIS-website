@@ -15,6 +15,8 @@ const ALLOWED_EVENTS = Object.freeze([
   'micro_check_shown',
   'micro_check_passed',
   'explain_another_way',
+  'explain_layer4_shown',
+  'explain_layer4_passed',
 ]);
 
 const ALLOWED_SUBJECTS = Object.freeze(['algebra-1', 'pre-algebra', 'geometry', 'algebra-2']);
@@ -26,6 +28,8 @@ const EVENT_TO_FIELD = Object.freeze({
   micro_check_shown: 'microCheckShown',
   micro_check_passed: 'microCheckPassed',
   explain_another_way: 'explainAnotherWayCount',
+  explain_layer4_shown: 'explainLayer4Shown',
+  explain_layer4_passed: 'explainLayer4Passed',
 });
 const ALLOWED_KEYS = new Set(['event', 'subject', 'itemId', 'misconceptionId', 'lang']);
 
@@ -54,6 +58,8 @@ function computeMisconceptionStats(rows) {
       microCheckShown: 0,
       microCheckPassed: 0,
       explainAnotherWayCount: 0,
+      explainLayer4Shown: 0,
+      explainLayer4Passed: 0,
     };
     cur.triggerCount += row.triggerCount || 0;
     cur.slipCount += row.slipCount || 0;
@@ -61,6 +67,8 @@ function computeMisconceptionStats(rows) {
     cur.microCheckShown += row.microCheckShown || 0;
     cur.microCheckPassed += row.microCheckPassed || 0;
     cur.explainAnotherWayCount += row.explainAnotherWayCount || 0;
+    cur.explainLayer4Shown += row.explainLayer4Shown || 0;
+    cur.explainLayer4Passed += row.explainLayer4Passed || 0;
     byKey.set(key, cur);
   }
 
@@ -69,6 +77,9 @@ function computeMisconceptionStats(rows) {
 
   for (const entry of byKey.values()) {
     const reflectionTotal = entry.slipCount + entry.conceptCount;
+    const layer4Lift = entry.explainLayer4Shown > 0
+      ? Number((entry.explainLayer4Passed / entry.explainLayer4Shown).toFixed(4))
+      : null;
     const explanationLift = entry.microCheckShown > 0
       ? Number((entry.microCheckPassed / entry.microCheckShown).toFixed(4))
       : null;
@@ -82,6 +93,7 @@ function computeMisconceptionStats(rows) {
     const stat = {
       ...entry,
       explanationLift,
+      layer4Lift,
       slipRatio,
       conceptRatio,
     };

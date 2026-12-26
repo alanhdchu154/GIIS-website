@@ -17,6 +17,83 @@ class StudyError extends Error {
   }
 }
 
+
+const OFFER_CATALOG = Object.freeze([
+  Object.freeze({
+    sku: 'practice-algebra-i-noncredit',
+    nameEn: 'Algebra I — 14-Day Sprint Pass',
+    nameZh: '代数 I — 14 天冲刺自习卡',
+    title: 'Algebra I — Non-Credit Self-Study Practice',
+    currency: 'usd',
+    defaultAmountCents: 2900,
+    billingMode: 'payment',
+    accessDays: 14,
+    seats: 1,
+    tuitionCreditEligible: true,
+    stripePriceEnvKey: 'STRIPE_PRICE_SELF_STUDY_ALGEBRA_I',
+  }),
+  Object.freeze({
+    sku: 'practice-algebra-i-full',
+    nameEn: 'Algebra I — Complete 5-Unit Mastery Pass',
+    nameZh: '代数 I — 完整 5 单元精通通行证',
+    title: 'Algebra I — Complete 5-Unit Non-Credit Self-Study',
+    currency: 'usd',
+    defaultAmountCents: 5900,
+    billingMode: 'payment',
+    accessDays: 90,
+    seats: 1,
+    tuitionCreditEligible: true,
+    stripePriceEnvKey: 'STRIPE_PRICE_SELF_STUDY_ALGEBRA_I_FULL',
+  }),
+  Object.freeze({
+    sku: 'practice-math-monthly',
+    nameEn: 'All-Math Adaptive Coach (Up to 2 Sibling Seats)',
+    nameZh: '全科数学自适应教练（月订 · 最多 2 名手足席位）',
+    title: 'GIIS All-Math Adaptive Coach — Non-Credit Monthly',
+    currency: 'usd',
+    defaultAmountCents: 2400,
+    billingMode: 'subscription',
+    accessDays: 30,
+    seats: 2,
+    tuitionCreditEligible: true,
+    stripePriceEnvKey: 'STRIPE_PRICE_SELF_STUDY_MATH_MONTHLY',
+  }),
+]);
+
+function getOfferCatalog(env = process.env) {
+  const salesEnabled = isSalesEnabled(env);
+  return OFFER_CATALOG.map((item) => {
+    let amountCents = item.defaultAmountCents;
+    let accessDays = item.accessDays;
+    if (item.sku === 'practice-algebra-i-noncredit') {
+      const parsedCents = Number(env.SELF_STUDY_AMOUNT_CENTS);
+      if (Number.isFinite(parsedCents) && parsedCents > 0) amountCents = Math.round(parsedCents);
+      accessDays = getAccessDays(env);
+    }
+    const stripePriceId = (env[item.stripePriceEnvKey] || '').trim() || null;
+    return {
+      sku: item.sku,
+      nameEn: item.nameEn,
+      nameZh: item.nameZh,
+      title: item.title,
+      currency: item.currency,
+      amountCents,
+      billingMode: item.billingMode,
+      accessDays,
+      seats: item.seats,
+      tuitionCreditCents: item.tuitionCreditEligible ? amountCents : 0,
+      stripePriceId,
+      salesEnabled,
+    };
+  });
+}
+
+function getOfferBySku(sku, env = process.env) {
+  const catalog = getOfferCatalog(env);
+  if (!sku) return catalog[0];
+  return catalog.find((o) => o.sku === String(sku).trim()) || null;
+}
+
 function getOffer(env = process.env) {
   const parsedCents = Number(env.SELF_STUDY_AMOUNT_CENTS);
   const amountCents = Number.isFinite(parsedCents) && parsedCents > 0 ? Math.round(parsedCents) : 2900;
@@ -133,6 +210,9 @@ module.exports = {
   RECOVERY_TOKEN_TTL_MS,
   HANDOFF_CODE_TTL_MS,
   StudyError,
+  OFFER_CATALOG,
+  getOfferCatalog,
+  getOfferBySku,
   getOffer,
   isSalesEnabled,
   getAccessDays,

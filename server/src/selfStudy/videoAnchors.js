@@ -197,6 +197,186 @@ const VIDEO_ANCHORS = Object.freeze({
     "startSec": 33,
     "endSec": 66,
     "match": "direct-concept"
+  },
+  "alg1_sign_not_flipped_across_equals": {
+    "misconceptionId": "alg1_sign_not_flipped_across_equals",
+    "videoId": "GPYIE5QAt48",
+    "youtubeId": "GPYIE5QAt48",
+    "url": "https://www.youtube.com/watch?v=GPYIE5QAt48&t=62s",
+    "lessonCode": "alg1-m04",
+    "title": "Algebra I — Module 4: Solving One-Step & Two-Step Equations",
+    "label": {
+      "en": "Undo addition with subtraction on both sides so the equation stays balanced",
+      "zh": "移项本质是等式两边同时做逆运算，加变减、减变加"
+    },
+    "startSec": 62,
+    "endSec": 95,
+    "match": "direct-concept"
+  },
+  "alg1_distribution_second_term_missed": {
+    "misconceptionId": "alg1_distribution_second_term_missed",
+    "videoId": "0uCslW40VHQ",
+    "youtubeId": "0uCslW40VHQ",
+    "url": "https://www.youtube.com/watch?v=0uCslW40VHQ&t=0s",
+    "lessonCode": "alg1-m01",
+    "title": "Algebra I — Module 1 & 5: Expressions & Multi-Step Distribution",
+    "label": {
+      "en": "Multiply the outside factor by EVERY term inside the parentheses",
+      "zh": "括号外面的系数要乘进括号里的每一项，不能漏掉常数项"
+    },
+    "startSec": 0,
+    "endSec": 60,
+    "match": "broader-concept"
+  },
+  "alg1_divided_only_one_term": {
+    "misconceptionId": "alg1_divided_only_one_term",
+    "videoId": "GPYIE5QAt48",
+    "youtubeId": "GPYIE5QAt48",
+    "url": "https://www.youtube.com/watch?v=GPYIE5QAt48&t=120s",
+    "lessonCode": "alg1-m04",
+    "title": "Algebra I — Module 4: Solving One-Step & Two-Step Equations",
+    "label": {
+      "en": "Divide both entire sides of the equation by the coefficient",
+      "zh": "系数相除时必须把等式两边的整条式子都一起除"
+    },
+    "startSec": 120,
+    "endSec": 155,
+    "match": "direct-concept"
+  },
+  "alg1_slope_run_over_rise": {
+    "misconceptionId": "alg1_slope_run_over_rise",
+    "videoId": "R948Tsyq4vA",
+    "youtubeId": "R948Tsyq4vA",
+    "url": "https://www.youtube.com/watch?v=R948Tsyq4vA&t=0s",
+    "lessonCode": "alg1-m09",
+    "title": "Algebra I — Module 9: Slope & Rate of Change",
+    "label": {
+      "en": "Slope is rise over run: vertical change Δy divided by horizontal change Δx",
+      "zh": "斜率是纵变比横变（Δy / Δx），不是 Δx / Δy"
+    },
+    "startSec": 0,
+    "endSec": 65,
+    "match": "direct-concept"
+  },
+  "alg1_slope_sign_order_swapped": {
+    "misconceptionId": "alg1_slope_sign_order_swapped",
+    "videoId": "R948Tsyq4vA",
+    "youtubeId": "R948Tsyq4vA",
+    "url": "https://www.youtube.com/watch?v=R948Tsyq4vA&t=65s",
+    "lessonCode": "alg1-m09",
+    "title": "Algebra I — Module 9: Slope & Rate of Change",
+    "label": {
+      "en": "Keep the same point order in numerator (y2 - y1) and denominator (x2 - x1)",
+      "zh": "分子和分母减法顺序必须一致，否则斜率正负号会反掉"
+    },
+    "startSec": 65,
+    "endSec": 120,
+    "match": "direct-concept"
+  },
+  "alg1_slope_intercept_swapped": {
+    "misconceptionId": "alg1_slope_intercept_swapped",
+    "videoId": "SSNA9gaAOVc",
+    "youtubeId": "SSNA9gaAOVc",
+    "url": "https://www.youtube.com/watch?v=SSNA9gaAOVc&t=0s",
+    "lessonCode": "alg1-m08",
+    "title": "Algebra I — Module 8: Graphing Linear Functions",
+    "label": {
+      "en": "In y = mx + b, m multiplies x (slope) and b is the y-intercept",
+      "zh": "在 y = mx + b 里，乘着 x 的 m 是斜率，常数 b 才是 y 截距"
+    },
+    "startSec": 0,
+    "endSec": 60,
+    "match": "direct-concept"
+  },
+  "alg1_system_solved_only_one_var": {
+    "misconceptionId": "alg1_system_solved_only_one_var",
+    "videoId": "nok99JOhcjo",
+    "youtubeId": "nok99JOhcjo",
+    "url": "https://www.youtube.com/watch?v=nok99JOhcjo&t=0s",
+    "lessonCode": "alg1-m11",
+    "title": "Algebra I — Module 11: Systems of Linear Equations",
+    "label": {
+      "en": "A system solution is an ordered pair (x, y) — substitute back to find the second variable",
+      "zh": "方程组的解是完整的坐标对 (x, y)，算出一个后必须代回求另一个"
+    },
+    "startSec": 0,
+    "endSec": 65,
+    "match": "direct-concept"
+  },
+  "alg1_elimination_sign_error": {
+    "misconceptionId": "alg1_elimination_sign_error",
+    "videoId": "nok99JOhcjo",
+    "youtubeId": "nok99JOhcjo",
+    "url": "https://www.youtube.com/watch?v=nok99JOhcjo&t=65s",
+    "lessonCode": "alg1-m11",
+    "title": "Algebra I — Module 11: Systems of Linear Equations",
+    "label": {
+      "en": "Add equations when signs are opposite; subtract every term when signs match",
+      "zh": "消元时异号相加、同号相减，减法要对右边常数一起变号"
+    },
+    "startSec": 65,
+    "endSec": 125,
+    "match": "direct-concept"
+  },
+  "alg1_substitution_into_same_eq": {
+    "misconceptionId": "alg1_substitution_into_same_eq",
+    "videoId": "nok99JOhcjo",
+    "youtubeId": "nok99JOhcjo",
+    "url": "https://www.youtube.com/watch?v=nok99JOhcjo&t=125s",
+    "lessonCode": "alg1-m11",
+    "title": "Algebra I — Module 11: Systems of Linear Equations",
+    "label": {
+      "en": "Substitute your isolated variable into the OTHER equation, not the same one",
+      "zh": "把解出来的表达式代入另一条方程，代回原方程只会得到 0 = 0"
+    },
+    "startSec": 125,
+    "endSec": 180,
+    "match": "direct-concept"
+  },
+  "alg1_inequality_forgot_negative_flip": {
+    "misconceptionId": "alg1_inequality_forgot_negative_flip",
+    "videoId": "GPYIE5QAt48",
+    "youtubeId": "GPYIE5QAt48",
+    "url": "https://www.youtube.com/watch?v=GPYIE5QAt48&t=120s",
+    "lessonCode": "alg1-m06",
+    "title": "Algebra I — Module 6: Inequalities & Interval Notation",
+    "label": {
+      "en": "Multiplying or dividing an inequality by a negative number reverses the sign",
+      "zh": "不等式两边同乘或同除负数时，不等号方向必须翻转"
+    },
+    "startSec": 120,
+    "endSec": 160,
+    "match": "broader-concept"
+  },
+  "alg1_inequality_strict_vs_inclusive": {
+    "misconceptionId": "alg1_inequality_strict_vs_inclusive",
+    "videoId": "GPYIE5QAt48",
+    "youtubeId": "GPYIE5QAt48",
+    "url": "https://www.youtube.com/watch?v=GPYIE5QAt48&t=160s",
+    "lessonCode": "alg1-m06",
+    "title": "Algebra I — Module 6: Inequalities & Interval Notation",
+    "label": {
+      "en": "At least (>=) and at most (<=) include the boundary; strictly greater (>) excludes it",
+      "zh": "“至少(≥) / 最多(≤)”包含边界值，“大于(>) / 小于(<)”不包含边界值"
+    },
+    "startSec": 160,
+    "endSec": 195,
+    "match": "broader-concept"
+  },
+  "alg1_inequality_boundary_wrong_side": {
+    "misconceptionId": "alg1_inequality_boundary_wrong_side",
+    "videoId": "GPYIE5QAt48",
+    "youtubeId": "GPYIE5QAt48",
+    "url": "https://www.youtube.com/watch?v=GPYIE5QAt48&t=195s",
+    "lessonCode": "alg1-m06",
+    "title": "Algebra I — Module 6: Inequalities & Interval Notation",
+    "label": {
+      "en": "Plug a test point (like 0) into the original inequality to confirm which side works",
+      "zh": "把测试点（例如 0）代回原不等式验证，就能立刻确认解在边界哪一侧"
+    },
+    "startSec": 195,
+    "endSec": 230,
+    "match": "broader-concept"
   }
 });
 

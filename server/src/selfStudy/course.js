@@ -206,4 +206,11 @@ function grade(kind, answers) {
   return { score, passed: score >= passScore, feedback };
 }
 
-module.exports = { publicCourse, grade };
+const { UNIT_CATALOG, listUnits, getUnit, buildUnitsCatalogResponse, generateUnitPracticeItem } = require('./unitCatalog');
+
+module.exports = {
+  UNIT_CATALOG,
+  listUnits,
+  getUnit,
+  buildUnitsCatalogResponse,
+  generateUnitPracticeItem, publicCourse, grade };

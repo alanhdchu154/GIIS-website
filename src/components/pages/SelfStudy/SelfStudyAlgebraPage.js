@@ -15,6 +15,7 @@ import SelfStudyShell from './SelfStudyShell';
 import CostExplorer from './CostExplorer';
 import Diagnostic from './Diagnostic';
 import ReviewQueueCard from './ReviewQueueCard';
+import UnitRoadmap from './UnitRoadmap';
 import Completion from './Completion';
 import { Learning, ProgressReport } from './Learning';
 import { FamilyAccess } from './FamilyAccess';
@@ -663,6 +664,7 @@ export default function SelfStudyAlgebraPage({ language, toggleLanguage }) {
               )}
             </div>
           )}
+          <UnitRoadmap lang={lang} t={t} />
           <ReviewQueueCard lang={lang} t={t} onStateChange={setState} />
           {checkoutParam === 'success' && (
             <div className="ss-banner ss-banner-success" role="status" data-testid="checkout-success-banner">

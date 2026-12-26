@@ -894,6 +894,8 @@ model MisconceptionStatsDaily {
   microCheckShown        Int      @default(0)
   microCheckPassed       Int      @default(0)
   explainAnotherWayCount Int      @default(0)
+  explainLayer4Shown     Int      @default(0)
+  explainLayer4Passed    Int      @default(0)
   updatedAt              DateTime @updatedAt
 
   @@unique([day, subject, itemId, misconceptionId, lang])
@@ -943,4 +945,19 @@ model SelfStudyNudgePreference {
   unsubscribeToken String    @unique
   unsubscribedAt   DateTime?
   updatedAt        DateTime  @updatedAt
+}
+
+/// Verifiable 100% tuition credit code issued to paid self-study orders for GIIS full-school upgrade.
+/// Strictly isolated from academic/tuition tables (zero @relation).
+model SelfStudyTuitionCredit {
+  id          String    @id @default(cuid())
+  code        String    @unique
+  orderId     String    @unique
+  amountCents Int
+  status      String    @default("active") /// "active" | "redeemed" | "revoked"
+  redeemedAt  DateTime?
+  expiresAt   DateTime
+  createdAt   DateTime  @default(now())
+
+  @@index([status, expiresAt])
 }

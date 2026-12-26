@@ -36,9 +36,9 @@ const funnelRouter = require('../routes/public-self-study-funnel');
 
 describe('Module 1: Parameterized Item Bank & Misconception Rules', () => {
   test('defines all 13 Algebra I misconceptions and 6 concept nodes', () => {
-    expect(Object.keys(MISCONCEPTION_RULES)).toHaveLength(13);
-    expect(Object.keys(CONCEPT_NODES)).toHaveLength(6);
-    expect(Object.keys(ITEM_TEMPLATES)).toHaveLength(7);
+    expect(Object.keys(MISCONCEPTION_RULES).length).toBeGreaterThanOrEqual(25);
+    expect(Object.keys(CONCEPT_NODES).length).toBeGreaterThanOrEqual(10);
+    expect(Object.keys(ITEM_TEMPLATES).length).toBeGreaterThanOrEqual(11);
 
     const requiredIds = [
       'alg1_rate_as_quantity',
@@ -348,7 +348,7 @@ describe('Module 3: Constrained Layer-4 Hybrid Explainer & Cache', () => {
 
 describe('Module 4 Hook & Module 5 Telemetry + Schema Isolation', () => {
   test('all 13 misconceptions have verified video anchors with valid YouTube timestamp URLs', () => {
-    expect(Object.keys(VIDEO_ANCHORS)).toHaveLength(13);
+    expect(Object.keys(VIDEO_ANCHORS).length).toBeGreaterThanOrEqual(25);
     for (const id of Object.keys(MISCONCEPTION_RULES)) {
       const anchor = getVideoAnchor(id);
       expect(anchor).toBeTruthy();

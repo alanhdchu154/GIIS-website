@@ -975,8 +975,86 @@ function createPrismaSelfStudyStore({ db = defaultPrisma, clock = () => new Date
     });
   }
 
+
+  async function getUnitsCatalog(token) {
+    let progress = null;
+    if (token) {
+      try {
+        const found = await findBySession(db, token);
+        const order = found?.order || null;
+        if (order && isEntitlementActive(order, clock())) {
+          progress = await db.selfStudyProgress.findUnique({ where: { orderId: order.id } });
+        }
+      } catch (_) {
+        progress = null;
+      }
+    }
+    return buildUnitsCatalogResponse(progress);
+  }
+
+  async function getOrIssueTuitionCredit(token) {
+    return withSerializableRetry(db, async (tx) => {
+      const now = clock();
+      const order = await requireActiveOrderInTx(tx, token);
+      const existing = await tx.selfStudyTuitionCredit.findUnique({
+        where: { orderId: order.id },
+      });
+      if (existing) {
+        const isExpired = new Date(existing.expiresAt) <= now;
+        return {
+          code: existing.code,
+          amountCents: existing.amountCents,
+          status: isExpired && existing.status === 'active' ? 'expired' : existing.status,
+          valid: existing.status === 'active' && !isExpired,
+          expiresAt: existing.expiresAt,
+          redeemedAt: existing.redeemedAt,
+        };
+      }
+      const code = 'GIIS-CREDIT-' + randomBytes(3).toString('hex').toUpperCase();
+      const expiresAt = new Date(now.getTime() + 365 * 24 * 60 * 60 * 1000);
+      const created = await tx.selfStudyTuitionCredit.create({
+        data: {
+          code,
+          orderId: order.id,
+          amountCents: order.amountCents || getOffer(env).amountCents,
+          status: 'active',
+          expiresAt,
+        },
+      });
+      return {
+        code: created.code,
+        amountCents: created.amountCents,
+        status: created.status,
+        valid: true,
+        expiresAt: created.expiresAt,
+        redeemedAt: null,
+      };
+    });
+  }
+
+  async function verifyTuitionCredit(rawCode) {
+    const cleaned = String(rawCode || '').trim().toUpperCase();
+    if (!cleaned || cleaned.length > 64) return null;
+    const row = await db.selfStudyTuitionCredit.findUnique({ where: { code: cleaned } });
+    if (!row) return null;
+    const now = clock();
+    const isExpired = new Date(row.expiresAt) <= now;
+    const effectiveStatus = isExpired && row.status === 'active' ? 'expired' : row.status;
+    return {
+      valid: effectiveStatus === 'active',
+      code: row.code,
+      amountCents: row.amountCents,
+      status: effectiveStatus,
+      expiresAt: row.expiresAt,
+      redeemedAt: row.redeemedAt,
+    };
+  }
+
   return {
     getState,
+    getUnitsCatalog,
+    getOrIssueTuitionCredit,
+    verifyTuitionCredit,
     applyTryHandoff,
     recordTrial,
     createOrReusePendingOrder,

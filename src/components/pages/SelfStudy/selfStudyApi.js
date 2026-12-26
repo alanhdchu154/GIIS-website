@@ -178,3 +178,48 @@ export function applyTryHandoff(token) {
     body: { token: String(token || '').trim() },
   });
 }
+
+export function fetchUnits() {
+  return callApi('/units');
+}
+
+export function fetchUnitPractice(unitSlug, { seed, misconceptionId } = {}) {
+  const params = new URLSearchParams();
+  if (seed) params.set('seed', String(seed));
+  if (misconceptionId) params.set('misconceptionId', String(misconceptionId));
+  const qs = params.toString() ? '?' + params.toString() : '';
+  return callApi('/units/' + encodeURIComponent(unitSlug) + '/practice' + qs);
+}
+
+export function fetchOffers() {
+  return callApi('/offers');
+}
+
+export function fetchTuitionCredit() {
+  return callApi('/tuition-credit');
+}
+
+export function gradeExpression({ studentInput, expectedExpression, variables, knownDistractors }) {
+  return callApi('/grade-expression', {
+    method: 'POST',
+    body: { studentInput, expectedExpression, variables, knownDistractors },
+  });
+}
+
+export function reportMisconceptionTelemetry({
+  event,
+  subject = 'algebra-1',
+  itemId,
+  misconceptionId,
+  lang = 'en',
+}) {
+  if (!event || !itemId || !misconceptionId) return Promise.resolve(false);
+  const base = getApiBase();
+  return fetch(base + '/api/public/misconception-telemetry', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ event, subject, itemId, misconceptionId, lang: lang === 'zh' ? 'zh' : 'en' }),
+  })
+    .then((r) => r.ok)
+    .catch(() => false);
+}

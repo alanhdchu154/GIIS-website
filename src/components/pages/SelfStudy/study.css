@@ -257,3 +257,64 @@
   .giis-self-study .tools { display: none !important; }
   .giis-self-study .ss-mastery-proof { break-inside: avoid; border: 1px solid #888 !important; background: #fff !important; }
 }
+
+/* Wave 2: 5-Unit Algebra I Roadmap & Open-Ended Expression Check */
+.ss-unit-roadmap {
+  border: 1px solid rgba(25, 42, 86, 0.14);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 18px;
+  background: #fafbfe;
+}
+.ss-unit-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.ss-unit-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(25, 42, 86, 0.2);
+  border-radius: 999px;
+  padding: 6px 12px;
+  background: #fff;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+.ss-unit-pill-active {
+  border-color: #192a56;
+  background: #192a56;
+  color: #fff;
+}
+.ss-unit-badge {
+  font-size: 0.72rem;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(25, 42, 86, 0.08);
+}
+.ss-unit-pill-active .ss-unit-badge {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+.ss-unit-badge-mastered {
+  background: #e6f6ec;
+  color: #137333;
+}
+.ss-open-expr {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(25, 42, 86, 0.15);
+}
+.ss-open-expr-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ss-open-expr-row input {
+  flex: 1 1 180px;
+  padding: 6px 10px;
+  border: 1px solid rgba(25, 42, 86, 0.25);
+  border-radius: 6px;
+}

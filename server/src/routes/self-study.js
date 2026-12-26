@@ -10,11 +10,17 @@ const { authenticate, requireAdmin } = require('../middleware/auth');
 const { createPrismaSelfStudyStore } = require('../selfStudy/prismaStore');
 const { buildAdaptiveMicroCheck } = require('../selfStudy/adaptiveEngine');
 const { explainMisconception } = require('../selfStudy/explainer');
+const { generateUnitPracticeItem } = require('../selfStudy/unitCatalog');
+const { gradeAlgebraicExpression } = require('../selfStudy/algebraGrader');
+const { resolveRule } = require('../lib/misconceptionService');
+const { getVideoAnchor } = require('../selfStudy/videoAnchors');
 const {
   PRODUCT_LINE,
   SESSION_COOKIE_NAME,
   StudyError,
   getOffer,
+  getOfferCatalog,
+  getOfferBySku,
   isSalesEnabled,
   normalizeEmail,
   generateSessionToken,
@@ -120,7 +126,11 @@ function createSelfStudyRouter({
       });
     }
 
-    const offer = getOffer(env);
+    const requestedSku = req.body?.sku;
+    const offer = requestedSku ? getOfferBySku(requestedSku, env) : getOffer(env);
+    if (!offer) {
+      return res.status(400).json({ error: 'Unknown self-study offer SKU.', code: 'UNKNOWN_SKU' });
+    }
     const stripe = getStripe();
     if (!stripe || !offer.stripePriceId) {
       return res.status(503).json({
@@ -148,7 +158,7 @@ function createSelfStudyRouter({
     const attemptKey = Math.floor(Date.now() / 60000);
     const session = await stripe.checkout.sessions.create(
       {
-        mode: 'payment',
+        mode: offer.billingMode === 'subscription' ? 'subscription' : 'payment',
         line_items: [{ price: offer.stripePriceId, quantity: 1 }],
         customer_creation: 'if_required',
         ...(normalizedEmail ? { customer_email: normalizedEmail } : {}),
@@ -370,6 +380,78 @@ function createSelfStudyRouter({
     setSessionCookie(res, token, env);
     const state = await studyStore.confirmEmailRecovery(token, req.body?.token);
     res.json(state);
+  }));
+
+
+  // ── Multi-Unit Algebra I Catalog & Practice (Gap 3) ─────────────────────────
+
+  router.get('/units', asyncHandler(async (req, res) => {
+    res.set('Cache-Control', 'no-store');
+    const fromCookie = req.cookies?.[SESSION_COOKIE_NAME];
+    const fromHeader = env.NODE_ENV !== 'production' ? req.headers['x-study-session'] : null;
+    const existingToken = isValidSessionToken(fromCookie)
+      ? fromCookie
+      : isValidSessionToken(fromHeader)
+        ? fromHeader
+        : null;
+    const catalog = await studyStore.getUnitsCatalog(existingToken);
+    res.json(catalog);
+  }));
+
+  router.get('/units/:unitSlug/practice', asyncHandler(async (req, res) => {
+    res.set('Cache-Control', 'no-store');
+    const payload = generateUnitPracticeItem(req.params.unitSlug, {
+      seed: req.query?.seed,
+      misconceptionId: req.query?.misconceptionId,
+    });
+    if (!payload) {
+      return res.status(404).json({ error: 'Unknown Algebra I unit.', code: 'UNIT_NOT_FOUND' });
+    }
+    return res.json(payload);
+  }));
+
+  // ── Multi-SKU Offers & 100% Tuition Credit (Gap 5) ──────────────────────────
+
+  router.get('/offers', asyncHandler(async (_req, res) => {
+    res.set('Cache-Control', 'no-store');
+    res.json({
+      salesEnabled: isSalesEnabled(env),
+      offers: getOfferCatalog(env),
+    });
+  }));
+
+  router.get('/tuition-credit', asyncHandler(async (req, res) => {
+    res.set('Cache-Control', 'no-store');
+    const token = resolveSessionToken(req, res, env);
+    const credit = await studyStore.getOrIssueTuitionCredit(token);
+    res.json(credit);
+  }));
+
+  // ── Open-Ended Algebraic Equivalence Grader (Gap 5) ─────────────────────────
+
+  router.post('/grade-expression', asyncHandler(async (req, res) => {
+    const studentInput = req.body?.studentInput;
+    const expectedExpression = req.body?.expectedExpression;
+    if (typeof studentInput !== 'string' || typeof expectedExpression !== 'string') {
+      return res.status(400).json({
+        error: 'studentInput and expectedExpression strings are required.',
+        code: 'INVALID_EXPRESSION_PAYLOAD',
+      });
+    }
+    const result = gradeAlgebraicExpression(studentInput, expectedExpression, {
+      variables: req.body?.variables,
+      knownDistractors: req.body?.knownDistractors,
+    });
+    if (!result.ok) {
+      return res.status(400).json({ error: result.parseError, code: 'INVALID_EXPECTED_EXPRESSION' });
+    }
+    if (result.detectedMisconceptionId) {
+      const rule = resolveRule(result.detectedMisconceptionId);
+      const anchor = getVideoAnchor(result.detectedMisconceptionId);
+      result.misconception = rule || null;
+      result.videoAnchor = anchor || null;
+    }
+    return res.json(result);
   }));
 
   // ── Public Non-Credit Receipt Verification ──────────────────────────────────

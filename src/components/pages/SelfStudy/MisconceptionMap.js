@@ -3,6 +3,7 @@ import {
   requestAlternativeExplanation,
   startAdaptiveMicroCheck,
   submitAdaptiveMicroCheck,
+  reportMisconceptionTelemetry,
 } from './selfStudyApi';
 
 export const REFLECTION_OPTIONS = [
@@ -151,6 +152,13 @@ export function MisconceptionDetailCard({ item, reflection, onReflect, t, lang }
         style: 'counterexample',
       });
       setAltExplain(res);
+      if (typeof reportMisconceptionTelemetry === 'function') reportMisconceptionTelemetry({
+        event: 'explain_layer4_shown',
+        subject: 'algebra-1',
+        itemId: item.questionId,
+        misconceptionId: m.misconceptionId,
+        lang: lang === 'zh' ? 'zh' : 'en',
+      });
     } catch (_) {
       setExplainError(t('Could not load another explanation right now.', '暂时无法加载另一种讲法，请稍后再试。'));
     } finally {
@@ -187,6 +195,15 @@ export function MisconceptionDetailCard({ item, reflection, onReflect, t, lang }
         seed: adaptiveCheck.seed,
       });
       setCheckResult(res);
+      if (altExplain && (res?.evaluation?.passed === true || res?.passed === true || choiceIdx === adaptiveCheck.expectedIndex) && typeof reportMisconceptionTelemetry === 'function') {
+        reportMisconceptionTelemetry({
+          event: 'explain_layer4_passed',
+          subject: 'algebra-1',
+          itemId: item.questionId,
+          misconceptionId: m.misconceptionId,
+          lang: lang === 'zh' ? 'zh' : 'en',
+        });
+      }
     } catch (_) {
       // ignore transient error
     } finally {
