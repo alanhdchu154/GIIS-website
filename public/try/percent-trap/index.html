@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://genesisideas.school/try/percent-trap/">
+<meta name="description" content="Free bilingual math misconception check: why does +20% followed by −20% end at 96% instead of 100%? Three questions diagnose shifting-base percent traps and show which reasoning step broke. No account needed.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; connect-src 'self'">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Genesis of Ideas International School">
+<meta property="og:title" content="Why +20% Then −20% Isn't Back to Start: Free Math Misconception Check | GIIS">
+<meta property="og:description" content="Three free bilingual questions on shifting-base percent changes: see which idea tripped you up, which reasoning step broke, and your misconception map. No account needed.">
+<meta property="og:url" content="https://genesisideas.school/try/percent-trap/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Why +20% Then −20% Isn't Back to Start: Free Math Misconception Check | GIIS">
+<meta name="twitter:description" content="Three free bilingual questions on shifting-base percent changes: see which idea tripped you up, which reasoning step broke, and your misconception map. No account needed.">
+<link rel="icon" href="/giis-crest.png" type="image/png">
+<title>Why +20% Then −20% Isn't Back to Start: Free Math Misconception Check | GIIS</title>
+
+<style>
+  :root{
+    --navy:#0f1d38; --navy2:#081122; --panel:#0f1d38; --edge:#23375d;
+    --gold:#e0b03b; --cyan:#38bdf8; --spark:#fef08a; --text:#f1f5f9; --muted:#a6b6cf;
+    --green:#34d399; --red:#f87171;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans","PingFang TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif;
+    background:radial-gradient(1200px 680px at 50% 0%, #13254a 0%, var(--navy2) 70%);
+    color:var(--text); min-height:100vh; line-height:1.55;
+  }
+  .wrap{max-width:860px;margin:0 auto;padding:18px 16px 48px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
+  .brand img.crest{width:38px;height:38px;object-fit:contain;display:block;flex:0 0 38px}
+  .brand b{color:var(--gold);font-size:22px;letter-spacing:.5px;font-weight:800}
+  .brand span{color:var(--muted);font-size:14px}
+  .lang{display:inline-flex;border:1px solid var(--edge);border-radius:999px;overflow:hidden}
+  .lang button{background:transparent;color:var(--muted);border:0;padding:8px 16px;font-size:15px;cursor:pointer}
+  .lang button[aria-pressed="true"]{background:var(--gold);color:#1a1a1a;font-weight:700}
+  .card{background:var(--panel);border:1px solid var(--edge);border-radius:20px;padding:22px 20px;margin-top:14px}
+  h1{font-size:clamp(24px,4.5vw,36px);line-height:1.25;margin:6px 0 8px}
+  h2{font-size:clamp(20px,3.6vw,26px);line-height:1.35;margin:4px 0 14px}
+  .sub{color:var(--gold);font-size:clamp(16px,3vw,20px);margin:0 0 8px}
+  p{margin:8px 0}
+  .muted{color:var(--muted)}
+  .progress{display:flex;gap:8px;margin:10px 0 2px}
+  .progress i{flex:1;height:6px;border-radius:3px;background:#2a3f6b}
+  .progress i.done{background:var(--gold)}
+  .qmeta{color:var(--muted);font-size:14px;letter-spacing:.3px}
+  .opts{display:grid;gap:10px;margin-top:8px}
+  button.opt{
+    text-align:left;background:#12244a;color:var(--text);border:2px solid var(--edge);border-radius:14px;
+    padding:14px 16px;font-size:clamp(16px,2.6vw,18px);cursor:pointer;display:flex;gap:12px;align-items:flex-start;
+    transition:border-color .15s, background .15s;
+  }
+  button.opt:hover:not(:disabled),button.opt:focus-visible{border-color:var(--cyan);outline:none}
+  button.opt:disabled{cursor:default}
+  .key{flex:0 0 30px;height:30px;border-radius:50%;border:2px solid var(--edge);display:inline-flex;align-items:center;justify-content:center;font-weight:700;color:var(--muted);font-size:15px}
+  button.opt.correct{border-color:var(--green);background:#12301f}
+  button.opt.correct .key{border-color:var(--green);color:var(--green)}
+  button.opt.wrong{border-color:var(--red);background:#3a1a22}
+  button.opt.wrong .key{border-color:var(--red);color:var(--red)}
+  button.opt.reveal{border-color:var(--green)}
+  .feedback{margin-top:16px;border-radius:14px;padding:14px 16px;border:1px solid var(--edge);background:#10203f}
+  .feedback.ok{border-color:var(--green)}
+  .feedback.bad{border-color:var(--red)}
+  .feedback h3{margin:0 0 6px;font-size:18px}
+  .feedback.ok h3{color:var(--green)}
+  .feedback.bad h3{color:var(--red)}
+  .tag{display:inline-block;font-size:12px;color:var(--muted);border:1px solid var(--edge);border-radius:6px;padding:1px 7px;margin-left:6px;font-family:ui-monospace,Menlo,monospace}
+  .steps{list-style:none;padding:0;margin:14px 0 4px;display:grid;gap:8px}
+  .steps li{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:#0f1e3b;border:1px solid #22375f}
+  .steps li .mark{flex:0 0 28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:800}
+  .steps li.ok .mark{background:rgba(74,222,128,.18);color:var(--green)}
+  .steps li.break{border-color:var(--red);background:#2c1722}
+  .steps li.break .mark{background:rgba(248,113,113,.2);color:var(--red)}
+  .steps li small{display:block;color:var(--muted)}
+  .steps li.break small{color:#fecaca}
+  .reflect{margin-top:14px}
+  .reflect .lbl{color:var(--muted);font-size:15px}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .pills button{background:transparent;border:1.5px solid var(--edge);color:var(--text);border-radius:999px;padding:8px 14px;font-size:15px;cursor:pointer}
+  .pills button[aria-pressed="true"]{border-color:var(--gold);background:rgba(224,176,59,.16);color:var(--gold)}
+  .actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .actions.actions-start{justify-content:flex-start}
+  .kicker-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+  .watch-short{color:var(--cyan);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+  .watch-short:hover{color:var(--spark)}
+  .watch-short:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  @media (max-width:480px){ header{flex-wrap:nowrap} .brand span{white-space:nowrap} }
+  .btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:var(--gold);color:#1a1a1a;border:0;border-radius:999px;padding:12px 26px;font-size:17px;font-weight:700;cursor:pointer}
+  .btn.secondary{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+  .btn:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+  .map-item{border:1px solid var(--edge);border-radius:14px;padding:14px 16px;margin-top:12px;background:#10203f}
+  .map-item h3{margin:0 0 6px;font-size:18px}
+  .good h3{color:var(--green)}
+  .miss h3{color:var(--gold)}
+  .takeaway{margin-top:16px;border-left:4px solid var(--gold);padding:10px 14px;background:rgba(224,176,59,.08);border-radius:8px;font-size:18px}
+  .report-cta{margin-top:18px;border:1px solid rgba(56,189,248,.45);background:linear-gradient(135deg, rgba(56,189,248,.12), rgba(224,176,59,.10));border-radius:16px;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .report-cta-copy{flex:1 1 280px}
+  .report-cta-copy h3{margin:0 0 4px;font-size:18px;color:var(--cyan)}
+  .report-cta-copy p{margin:0;color:var(--text);font-size:15px}
+  footer{margin-top:26px;color:var(--muted);font-size:13px;text-align:center}
+  .next{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin-top:22px}
+  .next a{color:var(--cyan);font-size:15px;text-underline-offset:3px}
+  .next a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  [hidden]{display:none !important}
+  @media (max-width:480px){ .card{padding:18px 14px} .actions{justify-content:stretch} .btn{width:100%} .report-cta{padding:14px} }
+  @media print{
+    body{background:#ffffff!important;color:#111827!important;min-height:auto}
+    .card,.map-item,.feedback,.takeaway,.steps li,.report-cta{background:#ffffff!important;color:#111827!important;border-color:#cbd5e1!important;box-shadow:none!important}
+    .sub,.good h3,.miss h3,.brand b,.report-cta-copy h3{color:#111827!important}
+    .muted,.qmeta,footer{color:#475569!important}
+    .lang,.actions,.next,button,.watch-short,.report-cta a{display:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="/" aria-label="GIIS Home"><img class="crest" src="/giis-crest.png" alt="GIIS school crest" width="38" height="38"><b>GIIS</b><span id="brandSub"></span></a>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="langEN" aria-pressed="true">EN</button>
+      <button type="button" id="langZH" aria-pressed="false">中文</button>
+    </div>
+  </header>
+
+  <!-- Intro -->
+  <section class="card" id="intro">
+    <p class="qmeta kicker-row"><span id="introKicker"></span><a class="watch-short" id="watchShort" href="https://www.youtube.com/shorts/bLfKnL54fiw" target="_blank" rel="noopener"></a></p>
+    <h1 id="introTitle"></h1>
+    <p class="sub" id="introAlt"></p>
+    <p id="introBody"></p>
+    <div class="actions actions-start"><button type="button" class="btn" id="startBtn"></button></div>
+  </section>
+
+  <!-- Question -->
+  <section class="card" id="quiz" hidden>
+    <div class="progress" id="progress" aria-hidden="true"><i></i><i></i><i></i></div>
+    <p class="qmeta" id="qmeta"></p>
+    <h2 id="qtext"></h2>
+    <div class="opts" id="opts" role="group"></div>
+
+    <div class="feedback" id="feedback" hidden aria-live="polite">
+      <h3 id="fbTitle"></h3>
+      <p id="fbText"></p>
+      <p class="muted" id="stepsTitle" style="margin-top:12px"></p>
+      <ol class="steps" id="steps"></ol>
+      <div class="reflect" id="reflect" hidden>
+        <div class="lbl" id="reflectLbl"></div>
+        <div class="pills" id="pills"></div>
+      </div>
+      <div class="actions"><button type="button" class="btn" id="nextBtn"></button></div>
+    </div>
+  </section>
+
+  <!-- Map -->
+  <section class="card" id="map" hidden>
+    <p class="qmeta" id="mapKicker"></p>
+    <h2 id="mapTitle"></h2>
+    <p id="scoreLine" class="sub"></p>
+    <div id="mapBody"></div>
+    <div class="takeaway" id="takeaway"></div>
+    <div class="report-cta" id="reportCta">
+      <div class="report-cta-copy">
+        <h3 id="reportCtaTitle"></h3>
+        <p id="reportCtaBody"></p>
+      </div>
+      <a class="btn" id="mapAlgebraCta" href="/try/algebra/?src=percent"></a>
+    </div>
+    <div class="actions"><button type="button" class="btn secondary" id="retryBtn"></button></div>
+  </section>
+
+  <nav class="next" id="nextLinks" aria-label="More free practice">
+    <a id="linkAlgebra" href="https://genesisideas.school/try/algebra/?src=percent"></a>
+    <a id="linkLessons" href="https://genesisideas.school/lessons"></a>
+  </nav>
+
+  <footer id="foot"></footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  // Zero-PII anonymous funnel counter. Sends only { event, lang, source }.
+  // The backend accepts a fixed source allowlist, so unknown ?src= values
+  // (for example yt-shorts) are recorded as "other".
+  var ALLOWED_SOURCES = ["direct","transfer-en","transfer-zh","guide-en","guide-zh","home","courses","other"];
+  var funnelSource = (function(){
+    try {
+      var raw = new URLSearchParams(location.search || "").get("src");
+      if (!raw) return "direct";
+      return ALLOWED_SOURCES.indexOf(raw) >= 0 ? raw : "other";
+    } catch (e) { return "direct"; }
+  })();
+  var sentOnce = {};
+  function track(event){
+    if (sentOnce[event]) return;
+    sentOnce[event] = true;
+    try {
+      var body = JSON.stringify({ event: event, lang: lang === "zh" ? "zh" : "en", source: funnelSource });
+      if (typeof navigator !== "undefined" && typeof navigator.sendBeacon === "function" && typeof Blob === "function") {
+        if (navigator.sendBeacon("/api/public/self-study-funnel", new Blob([body], { type: "application/json" }))) return;
+      }
+      if (typeof fetch === "function") {
+        fetch("/api/public/self-study-funnel", { method: "POST", headers: { "Content-Type": "application/json" }, body: body, keepalive: true }).catch(function(){});
+      }
+    } catch (e) {}
+  }
+  var STEP_NAMES = {
+    en: ["Identify the current base","Convert each percent change to a multiplier","Multiply sequentially & compare to start"],
+    zh: ["確認這一步的基準值","把每次百分比變動換成倍率","連乘倍率並與起點比較"]
+  };
+
+  var UI = {
+    en: {
+      brandSub: "Math Lab",
+      kicker: "After the Percent Trap Short",
+      title: "Why does +20% then −20% lose money?",
+      alt: "為什麼先漲 20% 再跌 20% 反而虧錢？",
+      body: "3 quick questions. Every wrong answer tells you which percent intuition tripped you up, and which reasoning step broke. Your answers stay on this device.",
+      start: "Start the check",
+      watch: "Watch the Short ↗",
+      qmeta: function(i){ return "Question " + i + " of 3"; },
+      correct: "Correct!",
+      wrong: "Not quite. Here is the idea behind that choice:",
+      answerWas: "The answer: ",
+      stepsTitle: "Your reasoning chain",
+      stepOk: "This step held.",
+      breakHere: "Break point: ",
+      reflectLbl: "Optional, 5 seconds: what happened on that one?",
+      reflect: { intuition: "Intuition mix-up", misread: "Misread the question", guessed: "Guessed" },
+      next: "Next question",
+      seeMap: "See my misconception map",
+      mapKicker: "Your results",
+      mapTitle: "Misconception Map",
+      score: function(n){ return n + " of 3 correct"; },
+      gotRight: "What you got right",
+      rightAll: "You tracked shifting bases and sequential multipliers accurately on all 3 questions, including asymmetric recovery and stacked discounts.",
+      rightSome: function(list){ return "You reasoned correctly on " + list + "."; },
+      rightNone: "You stayed curious and finished all 3 questions. That is the starting point.",
+      grouped: "Misconceptions that showed up",
+      noneMissed: "No misconceptions showed up this time.",
+      slips: "Slips, not concept gaps",
+      slipText: function(list){ return "You marked " + list + " as a misread or a guess, so it is kept separate from the concept diagnosis."; },
+      reflectionNote: "Your reflection: ",
+      takeawayLabel: "Takeaway: ",
+      takeaway: "Never add or subtract sequential percents. Turn every percent change into a multiplier (1 ± r) and multiply them in sequence.",
+      ctaTitle: "Ready for the full 3-minute Algebra I diagnostic?",
+      ctaBody: "Pinpoint the exact reasoning step behind sign errors, linear equations, and word-problem traps — free, no account needed.",
+      ctaBtn: "Start Algebra I Check →",
+      retry: "Try again",
+      foot: "GIIS · genesisideas.school · Anonymous visit counts only. No personal data or answers are collected.",
+      linkAlgebra: "Try the free Algebra 1 misconception check →",
+      linkLessons: "Browse the free lesson library →",
+      nextLabel: "More free practice",
+      qLabel: function(i){ return "Q" + i; }
+    },
+    zh: {
+      brandSub: "數學實驗室",
+      kicker: "看完百分比陷阱短片後",
+      title: "為什麼先漲 20% 再跌 20% 反而虧錢？",
+      alt: "Why does +20% then −20% lose money?",
+      body: "3 道快問快答。每個錯誤選項都會告訴你是哪個百分比直覺卡住了、推理斷在哪一步。你的答案只留在這台裝置上。",
+      start: "開始測驗",
+      watch: "觀看短片 ↗",
+      qmeta: function(i){ return "第 " + i + " 題，共 3 題"; },
+      correct: "答對了！",
+      wrong: "還差一點。這個選項背後的想法是：",
+      answerWas: "正確答案：",
+      stepsTitle: "你的推理鏈",
+      stepOk: "這一步沒問題。",
+      breakHere: "斷點：",
+      reflectLbl: "可選，5 秒：剛剛是怎麼回事？",
+      reflect: { intuition: "觀念混淆", misread: "讀錯題意", guessed: "用猜的" },
+      next: "下一題",
+      seeMap: "看我的錯因地圖",
+      mapKicker: "你的結果",
+      mapTitle: "錯因地圖",
+      score: function(n){ return "3 題答對 " + n + " 題"; },
+      gotRight: "你做對的部分",
+      rightAll: "3 題你都準確掌握了基準漂移與連乘倍率，包括不對稱回本以及疊加折扣的遷移題。",
+      rightSome: function(list){ return "你在" + list + "推理正確。"; },
+      rightNone: "你保持好奇並完成了全部 3 題，這就是很好的起點。",
+      grouped: "出現的迷思概念",
+      noneMissed: "這次沒有出現迷思概念。",
+      slips: "失誤，不是觀念缺口",
+      slipText: function(list){ return "你把" + list + "標成讀錯題或用猜的，所以和觀念診斷分開計算。"; },
+      reflectionNote: "你的自評：",
+      takeawayLabel: "一句重點：",
+      takeaway: "連續百分比變動絕不能直接加減。把每次變動換成倍率 (1 ± r) 再連乘，就能避開基準漂移的陷阱。",
+      ctaTitle: "準備好挑戰完整的 3 分鐘代數 I 錯因診斷嗎？",
+      ctaBody: "精準找出正負號、一元一次方程式與應用題背後的推理斷點——完全免費，免註冊。",
+      ctaBtn: "開始代數 I 診斷 →",
+      retry: "再試一次",
+      foot: "GIIS · genesisideas.school · 只做匿名瀏覽計數，不收集個人資料或答案。",
+      linkAlgebra: "試試免費的代數 I 錯因診斷 →",
+      linkLessons: "瀏覽免費課程庫 →",
+      nextLabel: "更多免費練習",
+      qLabel: function(i){ return "第 " + i + " 題"; }
+    }
+  };
+
+  var Q = [
+    {
+      q: { en: "A $100 jacket goes up by 20%, and the next week goes down by 20%. What is the final price?",
+           zh: "一件 $100 的外套先漲價 20%，隔週再降價 20%。最後的價格是多少？" },
+      options: [
+        { correct: true,
+          t: { en: "$96 — the 20% drop is taken off the bigger $120 price ($100 × 1.2 × 0.8 = $96).",
+               zh: "$96——後來的降價 20% 是從變大後的 $120 去扣的（$100 × 1.2 × 0.8 = $96）。" },
+          ok: { en: "Right. The base shifted from $100 to $120, so the −20% cut removes $24 instead of $20: 1.2 × 0.8 = 0.96.",
+                zh: "沒錯。基準從 $100 變成了 $120，所以降價 20% 扣掉的是 $24 而不是 $20：1.2 × 0.8 = 0.96。" } },
+        { id: "pct_additive_cancel", brk: 0,
+          t: { en: "$100 — because +20% and −20% cancel each other out.",
+               zh: "$100——因為 +20% 和 −20% 剛好互相抵銷。" },
+          why: { en: "Percent changes only cancel if they share the same base. Here +20% acts on $100 (+$20), while −20% acts on $120 (−$24).",
+                 zh: "百分比只有在基準相同時才會抵銷。這裡 +20% 算在 $100 上（+$20），但 −20% 算在 $120 上（−$24）。" },
+          brkText: { en: "You treated both 20% changes as having the same $100 base instead of noticing the base shifted to $120.",
+                     zh: "你把兩次 20% 都當成以 $100 為基準，忽略了第二次的基準已經變成 $120。" } },
+        { id: "pct_gain_from_larger_base", brk: 2,
+          t: { en: "$104 — because the price grew first, so it ends above $100.",
+               zh: "$104——因為先漲價了，所以最後會高於 $100。" },
+          why: { en: "Growing first makes the second base bigger, which makes the 20% cut larger (−$24) than the initial 20% gain (+$20), leaving $96.",
+                 zh: "先漲價反而讓第二次的基準變大，導致降價 20% 扣得比漲價時還多（−$24 對 +$20），最後只剩 $96。" },
+          brkText: { en: "You reversed the direction of the 4% difference: (1 + 0.2)(1 − 0.2) = 1 − 0.04 = 0.96, not 1.04.",
+                     zh: "你把 4% 差額的方向看反了：(1 + 0.2)(1 − 0.2) = 1 − 0.04 = 0.96，不是 1.04。" } },
+        { id: "pct_subtract_from_base_twice", brk: 1,
+          t: { en: "$80 — because the last step was a 20% discount.",
+               zh: "$80——因為最後一步是打八折（降價 20%）。" },
+          why: { en: "You cannot ignore the first +20% step. Sequential changes multiply: $100 × 1.2 = $120, then $120 × 0.8 = $96.",
+                 zh: "不能忽略第一步的 +20%。連續變動要逐一相乘：$100 × 1.2 = $120，接著 $120 × 0.8 = $96。" },
+          brkText: { en: "You applied only the second multiplier (0.8) to $100 instead of chaining 1.2 × 0.8.",
+                     zh: "你只把第二個倍率（0.8）乘在 $100 上，而沒有連乘 1.2 × 0.8。" } }
+      ]
+    },
+    {
+      q: { en: "A stock drops by 20% (from $100 to $80). What percent increase is needed to get it back to $100?",
+           zh: "一支股票下跌 20%（從 $100 跌到 $80）。接下來需要上漲百分之多少，才能回到 $100？" },
+      options: [
+        { correct: true,
+          t: { en: "+25% — you need to gain $20 on the new $80 base ($20 / $80 = 0.25).",
+               zh: "+25%——你要在新的 $80 基準上漲回 $20（$20 ÷ $80 = 0.25）。" },
+          ok: { en: "Exactly right. Because the base shrank to $80, the required multiplier is 1 / 0.8 = 1.25, which is a +25% gain.",
+                zh: "完全正確。因為基準縮水成 $80，回到原點需要的倍率是 1 ÷ 0.8 = 1.25，也就是上漲 25%。" } },
+        { id: "pct_symmetric_recovery", brk: 0,
+          t: { en: "+20% — it dropped 20%, so rising 20% brings it right back.",
+               zh: "+20%——跌了 20%，漲回 20% 就會回到原價。" },
+          why: { en: "A +20% rebound on $80 only adds $16, bringing the stock to $96 — still $4 short of $100.",
+                 zh: "在 $80 的基礎上漲 20% 只會加回 $16，只到 $96，離 $100 還差 $4。" },
+          brkText: { en: "You forgot that the recovery percent is measured against the new $80 base, not the original $100.",
+                     zh: "你忘了反彈的百分比是以新的 $80 為基準，而不是原本的 $100。" } },
+        { id: "pct_confused_with_96_diff", brk: 2,
+          t: { en: "+24% — because +20% then −20% leaves a 4% gap.",
+               zh: "+24%——因為先漲 20% 再跌 20% 會差 4%。" },
+          why: { en: "Adding 4% to 20% is a tempting shortcut, but $80 × 1.24 = $99.20. The exact reciprocal of 0.8 is 1 / 0.8 = 1.25 (+25%).",
+                 zh: "把 20% 加 4% 很像捷徑，但 $80 × 1.24 = $99.20。0.8 的精確倒數是 1 ÷ 0.8 = 1.25（+25%）。" },
+          brkText: { en: "You added the 4% gap instead of dividing by the new multiplier (1 / 0.8 = 1.25).",
+                     zh: "你把 4% 的差距直接加上去，而不是用倍率倒數計算（1 ÷ 0.8 = 1.25）。" } },
+        { id: "pct_smaller_recovery_needed", brk: 1,
+          t: { en: "+16% — because 20% of $80 is $16.",
+               zh: "+16%——因為 $80 的 20% 是 $16。" },
+          why: { en: "$16 is what a 20% rise on $80 gives you, not the percent needed to recover $20. To recover $20 from $80, compute 20 / 80 = 25%.",
+                 zh: "$16 是 $80 漲 20% 後增加的金額，不是回到 $100 所需的百分比。要從 $80 漲回 $20，得算 20 ÷ 80 = 25%。" },
+          brkText: { en: "You calculated 20% of $80 ($16) instead of finding the multiplier that maps $80 back to $100.",
+                     zh: "你算的是 $80 的 20%（$16），而不是找把 $80 帶回 $100 的倍率。" } }
+      ]
+    },
+    {
+      q: { en: "Transfer check: a store offers 30% off, and then an extra 20% off the sale price. What is the single equivalent discount?",
+           zh: "遷移題：商店先打七折（折 30%），再在折後價上多折 20%。這相當於一次打折省下百分之多少？" },
+      options: [
+        { correct: true,
+          t: { en: "44% off — you pay 0.7 × 0.8 = 0.56 (56% of the original price).",
+               zh: "省下 44%——你實際支付 0.7 × 0.8 = 0.56（原價的 56%）。" },
+          ok: { en: "Clean transfer! Multiplying the remaining fractions gives 0.70 × 0.80 = 0.56 paid, so the true total discount is 1 − 0.56 = 44%.",
+                zh: "遷移成功！把剩下要付的比例連乘：0.70 × 0.80 = 0.56，所以真正的總折扣是 1 − 0.56 = 44%。" } },
+        { id: "pct_add_stacked_discounts", brk: 0,
+          t: { en: "50% off — because 30% + 20% = 50%.",
+               zh: "省下 50%——因為 30% + 20% = 50%。" },
+          why: { en: "Stacked discounts never simply add because the second 20% is taken off the already-reduced 70%, giving only 14% of the original price (30% + 14% = 44%).",
+                 zh: "疊加折扣不能直接相加，因為第二個 20% 是從剩下的 70% 去打折，只多省了原價的 14%（30% + 14% = 44%）。" },
+          brkText: { en: "You added 30% and 20% as if both applied to the original 100% base.",
+                     zh: "你直接把 30% 和 20% 相加，彷彿兩次折扣都作用在原本的 100% 上。" } },
+        { id: "pct_multiply_discounts_directly", brk: 1,
+          t: { en: "6% off — because 0.30 × 0.20 = 0.06.",
+               zh: "省下 6%——因為 0.30 × 0.20 = 0.06。" },
+          why: { en: "You multiplied the discount rates instead of the amount-kept multipliers (0.70 × 0.80 = 0.56 paid, so 44% off).",
+                 zh: "你把折扣率直接相乘，而不是把「剩下要付的比例」相乘（0.70 × 0.80 = 0.56，所以省下 44%）。" },
+          brkText: { en: "You multiplied 0.3 × 0.2 instead of converting each discount into its pay multiplier (1 − 0.3 = 0.7 and 1 − 0.2 = 0.8).",
+                     zh: "你算成了 0.3 × 0.2，而不是把每次折扣換成實付倍率（1 − 0.3 = 0.7 與 1 − 0.2 = 0.8）。" } },
+        { id: "pct_confuse_paid_with_saved", brk: 2,
+          t: { en: "56% off — because 0.70 × 0.80 = 0.56.",
+               zh: "省下 56%——因為 0.70 × 0.80 = 0.56。" },
+          why: { en: "0.56 (56%) is the fraction you still PAY, not the discount you save! The discount is 100% − 56% = 44%.",
+                 zh: "0.56（56%）是你還要「付」的比例，不是省下的折扣！省下的折扣是 100% − 56% = 44%。" },
+          brkText: { en: "You computed the remaining price multiplier (0.56) accurately, then reported what you pay as what you save.",
+                     zh: "你正確算出了實付倍率（0.56），但最後把「實付比例」當成了「省下比例」。" } }
+      ]
+    }
+  ];
+
+  var lang = "en";
+  var idx = 0;
+  var answers = []; // {qi, oi, correct, id, reflection}
+  var order = [];
+
+  function $(id){ return document.getElementById(id); }
+  function shuffle(a){ a = a.slice(); for (var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+
+  function renderIntro(){
+    var u = UI[lang];
+    $("brandSub").textContent = u.brandSub;
+    $("watchShort").textContent = u.watch;
+    $("introKicker").textContent = u.kicker;
+    $("introTitle").textContent = u.title;
+    $("introAlt").textContent = u.alt;
+    $("introBody").textContent = u.body;
+    $("startBtn").textContent = u.start;
+    $("foot").textContent = u.foot;
+    $("linkAlgebra").textContent = u.linkAlgebra;
+    $("linkLessons").textContent = u.linkLessons;
+    $("nextLinks").setAttribute("aria-label", u.nextLabel);
+    document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
+    $("langEN").setAttribute("aria-pressed", lang === "en");
+    $("langZH").setAttribute("aria-pressed", lang === "zh");
+  }
+
+  function renderQuestion(){
+    var u = UI[lang];
+    var q = Q[idx];
+    $("qmeta").textContent = u.qmeta(idx+1);
+    $("qtext").textContent = q.q[lang];
+    var bars = $("progress").children;
+    for (var b=0;b<bars.length;b++){ bars[b].className = b <= idx ? "done" : ""; }
+    var box = $("opts");
+    box.innerHTML = "";
+    var answered = answers[idx];
+    order[idx].forEach(function(oi, k){
+      var o = q.options[oi];
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "opt";
+      btn.setAttribute("data-oi", oi);
+      var key = document.createElement("span");
+      key.className = "key";
+      key.textContent = String.fromCharCode(65+k);
+      var txt = document.createElement("span");
+      txt.textContent = o.t[lang];
+      btn.appendChild(key); btn.appendChild(txt);
+      btn.addEventListener("click", function(){ choose(oi); });
+      box.appendChild(btn);
+    });
+    $("feedback").hidden = true;
+    if (answered) { showFeedback(answered.oi, true); }
+  }
+
+  function choose(oi){
+    if (answers[idx]) return;
+    answers[idx] = { qi: idx, oi: oi, correct: !!Q[idx].options[oi].correct, id: Q[idx].options[oi].id || null, reflection: null };
+    showFeedback(oi, false);
+  }
+
+  function showFeedback(oi, restore){
+    var u = UI[lang];
+    var q = Q[idx];
+    var o = q.options[oi];
+    var btns = $("opts").querySelectorAll("button.opt");
+    btns.forEach(function(btn){
+      btn.disabled = true;
+      var bo = q.options[+btn.getAttribute("data-oi")];
+      if (+btn.getAttribute("data-oi") === oi) btn.classList.add(o.correct ? "correct" : "wrong");
+      else if (!o.correct && bo.correct) btn.classList.add("reveal");
+    });
+    var fb = $("feedback");
+    fb.hidden = false;
+    fb.className = "feedback " + (o.correct ? "ok" : "bad");
+    var correctOpt = q.options.filter(function(x){ return x.correct; })[0];
+    if (o.correct){
+      $("fbTitle").textContent = u.correct;
+      $("fbText").textContent = o.ok[lang];
+    } else {
+      $("fbTitle").textContent = u.wrong;
+      $("fbText").textContent = o.why[lang] + " " + u.answerWas + correctOpt.t[lang];
+      var tag = document.createElement("span");
+      tag.className = "tag";
+      tag.textContent = o.id;
+      $("fbTitle").appendChild(tag);
+    }
+    // Layer 2: reasoning steps & break point
+    $("stepsTitle").textContent = u.stepsTitle;
+    var ol = $("steps");
+    ol.innerHTML = "";
+    for (var s=0;s<3;s++){
+      var li = document.createElement("li");
+      var broken = !o.correct && s === o.brk;
+      var after = !o.correct && s > o.brk;
+      li.className = broken ? "break" : (after ? "" : "ok");
+      var m = document.createElement("span");
+      m.className = "mark";
+      m.textContent = broken ? "\u2715" : (after ? "\u2013" : "\u2713");
+      if (after) m.style.color = "#64748b";
+      var body = document.createElement("span");
+      body.textContent = (s+1) + ". " + STEP_NAMES[lang][s];
+      var sm = document.createElement("small");
+      if (broken) sm.textContent = u.breakHere + o.brkText[lang];
+      else if (!after) sm.textContent = u.stepOk;
+      body.appendChild(sm);
+      li.appendChild(m); li.appendChild(body);
+      ol.appendChild(li);
+    }
+    // Layer 3: optional reflection only when wrong
+    var rf = $("reflect");
+    rf.hidden = o.correct;
+    if (!o.correct){
+      $("reflectLbl").textContent = u.reflectLbl;
+      var pills = $("pills");
+      pills.innerHTML = "";
+      ["intuition","misread","guessed"].forEach(function(r){
+        var pb = document.createElement("button");
+        pb.type = "button";
+        pb.textContent = u.reflect[r];
+        pb.setAttribute("aria-pressed", answers[idx].reflection === r ? "true" : "false");
+        pb.addEventListener("click", function(){
+          answers[idx].reflection = answers[idx].reflection === r ? null : r;
+          renderPills();
+        });
+        pills.appendChild(pb);
+      });
+    }
+    $("nextBtn").textContent = idx < 2 ? u.next : u.seeMap;
+    if (!restore) fb.scrollIntoView({behavior:"smooth", block:"nearest"});
+  }
+
+  function renderPills(){
+    var u = UI[lang];
+    var pills = $("pills").querySelectorAll("button");
+    var keys = ["intuition","misread","guessed"];
+    pills.forEach(function(pb, i){
+      pb.textContent = u.reflect[keys[i]];
+      pb.setAttribute("aria-pressed", answers[idx] && answers[idx].reflection === keys[i] ? "true" : "false");
+    });
+  }
+
+  function joinList(items){
+    if (lang === "zh") return items.join("、");
+    if (items.length <= 1) return items.join("");
+    return items.slice(0,-1).join(", ") + " and " + items[items.length-1];
+  }
+
+  function renderMap(){
+    var u = UI[lang];
+    $("mapKicker").textContent = u.mapKicker;
+    $("mapTitle").textContent = u.mapTitle;
+    var right = answers.filter(function(a){ return a && a.correct; });
+    $("scoreLine").textContent = u.score(right.length);
+    var body = $("mapBody");
+    body.innerHTML = "";
+
+    var good = document.createElement("div");
+    good.className = "map-item good";
+    var gh = document.createElement("h3"); gh.textContent = "\u2713 " + u.gotRight; good.appendChild(gh);
+    var gp = document.createElement("p");
+    if (right.length === 3) gp.textContent = u.rightAll;
+    else if (right.length === 0) gp.textContent = u.rightNone;
+    else gp.textContent = u.rightSome(joinList(right.map(function(a){ return u.qLabel(a.qi+1); })));
+    good.appendChild(gp);
+    body.appendChild(good);
+
+    var wrong = answers.filter(function(a){ return a && !a.correct; });
+    var slips = wrong.filter(function(a){ return a.reflection === "misread" || a.reflection === "guessed"; });
+    var concept = wrong.filter(function(a){ return !(a.reflection === "misread" || a.reflection === "guessed"); });
+
+    var miss = document.createElement("div");
+    miss.className = "map-item miss";
+    var mh = document.createElement("h3"); mh.textContent = u.grouped; miss.appendChild(mh);
+    if (!concept.length){
+      var np = document.createElement("p"); np.textContent = u.noneMissed; miss.appendChild(np);
+    } else {
+      var groups = {};
+      concept.forEach(function(a){
+        var o = Q[a.qi].options[a.oi];
+        var k = o.brk;
+        (groups[k] = groups[k] || []).push(a);
+      });
+      Object.keys(groups).sort().forEach(function(k){
+        var g = groups[k];
+        var t = document.createElement("p");
+        var strong = document.createElement("strong");
+        strong.textContent = joinList(g.map(function(a){ return u.qLabel(a.qi+1); })) + " · " + STEP_NAMES[lang][+k];
+        t.appendChild(strong);
+        miss.appendChild(t);
+        g.forEach(function(a){
+          var o = Q[a.qi].options[a.oi];
+          var p = document.createElement("p");
+          p.textContent = o.why[lang];
+          var tag = document.createElement("span"); tag.className = "tag"; tag.textContent = o.id;
+          p.appendChild(tag);
+          if (a.reflection){
+            var r = document.createElement("span"); r.className = "muted";
+            r.textContent = "  " + u.reflectionNote + u.reflect[a.reflection];
+            p.appendChild(r);
+          }
+          miss.appendChild(p);
+        });
+      });
+    }
+    body.appendChild(miss);
+
+    if (slips.length){
+      var sl = document.createElement("div");
+      sl.className = "map-item";
+      var sh = document.createElement("h3"); sh.textContent = u.slips; sl.appendChild(sh);
+      var sp = document.createElement("p");
+      sp.textContent = u.slipText(joinList(slips.map(function(a){ return u.qLabel(a.qi+1); })));
+      sl.appendChild(sp);
+      slips.forEach(function(a){
+        var o = Q[a.qi].options[a.oi];
+        var p = document.createElement("p");
+        p.className = "muted";
+        p.textContent = u.qLabel(a.qi+1) + ": " + o.why[lang] + " (" + u.reflect[a.reflection] + ")";
+        sl.appendChild(p);
+      });
+      body.appendChild(sl);
+    }
+
+    $("takeaway").textContent = u.takeawayLabel + u.takeaway;
+    $("reportCtaTitle").textContent = u.ctaTitle;
+    $("reportCtaBody").textContent = u.ctaBody;
+    $("mapAlgebraCta").textContent = u.ctaBtn;
+    $("retryBtn").textContent = u.retry;
+  }
+
+  function show(which){
+    $("intro").hidden = which !== "intro";
+    $("quiz").hidden = which !== "quiz";
+    $("map").hidden = which !== "map";
+  }
+
+  function start(){
+    track("diagnostic_start");
+    idx = 0; answers = [];
+    order = Q.map(function(q){ return shuffle(q.options.map(function(_, i){ return i; })); });
+    show("quiz");
+    renderQuestion();
+  }
+
+  $("startBtn").addEventListener("click", start);
+  $("retryBtn").addEventListener("click", start);
+  $("nextBtn").addEventListener("click", function(){
+    if (idx < 2){ idx++; renderQuestion(); window.scrollTo({top:0, behavior:"smooth"}); }
+    else { show("map"); renderMap(); track("diagnostic_complete"); track("report_view"); window.scrollTo({top:0, behavior:"smooth"}); }
+  });
+  function setLang(l){
+    lang = l;
+    renderIntro();
+    if (!$("quiz").hidden) renderQuestion();
+    if (!$("map").hidden) renderMap();
+  }
+  $("langEN").addEventListener("click", function(){ setLang("en"); });
+  $("langZH").addEventListener("click", function(){ setLang("zh"); });
+  renderIntro();
+  track("page_view");
+})();
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Why +20% then -20% isn't back to start: free math misconception check","description":"Free bilingual math misconception check on shifting-base percent changes and sequential multipliers. Three questions explain why a wrong answer happened, show which reasoning step broke, and build a misconception map. No account is required.","url":"https://genesisideas.school/try/percent-trap/","isAccessibleForFree":true,"educationalLevel":"Middle School","inLanguage":["zh-Hant","en"],"learningResourceType":"Quiz","provider":{"@type":"EducationalOrganization","name":"Genesis International Innovative School","url":"https://genesisideas.school/"}}</script>
+</body>
+</html>
