@@ -129,15 +129,16 @@ function viewReview(definition, first, remediation, check, saved, now) {
   // next-day exercise does not delay or stand in for the week-later response.
   const dueDate = dayAfter(check.recordedAt, definition.days);
   const { question, explanations, correct, distractors } = chosen;
-  if (!dueDate || (saved && saved.questionId !== question.id)) {
+  const legacySaved = saved && typeof saved === 'object' && typeof saved.questionId === 'string' ? saved : null;
+  if (!dueDate || (legacySaved && legacySaved.questionId !== question.id)) {
     return { status: 'unknown', dueDate: null, question: null, result: null };
   }
-  if (saved) {
-    const outcome = saved.answer === null ? 'skipped' : saved.answer === correct ? 'correct' : 'incorrect';
-    const distractor = outcome === 'incorrect' && distractors[saved.answer] ? distractors[saved.answer] : null;
+  if (legacySaved) {
+    const outcome = legacySaved.answer === null ? 'skipped' : legacySaved.answer === correct ? 'correct' : 'incorrect';
+    const distractor = outcome === 'incorrect' && distractors[legacySaved.answer] ? distractors[legacySaved.answer] : null;
     const misconception = distractor ? resolveMisconception(distractor.misconceptionId, distractor.pinpoint) : null;
-    return { status: 'completed', dueDate, question, result: { firstAnswer: saved.answer, outcome,
-      recordedAt: saved.recordedAt, feedback: saved.answer === null ? null : explanations[saved.answer], misconception } };
+    return { status: 'completed', dueDate, question, result: { firstAnswer: legacySaved.answer, outcome,
+      recordedAt: legacySaved.recordedAt, feedback: legacySaved.answer === null ? null : explanations[legacySaved.answer], misconception } };
   }
   if (localDay(now) < dueDate) return { status: 'scheduled', dueDate, question: null, result: null };
   return { status: 'due', dueDate, question, result: null };
@@ -151,7 +152,10 @@ function recordReview(definition, first, remediation, check, saved, questionId, 
   const current = viewReview(definition, first, remediation, check, saved, now);
   if (current?.status === 'completed') return saved;
   if (current?.status !== 'due') throw new StudyError(409, 'REVIEW_NOT_AVAILABLE');
-  return { questionId, answer, recordedAt: now.toISOString() };
+  const extraMastery = saved && typeof saved === 'object' && saved.misconceptionMastery
+    ? { misconceptionMastery: saved.misconceptionMastery }
+    : {};
+  return { ...extraMastery, questionId, answer, recordedAt: now.toISOString() };
 }
 
 const viewDelayedReview = (...args) => viewReview(daily, ...args);

@@ -8,6 +8,8 @@ const prisma = require('../lib/prisma');
 const mailer = require('../lib/mailer');
 const { authenticate, requireAdmin } = require('../middleware/auth');
 const { createPrismaSelfStudyStore } = require('../selfStudy/prismaStore');
+const { buildAdaptiveMicroCheck } = require('../selfStudy/adaptiveEngine');
+const { explainMisconception } = require('../selfStudy/explainer');
 const {
   PRODUCT_LINE,
   SESSION_COOKIE_NAME,
@@ -203,6 +205,94 @@ function createSelfStudyRouter({
     const token = resolveSessionToken(req, res, env);
     const state = await studyStore.submitWeeklyReview(token, req.body?.questionId, req.body?.answer);
     res.json(state);
+  }));
+
+  // ── Adaptive Misconception Micro-Checks, Spaced Repetition & Layer-4 Explainer ─
+
+  router.post('/micro-check/start', asyncHandler(async (req, res) => {
+    resolveSessionToken(req, res, env);
+    const { misconceptionId, itemId, seed } = req.body || {};
+    if (!misconceptionId || typeof misconceptionId !== 'string') {
+      throw new StudyError(400, 'INVALID_MICRO_CHECK', 'misconceptionId is required.');
+    }
+    try {
+      const check = buildAdaptiveMicroCheck({
+        misconceptionId,
+        itemId: itemId || 'adhoc',
+        seed: seed || `mc-${Date.now()}`,
+      });
+      res.json(check);
+    } catch (err) {
+      throw new StudyError(400, 'INVALID_MICRO_CHECK', err.message);
+    }
+  }));
+
+  router.post('/micro-check/submit', asyncHandler(async (req, res) => {
+    const token = resolveSessionToken(req, res, env);
+    const { misconceptionId, answerIndex, expectedIndex, reflection, seed } = req.body || {};
+    const result = await studyStore.submitMicroCheck(token, {
+      misconceptionId,
+      answerIndex: Number(answerIndex),
+      expectedIndex: Number(expectedIndex),
+      reflection: reflection || null,
+      seed: seed || 'mc-1',
+    });
+    res.json(result);
+  }));
+
+  router.get('/review-queue', asyncHandler(async (req, res) => {
+    const token = resolveSessionToken(req, res, env);
+    const queue = await studyStore.getMisconceptionReviewQueue(token);
+    res.json(queue);
+  }));
+
+  router.post('/review-queue/submit', asyncHandler(async (req, res) => {
+    const token = resolveSessionToken(req, res, env);
+    const { misconceptionId, correct, answerIndex, expectedIndex, seed } = req.body || {};
+    const result = await studyStore.submitMisconceptionReview(token, {
+      misconceptionId,
+      correct,
+      answerIndex: answerIndex !== undefined ? Number(answerIndex) : undefined,
+      expectedIndex: expectedIndex !== undefined ? Number(expectedIndex) : undefined,
+      seed: seed || 'rev',
+    });
+    res.json(result);
+  }));
+
+  router.post('/explain', asyncHandler(async (req, res) => {
+    const token = resolveSessionToken(req, res, env);
+    const {
+      itemId,
+      misconceptionId,
+      stepBroken,
+      stepsIntact,
+      studentAttempt,
+      lang,
+      style,
+    } = req.body || {};
+    if (!misconceptionId || typeof misconceptionId !== 'string') {
+      throw new StudyError(400, 'INVALID_EXPLAIN_REQUEST', 'misconceptionId is required.');
+    }
+    const orderId = typeof studyStore.getSessionOrderId === 'function'
+      ? await studyStore.getSessionOrderId(token)
+      : null;
+    try {
+      const explanation = await explainMisconception({
+        prisma: db,
+        orderId,
+        itemId: itemId || 'generic',
+        misconceptionId,
+        stepBroken: stepBroken || null,
+        stepsIntact: Array.isArray(stepsIntact) ? stepsIntact : null,
+        studentAttempt: typeof studentAttempt === 'string' ? studentAttempt : null,
+        lang: lang === 'zh' ? 'zh' : 'en',
+        style: style || 'counterexample',
+        env,
+      });
+      res.json(explanation);
+    } catch (err) {
+      throw new StudyError(400, 'INVALID_EXPLAIN_REQUEST', err.message);
+    }
   }));
 
   router.post('/assignment', asyncHandler(async (req, res) => {

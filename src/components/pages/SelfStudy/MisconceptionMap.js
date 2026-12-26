@@ -1,4 +1,9 @@
-import React from 'react';
+import React, { useState } from 'react';
+import {
+  requestAlternativeExplanation,
+  startAdaptiveMicroCheck,
+  submitAdaptiveMicroCheck,
+} from './selfStudyApi';
 
 export const REFLECTION_OPTIONS = [
   { id: 'concept', en: 'Concept mix-up', zh: '概念混淆' },
@@ -98,11 +103,96 @@ export function ReflectionPills({ questionId, value, onChange, t, lang }) {
   );
 }
 
+export function VideoAnchorCard({ videoAnchor, t }) {
+  if (!videoAnchor || !videoAnchor.url) return null;
+  const secs = videoAnchor.durationSec || Math.max(1, (videoAnchor.endSec || 30) - (videoAnchor.startSec || 0));
+  return (
+    <div className="ss-video-anchor" data-testid={'video-anchor-' + videoAnchor.misconceptionId}>
+      <div>
+        <strong className="small">{t('Targeted video clip', '精准补救片段')}</strong>
+        {videoAnchor.title && <p className="small">{videoAnchor.title}</p>}
+      </div>
+      <a
+        href={videoAnchor.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="btn ghost small ss-video-anchor-link"
+      >
+        {t(`Watch ${secs}s fix ↗`, `看 ${secs} 秒精准补救 ↗`)}
+      </a>
+    </div>
+  );
+}
+
 export function MisconceptionDetailCard({ item, reflection, onReflect, t, lang }) {
+  const [altExplain, setAltExplain] = useState(null);
+  const [explainBusy, setExplainBusy] = useState(false);
+  const [explainError, setExplainError] = useState('');
+  const [adaptiveCheck, setAdaptiveCheck] = useState(null);
+  const [checkBusy, setCheckBusy] = useState(false);
+  const [checkResult, setCheckResult] = useState(null);
+
   const m = item?.misconception;
   if (!m) return null;
   const selectedText = typeof item.selectedLabel === 'object' ? item.selectedLabel?.[lang] : item.selectedLabel;
   const correctText = typeof item.correctLabel === 'object' ? item.correctLabel?.[lang] : item.correctLabel;
+  const anchor = m.videoAnchor || altExplain?.videoAnchor || adaptiveCheck?.videoAnchor || null;
+
+  async function handleExplainAnotherWay() {
+    setExplainBusy(true);
+    setExplainError('');
+    try {
+      const res = await requestAlternativeExplanation({
+        itemId: item.questionId,
+        misconceptionId: m.misconceptionId,
+        stepBroken: m.stepBroken,
+        stepsIntact: m.stepsIntact,
+        lang: lang === 'zh' ? 'zh' : 'en',
+        style: 'counterexample',
+      });
+      setAltExplain(res);
+    } catch (_) {
+      setExplainError(t('Could not load another explanation right now.', '暂时无法加载另一种讲法，请稍后再试。'));
+    } finally {
+      setExplainBusy(false);
+    }
+  }
+
+  async function handleStartAdaptiveCheck() {
+    setCheckBusy(true);
+    setCheckResult(null);
+    try {
+      const check = await startAdaptiveMicroCheck({
+        misconceptionId: m.misconceptionId,
+        itemId: item.questionId,
+        seed: `${item.questionId}-${Date.now()}`,
+      });
+      setAdaptiveCheck(check);
+    } catch (_) {
+      // ignore transient error
+    } finally {
+      setCheckBusy(false);
+    }
+  }
+
+  async function handleAnswerAdaptiveCheck(choiceIdx) {
+    if (!adaptiveCheck || checkBusy) return;
+    setCheckBusy(true);
+    try {
+      const res = await submitAdaptiveMicroCheck({
+        misconceptionId: m.misconceptionId,
+        answerIndex: choiceIdx,
+        expectedIndex: adaptiveCheck.expectedIndex,
+        reflection: reflection || null,
+        seed: adaptiveCheck.seed,
+      });
+      setCheckResult(res);
+    } catch (_) {
+      // ignore transient error
+    } finally {
+      setCheckBusy(false);
+    }
+  }
 
   return (
     <div className="ss-misconception-card" data-testid={'misconception-item-' + item.questionId}>
@@ -131,6 +221,68 @@ export function MisconceptionDetailCard({ item, reflection, onReflect, t, lang }
           </p>
         </div>
       )}
+
+      <div className="ss-adaptive-actions">
+        <button
+          type="button"
+          className="ss-reflection-pill"
+          disabled={explainBusy}
+          data-testid={'explain-another-way-' + item.questionId}
+          onClick={handleExplainAnotherWay}
+        >
+          {explainBusy
+            ? t('Loading…', '加载中…')
+            : t('Explain another way', '换个方式讲')}
+        </button>
+        <button
+          type="button"
+          className="ss-reflection-pill"
+          disabled={checkBusy}
+          data-testid={'adaptive-mc-btn-' + item.questionId}
+          onClick={handleStartAdaptiveCheck}
+        >
+          {t('Try 10s follow-up check', '做 1 题 10 秒追问微测')}
+        </button>
+      </div>
+
+      {explainError && <p className="small">{explainError}</p>}
+
+      {altExplain && (
+        <div className="ss-alt-explain" data-testid={'alt-explanation-' + item.questionId}>
+          <p className="small"><strong>{t('Another angle', '换个角度看')}:</strong> {altExplain.counterexample}</p>
+          <p className="small"><strong>{t('Think about this', '想一想')}:</strong> {altExplain.guidingQuestion}</p>
+        </div>
+      )}
+
+      {adaptiveCheck && (
+        <div className="ss-adaptive-mc" data-testid={'adaptive-mc-card-' + item.questionId}>
+          <p className="small"><strong>{adaptiveCheck.prompt[lang]}</strong></p>
+          <div className="ss-reflection-pills">
+            {adaptiveCheck.choices.map((ch, idx) => (
+              <button
+                key={idx}
+                type="button"
+                className="ss-reflection-pill"
+                disabled={checkBusy || Boolean(checkResult)}
+                data-testid={'adaptive-mc-choice-' + item.questionId + '-' + idx}
+                onClick={() => handleAnswerAdaptiveCheck(idx)}
+              >
+                {ch[lang]}
+              </button>
+            ))}
+          </div>
+          {checkResult?.evaluation && (
+            <p className="small" data-testid={'adaptive-mc-result-' + item.questionId}>
+              {checkResult.evaluation.passed
+                ? t('Spot on — looks like a quick slip rather than a concept gap.', '答对了——更像是当时手滑，而不是概念没懂。')
+                : t('Good catch — we scheduled a fresh review item to lock this concept in.', '抓到了这个盲点——系统已为你排好新情境复测题。')}
+            </p>
+          )}
+        </div>
+      )}
+
+      <VideoAnchorCard videoAnchor={anchor} t={t} />
+
       <ReflectionPills
         questionId={item.questionId}
         value={reflection || null}

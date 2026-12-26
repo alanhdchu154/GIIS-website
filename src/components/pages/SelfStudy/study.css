@@ -216,3 +216,14 @@
  .giis-self-study .ss-misconception-card,.giis-self-study .ss-strengths-box,.giis-self-study .ss-slips-box{break-inside:avoid;border-color:#999!important}
  .giis-self-study .ss-step-pill{border-color:#888!important}
 }
+
+/* Adaptive Layer-4 explanation, 10s micro-check & 30s video anchor */
+.ss-adaptive-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.65rem; }
+.ss-alt-explain, .ss-adaptive-mc, .ss-video-anchor {
+  margin-top: 0.65rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: rgba(248, 250, 252, 0.85);
+}
+.ss-video-anchor { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }

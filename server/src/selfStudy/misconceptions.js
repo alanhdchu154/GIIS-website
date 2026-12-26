@@ -1,5 +1,7 @@
 'use strict';
 
+const { attachVideoAnchor } = require('./videoAnchors');
+
 const text = (en, zh) => ({ en, zh });
 
 const STEP_ORDER = ['read_quantities', 'write_rule', 'compute'];
@@ -170,7 +172,7 @@ const MISCONCEPTIONS = {
 function resolveMisconception(misconceptionId, itemPinpoint) {
   const entry = MISCONCEPTIONS[misconceptionId];
   if (!entry) throw new Error(`Unknown misconceptionId: ${misconceptionId}`);
-  return {
+  return attachVideoAnchor({
     misconceptionId: entry.misconceptionId,
     subject: entry.subject,
     skillId: entry.skillId,
@@ -180,7 +182,7 @@ function resolveMisconception(misconceptionId, itemPinpoint) {
     stepBroken: entry.stepBroken,
     stepsIntact: [...entry.stepsIntact],
     microCheck: entry.microCheck,
-  };
+  }, entry.misconceptionId);
 }
 
 function buildMisconceptionSummary(items) {

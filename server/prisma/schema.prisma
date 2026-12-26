@@ -860,3 +860,43 @@ model SelfStudyStart {
   @@id([ownerHash, sku, stage])
   @@index([sku, month, stage])
 }
+
+/// Cached Layer-4 constrained alternative explanations (zero coupling to academic/tuition tables).
+model SelfStudyExplanationCache {
+  id                        String   @id @default(cuid())
+  cacheKey                  String   @unique
+  itemId                    String
+  misconceptionId           String
+  lang                      String
+  style                     String
+  counterexample            String
+  guidingQuestion           String
+  classifiedMisconceptionId String?
+  source                    String   /// "llm" | "deterministic"
+  hitCount                  Int      @default(0)
+  createdAt                 DateTime @default(now())
+  updatedAt                 DateTime @updatedAt
+
+  @@index([itemId, misconceptionId, lang])
+}
+
+/// Zero-PII daily aggregate misconception & explanation-lift telemetry.
+model MisconceptionStatsDaily {
+  id                     String   @id @default(cuid())
+  day                    String   /// YYYY-MM-DD (UTC)
+  subject                String
+  itemId                 String
+  misconceptionId        String
+  lang                   String
+  triggerCount           Int      @default(0)
+  slipCount              Int      @default(0)
+  conceptCount           Int      @default(0)
+  microCheckShown        Int      @default(0)
+  microCheckPassed       Int      @default(0)
+  explainAnotherWayCount Int      @default(0)
+  updatedAt              DateTime @updatedAt
+
+  @@unique([day, subject, itemId, misconceptionId, lang])
+  @@index([subject, day])
+  @@index([misconceptionId, day])
+}

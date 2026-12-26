@@ -110,3 +110,43 @@ export function redirectToCheckoutUrl(url) {
     window.location.assign(url);
   }
 }
+
+export function requestAlternativeExplanation({
+  itemId,
+  misconceptionId,
+  stepBroken,
+  stepsIntact,
+  studentAttempt,
+  lang = 'en',
+  style = 'counterexample',
+}) {
+  return callApi('/explain', {
+    method: 'POST',
+    body: { itemId, misconceptionId, stepBroken, stepsIntact, studentAttempt, lang, style },
+  });
+}
+
+export function startAdaptiveMicroCheck({ misconceptionId, itemId, seed }) {
+  return callApi('/micro-check/start', {
+    method: 'POST',
+    body: { misconceptionId, itemId, seed },
+  });
+}
+
+export function submitAdaptiveMicroCheck({ misconceptionId, answerIndex, expectedIndex, reflection, seed }) {
+  return callApi('/micro-check/submit', {
+    method: 'POST',
+    body: { misconceptionId, answerIndex, expectedIndex, reflection, seed },
+  });
+}
+
+export function fetchReviewQueue() {
+  return callApi('/review-queue');
+}
+
+export function submitReviewQueueItem({ misconceptionId, correct, answerIndex, expectedIndex, seed }) {
+  return callApi('/review-queue/submit', {
+    method: 'POST',
+    body: { misconceptionId, correct, answerIndex, expectedIndex, seed },
+  });
+}

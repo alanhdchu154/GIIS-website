@@ -24,6 +24,8 @@ const ALLOWED_SOURCES = Object.freeze([
   'guide-zh',
   'home',
   'courses',
+  'yt',
+  'yt-shorts',
   'other',
 ]);
 

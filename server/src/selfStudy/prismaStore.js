@@ -435,6 +435,102 @@ function createPrismaSelfStudyStore({ db = defaultPrisma, clock = () => new Date
     });
   }
 
+  async function getSessionOrderId(token) {
+    ownerHashOf(token);
+    return withSerializableRetry(db, async (tx) => {
+      const { order } = await findBySession(tx, token);
+      return order?.id || null;
+    });
+  }
+
+  async function submitMicroCheck(token, { misconceptionId, answerIndex, expectedIndex, reflection = null, seed = 'mc-1' }) {
+    ownerHashOf(token);
+    let evaluation;
+    try {
+      evaluation = evaluateMicroCheck({ misconceptionId, answerIndex, expectedIndex, reflection });
+    } catch (err) {
+      throw new StudyError(400, 'INVALID_MICRO_CHECK', err.message);
+    }
+
+    return withSerializableRetry(db, async (tx) => {
+      const now = clock();
+      const { order } = await findBySession(tx, token);
+      if (!order || !isEntitlementActive(order, now)) {
+        return { evaluation, mastery: null };
+      }
+      const prog = await ensureProgressInTx(tx, order);
+      const currentMastery = extractMasteryMap(prog.delayedReview);
+      const nextMastery = updateMisconceptionMastery(currentMastery, {
+        misconceptionId,
+        correct: evaluation.passed,
+        nowIso: now.toISOString(),
+        seed,
+      });
+      await tx.selfStudyProgress.update({
+        where: { orderId: order.id },
+        data: {
+          delayedReview: mergeMasteryIntoDelayedReview(prog.delayedReview, nextMastery),
+        },
+      });
+      return {
+        evaluation,
+        mastery: nextMastery[misconceptionId],
+      };
+    });
+  }
+
+  async function getMisconceptionReviewQueue(token) {
+    ownerHashOf(token);
+    return withSerializableRetry(db, async (tx) => {
+      const now = clock();
+      const { order } = await requireActiveOrderInTx(tx, token);
+      const prog = await ensureProgressInTx(tx, order);
+      const masteryMap = extractMasteryMap(prog.delayedReview);
+      return buildMisconceptionReviewQueue(masteryMap, now.toISOString());
+    });
+  }
+
+  async function submitMisconceptionReview(token, { misconceptionId, correct, answerIndex, expectedIndex, seed = 'rev' }) {
+    ownerHashOf(token);
+    const isCorrect = typeof correct === 'boolean'
+      ? correct
+      : (Number.isInteger(answerIndex) && Number.isInteger(expectedIndex) ? answerIndex === expectedIndex : null);
+    if (typeof isCorrect !== 'boolean') {
+      throw new StudyError(400, 'INVALID_REVIEW_SUBMISSION', 'Provide correct (boolean) or answerIndex and expectedIndex.');
+    }
+
+    return withSerializableRetry(db, async (tx) => {
+      const now = clock();
+      const { order } = await requireActiveOrderInTx(tx, token);
+      const prog = await ensureProgressInTx(tx, order);
+      const currentMastery = extractMasteryMap(prog.delayedReview);
+      let nextMastery;
+      try {
+        nextMastery = updateMisconceptionMastery(currentMastery, {
+          misconceptionId,
+          correct: isCorrect,
+          nowIso: now.toISOString(),
+          seed,
+        });
+      } catch (err) {
+        throw new StudyError(400, 'INVALID_MISCONCEPTION_ID', err.message);
+      }
+      await tx.selfStudyProgress.update({
+        where: { orderId: order.id },
+        data: {
+          delayedReview: mergeMasteryIntoDelayedReview(prog.delayedReview, nextMastery),
+        },
+      });
+      const queue = buildMisconceptionReviewQueue(nextMastery, now.toISOString());
+      return {
+        misconceptionId,
+        correct: isCorrect,
+        mastery: nextMastery[misconceptionId],
+        queue,
+      };
+    });
+  }
+
   async function submitWeeklyReview(token, questionId, answer) {
     ownerHashOf(token);
     return withSerializableRetry(db, async (tx) => {
@@ -833,6 +929,10 @@ function createPrismaSelfStudyStore({ db = defaultPrisma, clock = () => new Date
     submitIndependentCheck,
     submitDelayedReview,
     submitWeeklyReview,
+    getSessionOrderId,
+    submitMicroCheck,
+    getMisconceptionReviewQueue,
+    submitMisconceptionReview,
     submitAssessment,
     createHandoff,
     redeemHandoff,
