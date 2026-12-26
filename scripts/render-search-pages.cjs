@@ -196,7 +196,16 @@ function render(template, route) {
     });
     const heading = page.guide ? guides[page.guide][page.lang].heading : page.title;
     const summary = route === '/lessons' ? lessonsCatalogHtml() : page.guide ? guideBody(page) :
-      p(page.description) + '<p lang="zh-CN">' + escape(page.zh) + '</p>';
+      isHome
+        ? '<section aria-label="Misconception-driven diagnostics">' +
+          '<h2>We don&#39;t just mark answers wrong — we show you why you missed them.</h2>' +
+          p(page.description) +
+          '<p lang="zh-CN">' + escape(page.zh) + '</p>' +
+          '<p><a href="/try/algebra/?src=home#try-en">Try Free 3-Min Algebra Diagnostic</a> · ' +
+          '<a href="/try/microwave-sparks/?src=home">Try 60-Sec Science Check</a> · ' +
+          '<a href="/lessons">Browse 820 Free Lessons</a></p>' +
+          '</section>'
+        : p(page.description) + '<p lang="zh-CN">' + escape(page.zh) + '</p>';
     body = '<main style="max-width:48rem;margin:auto;padding:2rem 1rem;line-height:1.6;color:#1a2d5a">' +
       '<h1>' + escape(heading) + '</h1>' + summary + '<nav>' + links.join(' · ') + '</nav>' +
       '<footer aria-label="' + (page.lang === 'zh' ? '代数练习' : 'Algebra practice') + '">' +
