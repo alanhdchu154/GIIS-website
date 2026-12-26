@@ -164,6 +164,17 @@
  .giis-self-study .example{padding:14px}
  .giis-self-study .outcome,.giis-self-study footer{flex-wrap:wrap;gap:4px}
 }
+.giis-self-study .ss-email-help{margin:0;font-size:13px;line-height:1.55}
+.giis-self-study .ss-returning{margin-top:18px;max-width:580px}
+.giis-self-study .ss-returning>summary{min-height:44px;display:flex;align-items:center;gap:8px}
+.giis-self-study .ss-returning>summary:focus-visible{outline:3px solid #99621e;outline-offset:4px;border-radius:4px}
+.giis-self-study .ss-returning .family{margin-top:10px}
+@media(max-width:760px){
+ /* Comfortable touch targets for the mobile course sidebar and header nav. */
+ .giis-self-study .sidebar button{min-height:44px;min-width:44px;padding:10px 12px;align-items:center}
+ .giis-self-study .top nav button,.giis-self-study .lang{min-height:44px}
+}
+
 @media print{
  .giis-self-study header,.giis-self-study nav,.giis-self-study footer,.giis-self-study .ss-scope-strip,.giis-self-study aside,.giis-self-study .actions,.giis-self-study button,.giis-self-study .tools,.giis-self-study .family,.giis-self-study .recovery,.giis-self-study .restore,.giis-self-study .recovery-notice,.giis-self-study .ss-banner{display:none!important}
  .giis-self-study{background:#fff;font-size:14px}

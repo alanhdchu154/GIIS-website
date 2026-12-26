@@ -103,6 +103,18 @@ function readInitialLanguage() {
   return browserLanguage && browserLanguage.includes('zh') ? 'zh' : 'en';
 }
 
+// Bare /self-study (and /self-study/, which React Router matches the same way) opens the Algebra unit.
+// Query string and language hash are preserved.
+function SelfStudyAliasRedirect() {
+  const location = useLocation();
+  return (
+    <Navigate
+      to={{ pathname: '/self-study/algebra', search: location.search, hash: location.hash }}
+      replace
+    />
+  );
+}
+
 function RouteFallback() {
   return (
     <div className="py-5 text-center text-muted" role="status">
@@ -248,6 +260,7 @@ function App() {
          <Route path="/welcome" element={<WelcomePage language={language} />} />
          <Route path="/verify/enrollment/:token" element={<EnrollmentVerificationPublicPage />} />
          <Route path="/verify/:code" element={<VerifyPage />} />
+         <Route path="/self-study" element={<SelfStudyAliasRedirect />} />
          <Route path="/self-study/algebra" element={<SelfStudyAlgebraPage language={language} toggleLanguage={toggleLanguage} />} />
          <Route path="/self-study/recover" element={<SelfStudyRecoverPage language={language} toggleLanguage={toggleLanguage} />} />
          <Route path="/self-study/verify/:code" element={<SelfStudyVerifyPage language={language} toggleLanguage={toggleLanguage} />} />

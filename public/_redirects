@@ -74,6 +74,11 @@
 /welcome  /_entries/private.html  200
 /verify/enrollment/:token  /_entries/private.html  200
 /verify/:code  /_entries/private.html  200
+# Self-study aliases and trailing-slash variants resolve to the canonical app paths.
+/self-study  /self-study/algebra  301!
+/self-study/  /self-study/algebra  301!
+/self-study/algebra/  /self-study/algebra  301!
+/self-study/recover/  /self-study/recover  301!
 /self-study/algebra  /_entries/private.html  200
 /self-study/recover  /_entries/private.html  200
 /self-study/verify/:code  /_entries/private.html  200

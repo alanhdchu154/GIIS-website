@@ -82,7 +82,12 @@ describe('route-aware search metadata', () => {
 
     // This legacy static document is redirected at the edge, not via React.
     const retiredStaticRoutes = ['/demo/walkthrough.html'];
-    expect(handledRoutes.sort()).toEqual([...declaredRoutes, ...retiredStaticRoutes].sort());
+    // Trailing-slash variants are edge-only 301s onto routes React Router already matches
+    // (React Router ignores a trailing slash), so they have no separate <Route> declaration.
+    const trailingSlashAliases = ['/self-study/', '/self-study/algebra/', '/self-study/recover/'];
+    expect(handledRoutes.sort()).toEqual(
+      [...declaredRoutes, ...retiredStaticRoutes, ...trailingSlashAliases].sort()
+    );
   });
 
   test('redirects the retired walkthrough without publishing the old media', () => {

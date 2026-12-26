@@ -29,6 +29,12 @@ function formatChicagoDate(iso, lang) {
   }
 }
 
+// The free try page defaults to Simplified Chinese and only switches to English for #en / #try-en,
+// so carry the current UI language in the hash when linking back to it.
+export function tryAlgebraHrefFor(lang) {
+  return lang === 'en' ? '/try/algebra/#try-en' : '/try/algebra/#try-zh';
+}
+
 function formatPrice(offer) {
   const cents = Number(offer?.amountCents || 0);
   const dollars = cents % 100 === 0 ? String(cents / 100) : (cents / 100).toFixed(2);
@@ -54,6 +60,7 @@ function Landing({
   const [checkoutError, setCheckoutError] = useState('');
 
   const { course, offer } = state;
+  const tryAlgebraHref = tryAlgebraHrefFor(lang);
   const amount = formatPrice(offer);
   const accessDays = offer?.accessDays || 90;
   const label = t(
@@ -210,7 +217,14 @@ function Landing({
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     autoComplete="email"
+                    aria-describedby="ss-checkout-email-help"
                   />
+                  <p className="small ss-email-help" id="ss-checkout-email-help" data-testid="checkout-email-help">
+                    {t(
+                      'Optional. If you add an email, you can use it later to recover access on another device or browser. Leave it blank to check out without one.',
+                      '选填。填写邮箱后，日后可凭该邮箱在其他设备或浏览器找回学习权限；不填写也可以直接结账。'
+                    )}
+                  </p>
                 </div>
                 <div className="actions">
                   <button
@@ -258,7 +272,7 @@ function Landing({
                 )}
               </p>
               <div className="actions">
-                <a href="/try/algebra/" className="primary" data-testid="free-pilot-link">
+                <a href={tryAlgebraHref} className="primary" data-testid="free-pilot-link">
                   {t('Start free Algebra practice', '开始免费代数试学')} <span>→</span>
                 </a>
               </div>
@@ -279,9 +293,28 @@ function Landing({
             </button>
           </div>
 
-          <EmailRecoveryRequest t={t} lang={lang} />
-          <RestoreOrder t={t} onState={onState} busy={busy} />
-          <FamilyAccess t={t} onState={onState} visitor />
+          {salesAvailable ? (
+            <>
+              <EmailRecoveryRequest t={t} lang={lang} />
+              <RestoreOrder t={t} onState={onState} busy={busy} />
+              <FamilyAccess t={t} onState={onState} visitor />
+            </>
+          ) : (
+            <details className="family restore ss-returning" data-testid="returning-access">
+              <summary data-testid="returning-access-toggle">
+                {t('Already have access? Recover your account', '已有学习权限？找回记录')}
+              </summary>
+              <p className="small">
+                {t(
+                  'For learners who already purchased this unit. Recover with your purchase email, an offline parent recovery code, or a learning code.',
+                  '适用于已购买本单元的学习者。可通过下单邮箱、离线家长恢复码或学习码找回。'
+                )}
+              </p>
+              <EmailRecoveryRequest t={t} lang={lang} />
+              <RestoreOrder t={t} onState={onState} busy={busy} />
+              <FamilyAccess t={t} onState={onState} visitor />
+            </details>
+          )}
         </div>
 
         <CostExplorer
@@ -330,6 +363,7 @@ function Landing({
 export default function SelfStudyAlgebraPage({ language, toggleLanguage }) {
   const lang = language === 'zh' ? 'zh' : 'en';
   const t = (en, zh) => (lang === 'en' ? en : zh);
+  const tryAlgebraHref = tryAlgebraHrefFor(lang);
   const [searchParams] = useSearchParams();
   const checkoutParam = searchParams.get('checkout');
 
@@ -512,7 +546,7 @@ export default function SelfStudyAlgebraPage({ language, toggleLanguage }) {
             )}
           </p>
           <div className="actions">
-            <a className="primary" href="/try/algebra/">
+            <a className="primary" href={tryAlgebraHref}>
               {t('Continue with free Algebra practice', '继续免费代数练习')} <span>→</span>
             </a>
           </div>
@@ -532,7 +566,7 @@ export default function SelfStudyAlgebraPage({ language, toggleLanguage }) {
             </p>
           )}
           <div className="actions">
-            <a className="primary" href="/try/algebra/">
+            <a className="primary" href={tryAlgebraHref}>
               {t('Open free Algebra practice', '前往免费代数练习')} <span>→</span>
             </a>
           </div>

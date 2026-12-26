@@ -189,7 +189,13 @@ describe('Self-Study paid frontend', () => {
     expect(await screen.findByTestId('sales-paused-notice')).toBeInTheDocument();
     expect(screen.queryByTestId('paid-offer-section')).not.toBeInTheDocument();
     expect(screen.queryByTestId('checkout-submit')).not.toBeInTheDocument();
-    expect(screen.getByTestId('free-pilot-link')).toHaveAttribute('href', '/try/algebra/');
+    expect(screen.getByTestId('free-pilot-link')).toHaveAttribute('href', '/try/algebra/#try-en');
+    // Returning-learner recovery stays available, collapsed behind one disclosure while sales are paused
+    const returning = screen.getByTestId('returning-access');
+    expect(returning).not.toHaveAttribute('open');
+    expect(screen.getByTestId('returning-access-toggle')).toHaveTextContent(
+      'Already have access? Recover your account'
+    );
     // Existing buyers can still access email recovery and offline recovery
     expect(screen.getByTestId('email-recovery-details')).toBeInTheDocument();
     expect(screen.getByTestId('restore-order')).toBeInTheDocument();
@@ -487,5 +493,84 @@ describe('Self-Study paid frontend', () => {
     renderRoute('/self-study/algebra', { language: 'en' });
     expect(await screen.findByTestId('self-study-error')).toBeInTheDocument();
     expect(screen.getByTestId('retry-load')).toBeInTheDocument();
+  });
+
+  test('paused landing: returning-learner disclosure expands to email, offline code, and learning code recovery', async () => {
+    global.fetch = jest.fn((url) => {
+      if (url.endsWith('/api/self-study/health')) {
+        return jsonResponse({ ok: true, salesEnabled: false, stripeConfigured: true, priceConfigured: true });
+      }
+      if (url.endsWith('/api/self-study/state')) {
+        return jsonResponse(makeVisitorState());
+      }
+      throw new Error('Unexpected fetch: ' + url);
+    });
+
+    renderRoute('/self-study/algebra', { language: 'zh' });
+
+    const disclosure = await screen.findByTestId('returning-access');
+    expect(disclosure).not.toHaveAttribute('open');
+    expect(screen.getByTestId('returning-access-toggle')).toHaveTextContent('已有学习权限？找回记录');
+    expect(screen.getByTestId('free-pilot-link')).toHaveAttribute('href', '/try/algebra/#try-zh');
+
+    fireEvent.click(screen.getByTestId('returning-access-toggle'));
+    expect(disclosure).toHaveAttribute('open');
+    expect(disclosure).toContainElement(screen.getByTestId('email-recovery-details'));
+    expect(disclosure).toContainElement(screen.getByTestId('restore-order'));
+    expect(disclosure).toContainElement(screen.getByTestId('learner-redeem'));
+  });
+
+  test('sales open: checkout email stays optional and explains email-based recovery', async () => {
+    global.fetch = jest.fn((url, opts) => {
+      if (url.endsWith('/api/self-study/health')) {
+        return jsonResponse({ ok: true, salesEnabled: true, stripeConfigured: true, priceConfigured: true });
+      }
+      if (url.endsWith('/api/self-study/state')) {
+        return jsonResponse(makeVisitorState());
+      }
+      if (url.endsWith('/api/self-study/checkout') && opts.method === 'POST') {
+        expect(JSON.parse(opts.body)).toEqual({ serviceIntent: 'self-study' });
+        return jsonResponse({ url: 'https://checkout.stripe.com/c/pay/cs_test_noemail' });
+      }
+      throw new Error('Unexpected fetch: ' + url);
+    });
+
+    renderRoute('/self-study/algebra', { language: 'en' });
+
+    const email = await screen.findByTestId('checkout-email');
+    expect(email).not.toBeRequired();
+    expect(email).toHaveAttribute('aria-describedby', 'ss-checkout-email-help');
+    expect(screen.getByTestId('checkout-email-help')).toHaveTextContent(/recover access on another device/i);
+    // Sales open: recovery tools are shown directly, not behind the paused-state disclosure
+    expect(screen.queryByTestId('returning-access')).not.toBeInTheDocument();
+    expect(screen.getByTestId('email-recovery-details')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByTestId('checkout-submit'));
+    await waitFor(() =>
+      expect(redirectSpy).toHaveBeenCalledWith('https://checkout.stripe.com/c/pay/cs_test_noemail')
+    );
+  });
+
+  test('refunded and expired states link back to free practice in the current UI language', async () => {
+    for (const [status, language, href] of [
+      ['refunded', 'en', '/try/algebra/#try-en'],
+      ['expired', 'en', '/try/algebra/#try-en'],
+      ['refunded', 'zh', '/try/algebra/#try-zh'],
+      ['expired', 'zh', '/try/algebra/#try-zh'],
+    ]) {
+      global.fetch = jest.fn((url) => {
+        if (url.endsWith('/api/self-study/health')) {
+          return jsonResponse({ ok: true, salesEnabled: false, stripeConfigured: true, priceConfigured: true });
+        }
+        if (url.endsWith('/api/self-study/state')) {
+          return jsonResponse(makeVisitorState({ status }));
+        }
+        throw new Error('Unexpected fetch: ' + url);
+      });
+      const r = renderRoute('/self-study/algebra', { language });
+      const section = await screen.findByTestId(status);
+      expect(section.querySelector('a.primary')).toHaveAttribute('href', href);
+      r.unmount();
+    }
   });
 });
