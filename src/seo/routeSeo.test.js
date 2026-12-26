@@ -162,7 +162,7 @@ describe('first HTML response before JavaScript', () => {
     for (const route of [...INDEXABLE_PATHS, null]) {
       const schemas = doc(route).querySelectorAll('script[type="application/ld+json"]');
       const faqRoutes = new Set(['/algebra-word-problems', '/zh/algebra-word-problems', '/algebra-linear-equations-practice', '/zh/algebra-linear-equations-practice', '/algebra-1-placement-check', '/zh/algebra-1-placement-check', '/homeschool-algebra-1-practice', '/zh/homeschool-algebra-1-practice', '/algebra-1-catch-up-plan', '/zh/algebra-1-catch-up-plan', '/transfer-students', '/zh/transfer-students', '/credit-recovery', '/zh/credit-recovery']);
-      expect(schemas).toHaveLength(route === '/' || faqRoutes.has(route) ? 1 : 0);
+      expect(schemas).toHaveLength(route === '/' || route === '/lessons' || faqRoutes.has(route) ? 1 : 0);
       if (faqRoutes.has(route)) {
         expect(schemas[0].getAttribute('data-rh')).toBe('true');
         expect(JSON.parse(schemas[0].textContent)['@type']).toBe('FAQPage');

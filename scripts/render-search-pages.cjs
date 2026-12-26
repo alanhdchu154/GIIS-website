@@ -78,6 +78,79 @@ function faqSchema(page) {
   };
   return '<script data-rh="true" type="application/ld+json">' + JSON.stringify(data).replace(/</g, '\\u003c') + '</script>';
 }
+
+const lessonsManifest = require('../public/data/lessons-manifest.json');
+// Subject labels follow the public course catalog. Courses that are not named
+// there stay under "Other courses" instead of being assigned a subject.
+const LESSON_SUBJECTS = [
+  ['English Language Arts', ['English I', 'English I - Writing', 'English II', 'English II - Literature', 'English III', 'English III - Literature', 'English IV - Advanced Composition', 'English IV - Writing & Communication']],
+  ['Mathematics', ['Algebra I', 'Algebra II', 'Calculus', 'Geometry', 'Pre-Calculus', 'Statistics', 'Trigonometry']],
+  ['Science', ['Biology', 'Biology Advanced', 'Chemistry', 'Environmental Science', 'Physics - Mechanics', 'Physics Fundamentals']],
+  ['Social Studies', ['Economics', 'Economics Seminar', 'Geography', 'Government', 'Sociology', 'U.S. History', 'World History', 'World Politics']],
+  ['Health & Physical Education', ['Athletic Training', 'Fitness Leadership', 'Health & Wellness', 'Health and Nutrition', 'Physical Education', 'Sports Management & Leadership', 'Sports Psychology']],
+  ['Electives — Business & Finance', ['Business Ethics & Critical Thinking', 'Business Law', 'Business Strategy & Writing', 'Business Technology & Digital Literacy', 'Business Writing', 'Corporate Finance', 'Digital Marketing', 'Entrepreneurship Fundamentals', 'Introduction to Business & Economics', 'Leadership Communication', 'Marketing & Communication', 'Personal Finance / Applied Economics']],
+  ['Electives — Psychology & Behavioral Science', ['Abnormal Psychology', 'Behavioral Science', 'Cognitive Psychology', 'Counseling & Mental Health Studies', 'Experimental Psychology', 'Human Development', 'Introduction to Psychology', 'Media Psychology', 'Psychology Foundations', 'Psychology Seminar / Capstone', 'Social Psychology']],
+  ['Electives — Communication & Research', ['Academic Writing', 'Business Media Literacy', 'Business Research Methods', 'College Research & Writing', 'Digital Literacy', 'Digital Media & Society', 'Ethics & Critical Thinking', 'Introduction to Communication', 'Media & Society', 'Public Speaking', 'Research Methods in Social Science']],
+];
+function lessonCourses() {
+  return Object.keys(lessonsManifest.by_course)
+    .filter(name => (lessonsManifest.by_course[name] || []).length)
+    .sort((a, b) => a.localeCompare(b))
+    .map(name => ({
+      name,
+      slug: lessonsManifest.by_course[name][0].course_slug,
+      lessons: [...lessonsManifest.by_course[name]].sort((a, b) => a.module_number - b.module_number),
+    }));
+}
+function lessonsCatalogHtml() {
+  const courses = lessonCourses();
+  const byName = new Map(courses.map(course => [course.name, course]));
+  const placed = new Set();
+  const sections = [];
+  const renderCourse = course => {
+    placed.add(course.name);
+    const items = course.lessons.map(lesson => {
+      const href = lesson.youtube_id
+        ? 'https://www.youtube.com/watch?v=' + lesson.youtube_id
+        : lesson.url;
+      const label = 'Module ' + lesson.module_number + ': ' + lesson.module_title;
+      return '<li>' + (href
+        ? '<a href="' + escape(href) + '" rel="noopener noreferrer">' + escape(label) + '</a>'
+        : escape(label)) + '</li>';
+    }).join('');
+    return '<section id="' + escape(course.slug) + '"><h3>' + escape(course.name) + '</h3><ul>' + items + '</ul></section>';
+  };
+  for (const [subject, names] of LESSON_SUBJECTS) {
+    const group = names.map(name => byName.get(name)).filter(Boolean);
+    if (!group.length) continue;
+    sections.push('<section><h2>' + escape(subject) + '</h2>' + group.map(renderCourse).join('') + '</section>');
+  }
+  const other = courses.filter(course => !placed.has(course.name));
+  if (other.length) {
+    sections.push('<section><h2>Other courses</h2>' + other.map(renderCourse).join('') + '</section>');
+  }
+  const lessonCount = courses.reduce((sum, course) => sum + course.lessons.length, 0);
+  return '<p lang="zh-CN">' + escape(pages['/lessons'].zh) + '</p>' + '<p>This page lists the ' + lessonCount + ' lesson videos in the public lesson library, in ' + courses.length + ' courses. Course names and lesson titles come from the lesson catalog. A listing does not mean every video is final; some videos are still being revised.</p>' +
+    '<p>GIIS is a Florida-registered private online school and does not claim accreditation.</p>' +
+    '<p><a href="/try/algebra/?src=courses#try-en">Free Non-Credit Algebra 1 Practice — no account required</a></p>' +
+    sections.join('');
+}
+function lessonsItemList() {
+  const courses = lessonCourses();
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'GIIS lesson library courses',
+    numberOfItems: courses.length,
+    itemListElement: courses.map((course, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: course.name,
+      url: origin + '/lessons#' + course.slug,
+    })),
+  };
+  return '<script data-rh="true" type="application/ld+json">' + JSON.stringify(data).replace(/</g, '\\u003c') + '</script>';
+}
 function render(template, route) {
   const page = route && pages[route];
   const isHome = route === '/';
@@ -116,12 +189,13 @@ function render(template, route) {
     }
     const faq = faqSchema(page);
     if (faq) head.push(faq);
+    if (route === '/lessons') head.push(lessonsItemList());
     const links = (isHome ? page.links : ['/', ...page.links]).map(link => {
       assert(Object.hasOwn(pages, link), 'Unknown public link ' + link);
       return '<a href="' + escape(link) + '">' + escape(pages[link].title) + '</a>';
     });
     const heading = page.guide ? guides[page.guide][page.lang].heading : page.title;
-    const summary = page.guide ? guideBody(page) :
+    const summary = route === '/lessons' ? lessonsCatalogHtml() : page.guide ? guideBody(page) :
       p(page.description) + '<p lang="zh-CN">' + escape(page.zh) + '</p>';
     body = '<main style="max-width:48rem;margin:auto;padding:2rem 1rem;line-height:1.6;color:#1a2d5a">' +
       '<h1>' + escape(heading) + '</h1>' + summary + '<nav>' + links.join(' · ') + '</nav>' +
