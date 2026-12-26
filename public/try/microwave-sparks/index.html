@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://genesisideas.school/try/microwave-sparks/">
+<meta name="description" content="Free bilingual science misconception check: why does metal spark in a microwave? Three questions show which idea tripped you up and which reasoning step broke. No account needed.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'self'">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Genesis International Innovative School">
+<meta property="og:title" content="Why Does Metal Spark in a Microwave? Free Misconception Check | GIIS">
+<meta property="og:description" content="Three free bilingual questions that show why an answer went wrong, which reasoning step broke, and a misconception map. No account needed.">
+<meta property="og:url" content="https://genesisideas.school/try/microwave-sparks/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Why Does Metal Spark in a Microwave? Free Misconception Check | GIIS">
+<meta name="twitter:description" content="Three free bilingual questions that show why an answer went wrong, which reasoning step broke, and a misconception map.">
+<title>Why Does Metal Spark in a Microwave? Free Misconception Check | GIIS</title>
+
+<style>
+  :root{
+    --navy:#132342; --navy2:#0b1730; --panel:#182a4e; --edge:#2d4470;
+    --gold:#e0b03b; --cyan:#38bdf8; --spark:#fef08a; --text:#f1f5f9; --muted:#94a3b8;
+    --green:#4ade80; --red:#f87171;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans","PingFang TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif;
+    background:radial-gradient(1200px 700px at 50% 0%, #162a50 0%, var(--navy2) 70%);
+    color:var(--text); min-height:100vh; line-height:1.55;
+  }
+  .wrap{max-width:860px;margin:0 auto;padding:18px 16px 48px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  .brand{display:flex;align-items:baseline;gap:10px}
+  .brand b{color:var(--gold);font-size:22px;letter-spacing:.5px}
+  .brand span{color:var(--muted);font-size:14px}
+  .lang{display:inline-flex;border:1px solid var(--edge);border-radius:999px;overflow:hidden}
+  .lang button{background:transparent;color:var(--muted);border:0;padding:8px 16px;font-size:15px;cursor:pointer}
+  .lang button[aria-pressed="true"]{background:var(--gold);color:#1a1a1a;font-weight:700}
+  .card{background:var(--panel);border:1px solid var(--edge);border-radius:20px;padding:22px 20px;margin-top:14px}
+  h1{font-size:clamp(24px,4.5vw,36px);line-height:1.25;margin:6px 0 8px}
+  h2{font-size:clamp(20px,3.6vw,26px);line-height:1.35;margin:4px 0 14px}
+  .sub{color:var(--gold);font-size:clamp(16px,3vw,20px);margin:0 0 8px}
+  p{margin:8px 0}
+  .muted{color:var(--muted)}
+  .progress{display:flex;gap:8px;margin:10px 0 2px}
+  .progress i{flex:1;height:6px;border-radius:3px;background:#2a3f6b}
+  .progress i.done{background:var(--gold)}
+  .qmeta{color:var(--muted);font-size:14px;letter-spacing:.3px}
+  .opts{display:grid;gap:10px;margin-top:8px}
+  button.opt{
+    text-align:left;background:#12244a;color:var(--text);border:2px solid var(--edge);border-radius:14px;
+    padding:14px 16px;font-size:clamp(16px,2.6vw,18px);cursor:pointer;display:flex;gap:12px;align-items:flex-start;
+    transition:border-color .15s, background .15s;
+  }
+  button.opt:hover:not(:disabled),button.opt:focus-visible{border-color:var(--cyan);outline:none}
+  button.opt:disabled{cursor:default}
+  .key{flex:0 0 30px;height:30px;border-radius:50%;border:2px solid var(--edge);display:inline-flex;align-items:center;justify-content:center;font-weight:700;color:var(--muted);font-size:15px}
+  button.opt.correct{border-color:var(--green);background:#12301f}
+  button.opt.correct .key{border-color:var(--green);color:var(--green)}
+  button.opt.wrong{border-color:var(--red);background:#3a1a22}
+  button.opt.wrong .key{border-color:var(--red);color:var(--red)}
+  button.opt.reveal{border-color:var(--green)}
+  .feedback{margin-top:16px;border-radius:14px;padding:14px 16px;border:1px solid var(--edge);background:#10203f}
+  .feedback.ok{border-color:var(--green)}
+  .feedback.bad{border-color:var(--red)}
+  .feedback h3{margin:0 0 6px;font-size:18px}
+  .feedback.ok h3{color:var(--green)}
+  .feedback.bad h3{color:var(--red)}
+  .tag{display:inline-block;font-size:12px;color:var(--muted);border:1px solid var(--edge);border-radius:6px;padding:1px 7px;margin-left:6px;font-family:ui-monospace,Menlo,monospace}
+  .steps{list-style:none;padding:0;margin:14px 0 4px;display:grid;gap:8px}
+  .steps li{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:#0f1e3b;border:1px solid #22375f}
+  .steps li .mark{flex:0 0 28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:800}
+  .steps li.ok .mark{background:rgba(74,222,128,.18);color:var(--green)}
+  .steps li.break{border-color:var(--red);background:#2c1722}
+  .steps li.break .mark{background:rgba(248,113,113,.2);color:var(--red)}
+  .steps li small{display:block;color:var(--muted)}
+  .steps li.break small{color:#fecaca}
+  .reflect{margin-top:14px}
+  .reflect .lbl{color:var(--muted);font-size:15px}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .pills button{background:transparent;border:1.5px solid var(--edge);color:var(--text);border-radius:999px;padding:8px 14px;font-size:15px;cursor:pointer}
+  .pills button[aria-pressed="true"]{border-color:var(--gold);background:rgba(224,176,59,.16);color:var(--gold)}
+  .actions{display:flex;justify-content:flex-end;margin-top:18px}
+  .btn{background:var(--gold);color:#1a1a1a;border:0;border-radius:999px;padding:12px 26px;font-size:17px;font-weight:700;cursor:pointer}
+  .btn.secondary{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+  .btn:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+  .map-item{border:1px solid var(--edge);border-radius:14px;padding:14px 16px;margin-top:12px;background:#10203f}
+  .map-item h3{margin:0 0 6px;font-size:18px}
+  .good h3{color:var(--green)}
+  .miss h3{color:var(--gold)}
+  .takeaway{margin-top:16px;border-left:4px solid var(--gold);padding:10px 14px;background:rgba(224,176,59,.08);border-radius:8px;font-size:18px}
+  .safety{margin-top:18px;color:var(--muted);font-size:14px}
+  footer{margin-top:26px;color:var(--muted);font-size:13px;text-align:center}
+  .next{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin-top:22px}
+  .next a{color:var(--cyan);font-size:15px;text-underline-offset:3px}
+  .next a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  [hidden]{display:none !important}
+  @media (max-width:480px){ .card{padding:18px 14px} .actions{justify-content:stretch} .btn{width:100%} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><b>GIIS</b><span id="brandSub"></span></div>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="langEN" aria-pressed="true">EN</button>
+      <button type="button" id="langZH" aria-pressed="false">中文</button>
+    </div>
+  </header>
+
+  <!-- Intro -->
+  <section class="card" id="intro">
+    <p class="qmeta" id="introKicker"></p>
+    <h1 id="introTitle"></h1>
+    <p class="sub" id="introAlt"></p>
+    <p id="introBody"></p>
+    <div class="actions"><button type="button" class="btn" id="startBtn"></button></div>
+  </section>
+
+  <!-- Question -->
+  <section class="card" id="quiz" hidden>
+    <div class="progress" id="progress" aria-hidden="true"><i></i><i></i><i></i></div>
+    <p class="qmeta" id="qmeta"></p>
+    <h2 id="qtext"></h2>
+    <div class="opts" id="opts" role="group"></div>
+
+    <div class="feedback" id="feedback" hidden aria-live="polite">
+      <h3 id="fbTitle"></h3>
+      <p id="fbText"></p>
+      <p class="muted" id="stepsTitle" style="margin-top:12px"></p>
+      <ol class="steps" id="steps"></ol>
+      <div class="reflect" id="reflect" hidden>
+        <div class="lbl" id="reflectLbl"></div>
+        <div class="pills" id="pills"></div>
+      </div>
+      <div class="actions"><button type="button" class="btn" id="nextBtn"></button></div>
+    </div>
+  </section>
+
+  <!-- Map -->
+  <section class="card" id="map" hidden>
+    <p class="qmeta" id="mapKicker"></p>
+    <h2 id="mapTitle"></h2>
+    <p id="scoreLine" class="sub"></p>
+    <div id="mapBody"></div>
+    <div class="takeaway" id="takeaway"></div>
+    <p class="safety" id="safety"></p>
+    <div class="actions"><button type="button" class="btn secondary" id="retryBtn"></button></div>
+  </section>
+
+  <nav class="next" id="nextLinks" aria-label="More free practice">
+    <a id="linkAlgebra" href="https://genesisideas.school/try/algebra/?src=microwave"></a>
+    <a id="linkLessons" href="https://genesisideas.school/lessons"></a>
+  </nav>
+
+  <footer id="foot"></footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  // Zero-PII anonymous funnel counter. Sends only { event, lang, source }.
+  // The backend accepts a fixed source allowlist, so unknown ?src= values
+  // (for example yt-shorts) are recorded as "other".
+  var ALLOWED_SOURCES = ["direct","transfer-en","transfer-zh","guide-en","guide-zh","home","courses","other"];
+  var funnelSource = (function(){
+    try {
+      var raw = new URLSearchParams(location.search || "").get("src");
+      if (!raw) return "direct";
+      return ALLOWED_SOURCES.indexOf(raw) >= 0 ? raw : "other";
+    } catch (e) { return "direct"; }
+  })();
+  var sentOnce = {};
+  function track(event){
+    if (sentOnce[event]) return;
+    sentOnce[event] = true;
+    try {
+      var body = JSON.stringify({ event: event, lang: lang === "zh" ? "zh" : "en", source: funnelSource });
+      if (typeof navigator !== "undefined" && typeof navigator.sendBeacon === "function" && typeof Blob === "function") {
+        if (navigator.sendBeacon("/api/public/self-study-funnel", new Blob([body], { type: "application/json" }))) return;
+      }
+      if (typeof fetch === "function") {
+        fetch("/api/public/self-study-funnel", { method: "POST", headers: { "Content-Type": "application/json" }, body: body, keepalive: true }).catch(function(){});
+      }
+    } catch (e) {}
+  }
+  var STEP_NAMES = {
+    en: ["Observe the phenomenon", "Trace free electrons & shape", "Predict the spark"],
+    zh: ["觀察現象", "追蹤自由電子與形狀", "預測會不會冒火花"]
+  };
+
+  var UI = {
+    en: {
+      brandSub: "Phenomenon Lab · Misconception Check",
+      kicker: "After the 60-second explainer",
+      title: "Why does metal spark in a microwave?",
+      alt: "為什麼金屬放微波爐會起火花？",
+      body: "3 quick questions. Every wrong answer tells you which idea tripped you up, and which reasoning step broke. Your answers stay on this device.",
+      start: "Start the check",
+      qmeta: function(i){ return "Question " + i + " of 3"; },
+      correct: "Correct!",
+      wrong: "Not quite. Here is the idea behind that choice:",
+      answerWas: "The answer: ",
+      stepsTitle: "Your reasoning chain",
+      stepOk: "This step held.",
+      breakHere: "Break point: ",
+      reflectLbl: "Optional, 5 seconds: what happened on that one?",
+      reflect: { intuition: "Intuition mix-up", misread: "Misread the question", guessed: "Guessed" },
+      next: "Next question",
+      seeMap: "See my misconception map",
+      mapKicker: "Your results",
+      mapTitle: "Misconception Map",
+      score: function(n){ return n + " of 3 correct"; },
+      gotRight: "What you got right",
+      rightAll: "You traced the free electrons and the shape correctly on all 3 questions, including the transfer question.",
+      rightSome: function(list){ return "You reasoned correctly on " + list + "."; },
+      rightNone: "You stayed curious and finished all 3 questions. That is the starting point.",
+      grouped: "Misconceptions that showed up",
+      noneMissed: "No misconceptions showed up this time.",
+      slips: "Slips, not concept gaps",
+      slipText: function(list){ return "You marked " + list + " as a misread or a guess, so it is kept separate from the concept diagnosis."; },
+      reflectionNote: "Your reflection: ",
+      takeawayLabel: "Takeaway: ",
+      takeaway: "Sparks are not metal melting. They happen when sharp points crowd free electrons until the electric field breaks down the air.",
+      safety: "Safety note: this is a thought experiment. Never put metal in a microwave to test it.",
+      retry: "Try again",
+      foot: "GIIS · genesisideas.school · Anonymous visit counts only. No personal data or answers are collected.",
+      linkAlgebra: "Try the free Algebra 1 misconception check →",
+      linkLessons: "Browse the free lesson library →",
+      nextLabel: "More free practice",
+      qLabel: function(i){ return "Q" + i; }
+    },
+    zh: {
+      brandSub: "現象實驗室 · 錯因診斷小測驗",
+      kicker: "看完 60 秒解說之後",
+      title: "為什麼金屬放微波爐會起火花？",
+      alt: "Why does metal spark in a microwave?",
+      body: "3 道快問快答。每個錯誤選項都會告訴你是哪個觀念卡住了、推理斷在哪一步。你的答案只留在這台裝置上。",
+      start: "開始測驗",
+      qmeta: function(i){ return "第 " + i + " 題，共 3 題"; },
+      correct: "答對了！",
+      wrong: "還差一點。這個選項背後的想法是：",
+      answerWas: "正確答案：",
+      stepsTitle: "你的推理鏈",
+      stepOk: "這一步沒問題。",
+      breakHere: "斷點：",
+      reflectLbl: "可選，5 秒：剛剛是怎麼回事？",
+      reflect: { intuition: "觀念混淆", misread: "讀錯題意", guessed: "用猜的" },
+      next: "下一題",
+      seeMap: "看我的錯因地圖",
+      mapKicker: "你的結果",
+      mapTitle: "錯因地圖",
+      score: function(n){ return "3 題答對 " + n + " 題"; },
+      gotRight: "你做對的部分",
+      rightAll: "3 題你都正確追蹤了自由電子與形狀的關係，包括最後的遷移題。",
+      rightSome: function(list){ return "你在" + list + "推理正確。"; },
+      rightNone: "你保持好奇並完成了全部 3 題，這就是很好的起點。",
+      grouped: "出現的迷思概念",
+      noneMissed: "這次沒有出現迷思概念。",
+      slips: "失誤，不是觀念缺口",
+      slipText: function(list){ return "你把" + list + "標成讀錯題或用猜的，所以和觀念診斷分開計算。"; },
+      reflectionNote: "你的自評：",
+      takeawayLabel: "一句重點：",
+      takeaway: "火花不是金屬熔化，而是尖端讓自由電子聚集，直到電場把空氣擊穿。",
+      safety: "安全提醒：這是思考實驗，請勿真的把金屬放進微波爐測試。",
+      retry: "再試一次",
+      foot: "GIIS · genesisideas.school · 只做匿名瀏覽計數，不收集個人資料或答案。",
+      linkAlgebra: "試試免費的代數 I 錯因診斷 →",
+      linkLessons: "瀏覽免費課程庫 →",
+      nextLabel: "更多免費練習",
+      qLabel: function(i){ return "第 " + i + " 題"; }
+    }
+  };
+
+  var Q = [
+    {
+      q: { en: "Why do sparks jump from a metal fork inside a microwave?",
+           zh: "為什麼微波爐裡的金屬叉子會冒出火花？" },
+      options: [
+        { correct: true,
+          t: { en: "The oscillating electric field pushes free electrons to crowd at the sharp tips, and the strong field there ionizes the air.",
+               zh: "來回振盪的電場推動自由電子，使它們聚集在尖銳的尖端；那裡的強電場把空氣電離。" },
+          ok: { en: "Right. Shape matters: sharp tips concentrate charge, the local electric field becomes huge, and the air breaks down into a spark.",
+                zh: "沒錯。形狀是關鍵：尖端讓電荷聚集，局部電場變得非常強，空氣被擊穿就形成火花。" } },
+        { id: "phys_metal_melts_from_heat", brk: 1,
+          t: { en: "The metal gets so hot that it melts, and the melting metal throws off sparks.",
+               zh: "金屬變得太燙而熔化，熔化的金屬噴出火花。" },
+          why: { en: "This treats the spark as melting, but a spark is an electric arc through ionized air, and the metal is not melting.",
+                 zh: "這是把火花當成熔化，但火花其實是空氣被電離後產生的電弧，金屬並沒有熔化。" },
+          brkText: { en: "You saw the spark, but traced it to heat and melting instead of electrons and the electric field.",
+                     zh: "你看到了火花，但把它歸因於熱和熔化，而不是電子與電場。" } },
+        { id: "phys_microwaves_are_hot_air", brk: 0,
+          t: { en: "Microwaves are a kind of hot air, and hot air makes metal spark.",
+               zh: "微波是一種熱空氣，熱空氣讓金屬冒火花。" },
+          why: { en: "Microwaves are not hot air: they are electromagnetic waves whose electric field flips direction billions of times per second.",
+                 zh: "微波不是熱空氣：它是電磁波，其電場每秒來回翻轉數十億次。" },
+          brkText: { en: "The phenomenon was misread at the start: what a microwave sends out is an oscillating electric field, not heat.",
+                     zh: "一開始就把現象理解錯了：微波爐發出的是振盪電場，不是熱。" } },
+        { id: "phys_food_burns_metal", brk: 1,
+          t: { en: "The food burns, and the burning food scorches the metal until it sparks.",
+               zh: "食物燒焦了，燒焦的食物把金屬燒到冒火花。" },
+          why: { en: "The food is not the cause: sparks can jump from a fork even with no food touching it, because the field acts on the metal's own free electrons.",
+                 zh: "食物不是原因：即使沒有食物碰到叉子，叉子也可能冒火花，因為電場作用的是金屬本身的自由電子。" },
+          brkText: { en: "Instead of tracing the metal's free electrons, the cause was placed in the food.",
+                     zh: "沒有去追蹤金屬裡的自由電子，而是把原因放到了食物上。" } }
+      ]
+    },
+    {
+      q: { en: "Wait — the inside walls of a microwave are ALSO metal! Why don't they spark?",
+           zh: "等等，微波爐的內壁也是金屬！為什麼它們不會冒火花？" },
+      options: [
+        { correct: true,
+          t: { en: "The walls are smooth and flat, so free electrons spread out evenly and charge does not build up at sharp tips.",
+               zh: "內壁平滑又平坦，自由電子會均勻散開，不會在尖端累積電荷。" },
+          ok: { en: "Right. Same metal, different shape: without sharp points, the electric field at the surface stays gentle.",
+                zh: "沒錯。同樣是金屬，形狀不同：沒有尖端，表面的電場就不會變得很強。" } },
+        { id: "phys_all_metal_always_sparks", brk: 2,
+          t: { en: "All metal always sparks; the walls do spark, you just can't see it.",
+               zh: "所有金屬都會冒火花；內壁其實也有，只是你看不到。" },
+          why: { en: "Not all metal sparks: smooth metal usually does not, which is exactly why the metal walls are safe.",
+                 zh: "不是所有金屬都會冒火花：平滑的金屬通常不會，這正是金屬內壁安全的原因。" },
+          brkText: { en: "The observation is that the walls do not spark, so the prediction \"all metal sparks\" does not fit.",
+                     zh: "觀察到的現象是內壁不會冒火花，所以「所有金屬都會冒火花」的預測並不符合。" } },
+        { id: "phys_walls_are_plastic", brk: 0,
+          t: { en: "The walls only look like metal; they are really plastic.",
+               zh: "內壁只是看起來像金屬，其實是塑膠。" },
+          why: { en: "The cavity walls really are metal; they reflect microwaves back into the food. They don't spark because they are smooth.",
+                 zh: "爐腔內壁確實是金屬，會把微波反射回食物。它們不冒火花是因為表面平滑。" },
+          brkText: { en: "The observation was misread: the walls are metal, so the real question is why metal walls behave differently from a fork.",
+                     zh: "觀察被誤讀了：內壁是金屬，真正的問題是為什麼金屬內壁和叉子的表現不同。" } },
+        { id: "phys_waves_only_hit_center", brk: 1,
+          t: { en: "Microwaves only hit the center of the oven and never reach the walls.",
+               zh: "微波只打到爐子中央，從來不會到達內壁。" },
+          why: { en: "Microwaves do reach the walls and bounce off them; the walls stay calm because their smooth shape lets electrons spread out.",
+                 zh: "微波確實會到達內壁並被反射；內壁沒事是因為平滑的形狀讓電子均勻散開。" },
+          brkText: { en: "The electrons and shape were not traced: the difference is the smooth surface, not where the waves go.",
+                     zh: "沒有追蹤電子與形狀：差別在於平滑的表面，而不是微波傳到哪裡。" } }
+      ]
+    },
+    {
+      q: { en: "Which object is MUCH more likely to spark: a crumpled strip of thin aluminum foil, or a heavy, smooth, rounded stainless-steel spoon?",
+           zh: "哪一個更可能冒火花：一條揉皺的薄鋁箔，還是一支厚重、平滑、圓潤的不鏽鋼湯匙？" },
+      options: [
+        { correct: true,
+          t: { en: "The crumpled foil, because its thin sharp edges and points concentrate electric charge.",
+               zh: "揉皺的鋁箔，因為它薄而尖銳的邊緣和尖角會讓電荷聚集。" },
+          ok: { en: "Right. You transferred the idea: sharp edges and points, not weight, decide where charge crowds.",
+                zh: "沒錯。你成功遷移了觀念：決定電荷聚集在哪裡的是尖銳的邊緣和尖角，而不是重量。" } },
+        { id: "phys_heavier_metal_sparks_more", brk: 1,
+          t: { en: "The heavy spoon, because heavier metal sparks more.",
+               zh: "厚重的湯匙，因為越重的金屬越容易冒火花。" },
+          why: { en: "Weight is not the driver: a heavy, smooth, rounded spoon lets electrons spread out, while light crumpled foil has sharp points.",
+                 zh: "重量不是關鍵：厚重、平滑、圓潤的湯匙讓電子均勻散開，而輕的揉皺鋁箔卻有尖角。" },
+          brkText: { en: "Electrons and shape were traced by weight instead of by sharp edges.",
+                     zh: "追蹤電子與形狀時，用重量來判斷，而不是看有沒有尖銳邊緣。" } },
+        { id: "phys_foil_is_flammable_paper", brk: 1,
+          t: { en: "The foil, because aluminum foil is flammable like paper.",
+               zh: "鋁箔，因為鋁箔像紙一樣容易燃燒。" },
+          why: { en: "Right object, wrong reason: foil sparks because its crumpled edges are sharp and concentrate charge, not because it burns like paper.",
+                 zh: "選對了東西，但理由錯了：鋁箔冒火花是因為揉皺的邊緣很尖銳、會聚集電荷，不是因為它像紙一樣會燃燒。" },
+          brkText: { en: "You picked the foil but explained it with burning instead of charge crowding at sharp edges.",
+                     zh: "你選了鋁箔，但用燃燒來解釋，而不是尖銳邊緣上的電荷聚集。" } },
+        { id: "phys_shape_does_not_matter", brk: 2,
+          t: { en: "Either one equally, because the shape of a metal object does not matter.",
+               zh: "兩個一樣，因為金屬物品的形狀不重要。" },
+          why: { en: "Shape matters a lot: sharp points concentrate charge and strengthen the field, while smooth rounded shapes spread it out.",
+                 zh: "形狀非常重要：尖端會聚集電荷、增強電場，而平滑圓潤的形狀會讓電荷散開。" },
+          brkText: { en: "The prediction ignored shape, but shape is what separates a sparking fork from a calm spoon.",
+                     zh: "預測時忽略了形狀，但正是形狀讓會冒火花的叉子和平靜的湯匙不同。" } }
+      ]
+    }
+  ];
+
+  var MIS = {};
+  Q.forEach(function(q, qi){ q.options.forEach(function(o){ if(o.id){ MIS[o.id] = { qi: qi, o: o }; } }); });
+
+  var lang = "en";
+  var idx = 0;
+  var answers = []; // {qi, correct, id, reflection}
+  var order = [];
+
+  function $(id){ return document.getElementById(id); }
+  function shuffle(a){ a = a.slice(); for (var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+
+  function renderIntro(){
+    var u = UI[lang];
+    $("brandSub").textContent = u.brandSub;
+    $("introKicker").textContent = u.kicker;
+    $("introTitle").textContent = u.title;
+    $("introAlt").textContent = u.alt;
+    $("introBody").textContent = u.body;
+    $("startBtn").textContent = u.start;
+    $("foot").textContent = u.foot;
+    $("linkAlgebra").textContent = u.linkAlgebra;
+    $("linkLessons").textContent = u.linkLessons;
+    $("nextLinks").setAttribute("aria-label", u.nextLabel);
+    document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
+    $("langEN").setAttribute("aria-pressed", lang === "en");
+    $("langZH").setAttribute("aria-pressed", lang === "zh");
+  }
+
+  function renderQuestion(){
+    var u = UI[lang];
+    var q = Q[idx];
+    $("qmeta").textContent = u.qmeta(idx+1);
+    $("qtext").textContent = q.q[lang];
+    var bars = $("progress").children;
+    for (var b=0;b<bars.length;b++){ bars[b].className = b <= idx ? "done" : ""; }
+    var box = $("opts");
+    box.innerHTML = "";
+    var answered = answers[idx];
+    order[idx].forEach(function(oi, k){
+      var o = q.options[oi];
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "opt";
+      btn.setAttribute("data-oi", oi);
+      var key = document.createElement("span");
+      key.className = "key";
+      key.textContent = String.fromCharCode(65+k);
+      var txt = document.createElement("span");
+      txt.textContent = o.t[lang];
+      btn.appendChild(key); btn.appendChild(txt);
+      btn.addEventListener("click", function(){ choose(oi); });
+      box.appendChild(btn);
+    });
+    $("feedback").hidden = true;
+    if (answered) { showFeedback(answered.oi, true); }
+  }
+
+  function choose(oi){
+    if (answers[idx]) return;
+    answers[idx] = { qi: idx, oi: oi, correct: !!Q[idx].options[oi].correct, id: Q[idx].options[oi].id || null, reflection: null };
+    showFeedback(oi, false);
+  }
+
+  function showFeedback(oi, restore){
+    var u = UI[lang];
+    var q = Q[idx];
+    var o = q.options[oi];
+    var btns = $("opts").querySelectorAll("button.opt");
+    btns.forEach(function(btn){
+      btn.disabled = true;
+      var bo = q.options[+btn.getAttribute("data-oi")];
+      if (+btn.getAttribute("data-oi") === oi) btn.classList.add(o.correct ? "correct" : "wrong");
+      else if (!o.correct && bo.correct) btn.classList.add("reveal");
+    });
+    var fb = $("feedback");
+    fb.hidden = false;
+    fb.className = "feedback " + (o.correct ? "ok" : "bad");
+    var correctOpt = q.options.filter(function(x){ return x.correct; })[0];
+    if (o.correct){
+      $("fbTitle").textContent = u.correct;
+      $("fbText").textContent = o.ok[lang];
+    } else {
+      $("fbTitle").textContent = u.wrong;
+      $("fbText").textContent = o.why[lang] + " " + u.answerWas + correctOpt.t[lang];
+      var tag = document.createElement("span");
+      tag.className = "tag";
+      tag.textContent = o.id;
+      $("fbTitle").appendChild(tag);
+    }
+    // Layer 2: steps
+    $("stepsTitle").textContent = u.stepsTitle;
+    var ol = $("steps");
+    ol.innerHTML = "";
+    for (var s=0;s<3;s++){
+      var li = document.createElement("li");
+      var broken = !o.correct && s === o.brk;
+      var after = !o.correct && s > o.brk;
+      li.className = broken ? "break" : (after ? "" : "ok");
+      var m = document.createElement("span");
+      m.className = "mark";
+      m.textContent = broken ? "\u2715" : (after ? "\u2013" : "\u2713");
+      if (after) m.style.color = "#64748b";
+      var body = document.createElement("span");
+      body.textContent = (s+1) + ". " + STEP_NAMES[lang][s];
+      var sm = document.createElement("small");
+      if (broken) sm.textContent = u.breakHere + o.brkText[lang];
+      else if (!after) sm.textContent = u.stepOk;
+      body.appendChild(sm);
+      li.appendChild(m); li.appendChild(body);
+      ol.appendChild(li);
+    }
+    // Layer 3: reflection only when wrong
+    var rf = $("reflect");
+    rf.hidden = o.correct;
+    if (!o.correct){
+      $("reflectLbl").textContent = u.reflectLbl;
+      var pills = $("pills");
+      pills.innerHTML = "";
+      ["intuition","misread","guessed"].forEach(function(r){
+        var pb = document.createElement("button");
+        pb.type = "button";
+        pb.textContent = u.reflect[r];
+        pb.setAttribute("aria-pressed", answers[idx].reflection === r ? "true" : "false");
+        pb.addEventListener("click", function(){
+          answers[idx].reflection = answers[idx].reflection === r ? null : r;
+          renderPills();
+        });
+        pills.appendChild(pb);
+      });
+    }
+    $("nextBtn").textContent = idx < 2 ? u.next : u.seeMap;
+    if (!restore) fb.scrollIntoView({behavior:"smooth", block:"nearest"});
+  }
+
+  function renderPills(){
+    var u = UI[lang];
+    var pills = $("pills").querySelectorAll("button");
+    var keys = ["intuition","misread","guessed"];
+    pills.forEach(function(pb, i){
+      pb.textContent = u.reflect[keys[i]];
+      pb.setAttribute("aria-pressed", answers[idx] && answers[idx].reflection === keys[i] ? "true" : "false");
+    });
+  }
+
+  function joinList(items){
+    if (lang === "zh") return items.join("、");
+    if (items.length <= 1) return items.join("");
+    return items.slice(0,-1).join(", ") + " and " + items[items.length-1];
+  }
+
+  function renderMap(){
+    var u = UI[lang];
+    $("mapKicker").textContent = u.mapKicker;
+    $("mapTitle").textContent = u.mapTitle;
+    var right = answers.filter(function(a){ return a && a.correct; });
+    $("scoreLine").textContent = u.score(right.length);
+    var body = $("mapBody");
+    body.innerHTML = "";
+
+    // Lead with what the learner got right
+    var good = document.createElement("div");
+    good.className = "map-item good";
+    var gh = document.createElement("h3"); gh.textContent = "\u2713 " + u.gotRight; good.appendChild(gh);
+    var gp = document.createElement("p");
+    if (right.length === 3) gp.textContent = u.rightAll;
+    else if (right.length === 0) gp.textContent = u.rightNone;
+    else gp.textContent = u.rightSome(joinList(right.map(function(a){ return u.qLabel(a.qi+1); })));
+    good.appendChild(gp);
+    body.appendChild(good);
+
+    var wrong = answers.filter(function(a){ return a && !a.correct; });
+    var slips = wrong.filter(function(a){ return a.reflection === "misread" || a.reflection === "guessed"; });
+    var concept = wrong.filter(function(a){ return !(a.reflection === "misread" || a.reflection === "guessed"); });
+
+    var miss = document.createElement("div");
+    miss.className = "map-item miss";
+    var mh = document.createElement("h3"); mh.textContent = u.grouped; miss.appendChild(mh);
+    if (!concept.length){
+      var np = document.createElement("p"); np.textContent = u.noneMissed; miss.appendChild(np);
+    } else {
+      // group by break step (same reasoning failure) 
+      var groups = {};
+      concept.forEach(function(a){
+        var o = Q[a.qi].options[a.oi];
+        var k = o.brk;
+        (groups[k] = groups[k] || []).push(a);
+      });
+      Object.keys(groups).sort().forEach(function(k){
+        var g = groups[k];
+        var t = document.createElement("p");
+        var strong = document.createElement("strong");
+        strong.textContent = joinList(g.map(function(a){ return u.qLabel(a.qi+1); })) + " · " + STEP_NAMES[lang][+k];
+        t.appendChild(strong);
+        miss.appendChild(t);
+        g.forEach(function(a){
+          var o = Q[a.qi].options[a.oi];
+          var p = document.createElement("p");
+          p.textContent = o.why[lang];
+          var tag = document.createElement("span"); tag.className = "tag"; tag.textContent = o.id;
+          p.appendChild(tag);
+          if (a.reflection){
+            var r = document.createElement("span"); r.className = "muted";
+            r.textContent = "  " + u.reflectionNote + u.reflect[a.reflection];
+            p.appendChild(r);
+          }
+          miss.appendChild(p);
+        });
+      });
+    }
+    body.appendChild(miss);
+
+    if (slips.length){
+      var sl = document.createElement("div");
+      sl.className = "map-item";
+      var sh = document.createElement("h3"); sh.textContent = u.slips; sl.appendChild(sh);
+      var sp = document.createElement("p");
+      sp.textContent = u.slipText(joinList(slips.map(function(a){ return u.qLabel(a.qi+1); })));
+      sl.appendChild(sp);
+      slips.forEach(function(a){
+        var o = Q[a.qi].options[a.oi];
+        var p = document.createElement("p");
+        p.className = "muted";
+        p.textContent = u.qLabel(a.qi+1) + ": " + o.why[lang] + " (" + u.reflect[a.reflection] + ")";
+        sl.appendChild(p);
+      });
+      body.appendChild(sl);
+    }
+
+    $("takeaway").textContent = u.takeawayLabel + u.takeaway;
+    $("safety").textContent = u.safety;
+    $("retryBtn").textContent = u.retry;
+  }
+
+  function show(which){
+    $("intro").hidden = which !== "intro";
+    $("quiz").hidden = which !== "quiz";
+    $("map").hidden = which !== "map";
+  }
+
+  function start(){
+    track("diagnostic_start");
+    idx = 0; answers = [];
+    order = Q.map(function(q){ return shuffle(q.options.map(function(_, i){ return i; })); });
+    show("quiz");
+    renderQuestion();
+  }
+
+  $("startBtn").addEventListener("click", start);
+  $("retryBtn").addEventListener("click", start);
+  $("nextBtn").addEventListener("click", function(){
+    if (idx < 2){ idx++; renderQuestion(); window.scrollTo({top:0, behavior:"smooth"}); }
+    else { show("map"); renderMap(); track("diagnostic_complete"); track("report_view"); window.scrollTo({top:0, behavior:"smooth"}); }
+  });
+  function setLang(l){
+    lang = l;
+    renderIntro();
+    if (!$("quiz").hidden) renderQuestion();
+    if (!$("map").hidden) renderMap();
+  }
+  $("langEN").addEventListener("click", function(){ setLang("en"); });
+  $("langZH").addEventListener("click", function(){ setLang("zh"); });
+  renderIntro();
+  track("page_view");
+})();
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Why does metal spark in a microwave? Free misconception check","description":"Free bilingual science misconception check. Three questions explain why a wrong answer happened, show which reasoning step broke, and build a misconception map. No account is required.","url":"https://genesisideas.school/try/microwave-sparks/","isAccessibleForFree":true,"educationalLevel":"Middle School","inLanguage":["zh-Hant","en"],"learningResourceType":"Quiz","provider":{"@type":"EducationalOrganization","name":"Genesis International Innovative School","url":"https://genesisideas.school/"}}</script>
+</body>
+</html>

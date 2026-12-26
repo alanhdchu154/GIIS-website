@@ -217,7 +217,7 @@ function build(dir) {
   assert.match(template, /<div id="root"><\/div>/);
   assert.match(template, /<title>[^<]*<\/title>/);
   assert.doesNotMatch(template, /rel="canonical"|name="robots"|name="description"|property="og:/i);
-  const staticSitemapRoutes = ['/try/algebra/'];
+  const staticSitemapRoutes = ['/try/algebra/', '/try/microwave-sparks/'];
   const sitemap = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
   assert.deepEqual(sitemap.sort(), [...Object.keys(pages), ...staticSitemapRoutes].map(route => origin + route).sort());
   const rules = read('_redirects').split(/\r?\n/).map(line => line.trim().split(/\s+/));
