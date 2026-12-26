@@ -52,8 +52,31 @@ main:focus{outline:none}.sheet{max-width:760px;margin:32px auto}.paper{backgroun
 .evidence.top{color:var(--muted);font-size:14px}.yes{color:#12604a;font-weight:700}.no{color:#854a0b}
 summary{cursor:pointer;color:var(--blue);font-weight:650;padding:12px 0}details+details{border-top:1px solid var(--line)}
 ul,ol{padding-left:1.32em}li{margin:7px 0}.notice{margin:15px 0 0;color:var(--muted)}
-@media(max-width:760px){header,main,footer{width:calc(100% - 32px)}header{padding:14px 0}.brand{font-size:17px}.brand strong{font-size:21px}.hero,.split{grid-template-columns:1fr;gap:24px;margin:26px 0}.hero p{font-size:16px}.parts{grid-template-columns:1fr;gap:10px}.part p{margin-bottom:4px}.ticket p{font-size:19px}.ticket .receipt{padding:14px 17px}footer{display:block;margin-top:22px}footer span{display:block!important;text-align:left!important;max-width:none!important}.sheet{margin:20px 0}.passage{padding:11px 14px}.actions{align-items:stretch}.actions button{flex-grow:1}.evidence{font-size:14px;grid-template-columns:1fr .9fr .9fr}.row{flex-wrap:wrap;gap:4px}.option{padding:12px}.paper{padding:17px}.kicker{font-size:12px}.note{padding:13px}}
-@media print{body{background:white;font-size:11pt}header,main,footer{width:100%}button,.actions,.noprint,details:not([open]){display:none!important}header,footer{padding:8px 0}h1{font-size:22pt}h2{font-size:16pt}.paper{padding:12px 0;border:0}.sheet{margin:12px 0}.note,.evidence,li{break-inside:avoid}.note{padding:8px}.ticket{box-shadow:none}footer{margin-top:10px}}
+.step-chain{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 10px}
+.step-pill{padding:9px 11px;border-radius:6px;border:1px solid var(--line);background:#f4f6fa;font-size:13.5px;line-height:1.35;color:var(--muted)}
+.step-pill b{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px}
+.step-pill.intact{background:#e7f5ef;border-color:#93cbb8;color:#125440}
+.step-pill.broken{background:#fff1de;border-color:#d89a45;color:#7a3e07}
+.step-caption{font-size:14px;color:var(--ink);margin:0 0 12px}
+.reflect-box{margin:16px 0 4px;padding:13px 15px;border:1px dashed #b9c7df;border-radius:8px;background:#f8faff}
+.reflect-box p{font-size:14px;color:var(--muted);margin:0 0 9px}
+.reflect-pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{font-size:13.5px;padding:7px 12px;min-height:36px;border-radius:999px;font-weight:600}
+.pill[aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue)}
+.map-card h2{margin-bottom:8px}
+.strengths-box{padding:14px 18px;background:#e7f5ef;border-left:4px solid var(--green);border-radius:4px;margin:14px 0}
+.strengths-box h3{color:#125440;margin:0 0 6px;font-size:16px}
+.cluster-card{border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:12px 0;background:#fcfdff}
+.cluster-card.primary-fix{border-color:#d89a45;background:#fffaf0}
+.cluster-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.cluster-head h3{margin:0;font-size:16.5px}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:#edf2fa;color:var(--blue)}
+.badge.warn{background:#ffe8c2;color:#7a3e07}
+.badge.slip{background:#eceff5;color:#4a5568}
+.micro-check{font-size:14px;color:var(--muted);margin:8px 0 0;padding-top:8px;border-top:1px solid var(--line)}
+.slip-note{padding:12px 16px;background:#f3f5f9;border-left:4px solid #7d8aa3;border-radius:4px;margin:12px 0;font-size:14.5px}
+@media(max-width:760px){header,main,footer{width:calc(100% - 32px)}header{padding:14px 0}.brand{font-size:17px}.brand strong{font-size:21px}.hero,.split{grid-template-columns:1fr;gap:24px;margin:26px 0}.hero p{font-size:16px}.parts{grid-template-columns:1fr;gap:10px}.part p{margin-bottom:4px}.ticket p{font-size:19px}.ticket .receipt{padding:14px 17px}footer{display:block;margin-top:22px}footer span{display:block!important;text-align:left!important;max-width:none!important}.sheet{margin:20px 0}.passage{padding:11px 14px}.actions{align-items:stretch}.actions button{flex-grow:1}.evidence{font-size:14px;grid-template-columns:1fr .9fr .9fr}.row{flex-wrap:wrap;gap:4px}.option{padding:12px}.paper{padding:17px}.kicker{font-size:12px}.note{padding:13px}.step-chain{grid-template-columns:1fr}}
+@media print{body{background:white;font-size:11pt}header,main,footer{width:100%}button,.actions,.noprint,details:not([open]){display:none!important}header,footer{padding:8px 0}h1{font-size:22pt}h2{font-size:16pt}.paper{padding:12px 0;border:0}.sheet{margin:12px 0}.note,.evidence,li,.cluster-card,.strengths-box,.step-chain{break-inside:avoid}.note{padding:8px}.ticket{box-shadow:none}footer{margin-top:10px}}
 </style>
 </head>
 <body>
@@ -93,60 +116,272 @@ const skills = () => [
   t('列出算式','Write the rule'),
   t('算出上限','Check a budget')
 ];
+
+// Standardized GIIS Algebra I Misconception Taxonomy (reusable cross-subject schema).
+const MISCONCEPTIONS = {
+  alg1_rate_as_quantity: {
+    id: 'alg1_rate_as_quantity',
+    subject: 'algebra-1',
+    skillId: 0,
+    stepBroken: 'read_quantities',
+    stepsIntact: [],
+    bilingualLabel: { en: 'Rate confused with quantity', zh: '把单价当成数量' },
+    distractorRule: 'Picked the per-unit dollar rate (m) instead of the counted quantity (x).',
+    pinpointExplanation: {
+      en: 'The number next to “per” is a dollar rate, not the counted quantity.',
+      zh: '“per” 前面的数字是每单位的单价（美元），不是要找的数量。'
+    },
+    microCheck: {
+      prompt: { en: 'Quick check: In “$4 per hour for 5 hours”, which number is in hours?', zh: '快测：在 “$4 per hour for 5 hours” 中，哪个数字的单位是小时？' },
+      expected: { en: '5 hours ($4 is dollars per hour).', zh: '5 小时（4 的单位是美元/小时）。' }
+    }
+  },
+  alg1_fixed_fee_as_quantity: {
+    id: 'alg1_fixed_fee_as_quantity',
+    subject: 'algebra-1',
+    skillId: 0,
+    stepBroken: 'read_quantities',
+    stepsIntact: [],
+    bilingualLabel: { en: 'One-time fee confused with quantity', zh: '把固定费当成数量' },
+    distractorRule: 'Picked the flat dollar fee (b) instead of the duration or item count (x).',
+    pinpointExplanation: {
+      en: 'A starting or unlock fee is measured in dollars, not hours or items.',
+      zh: '起步费／解锁费的单位是美元，不是时间或数量。'
+    },
+    microCheck: {
+      prompt: { en: 'Quick check: In “$5 to unlock, rides for 4 hours”, which number has unit “hours”?', zh: '快测：在 “$5 to unlock, rides for 4 hours” 中，哪个数字的单位是小时？' },
+      expected: { en: '4 hours ($5 is money).', zh: '4 小时（5 是美元）。' }
+    }
+  },
+  alg1_billing_basis_mismatch: {
+    id: 'alg1_billing_basis_mismatch',
+    subject: 'algebra-1',
+    skillId: 0,
+    stepBroken: 'read_quantities',
+    stepsIntact: [],
+    partialWin: { en: 'You separated time/count from dollars', zh: '你已经分清了数量和美元' },
+    bilingualLabel: { en: 'Wrong billing basis (booked vs. used)', zh: '计费基准看反（预订 vs. 实际使用）' },
+    distractorRule: 'Selected the unbilled time/count instead of the quantity the billing rule charges for.',
+    pinpointExplanation: {
+      en: 'You picked a real quantity (not a price), but the billing rule charges for the other one (booked vs. used).',
+      zh: '你找对了数量的单位（没有选成价格），但题目按另一种基准计费（预订 vs. 实际使用）。'
+    },
+    microCheck: {
+      prompt: { en: 'Quick check: Look for the word right after “per” or “for each” — does it say booked or used?', zh: '快测：先找 “per” 或 “for each” 后面的词——按预订还是按实际使用收费？' },
+      expected: { en: 'Match the number to that exact word.', zh: '把数字和那个词一对一配起来。' }
+    }
+  },
+  alg1_total_cost_as_quantity: {
+    id: 'alg1_total_cost_as_quantity',
+    subject: 'algebra-1',
+    skillId: 0,
+    stepBroken: 'read_quantities',
+    stepsIntact: [],
+    bilingualLabel: { en: 'Computed total confused with input quantity', zh: '把算出的总价当成原始数量' },
+    distractorRule: 'Multiplied rate × quantity (m × x) instead of reading the given quantity (x).',
+    pinpointExplanation: {
+      en: 'Multiplying rate by quantity gives the total cost in dollars, not the input quantity itself.',
+      zh: '单价乘以数量算出的是总费用（美元），不是题目问的原始数量。'
+    },
+    microCheck: {
+      prompt: { en: 'Quick check: Is the question asking for the total cost or a given quantity?', zh: '快测：题目问的是总费用，还是直接给出的数量？' },
+      expected: { en: 'Read the given quantity directly without multiplying.', zh: '直接读出给出的数量，不用先相乘。' }
+    }
+  },
+  alg1_fixed_fee_multiplied: {
+    id: 'alg1_fixed_fee_multiplied',
+    subject: 'algebra-1',
+    skillId: 1,
+    stepBroken: 'write_rule',
+    stepsIntact: ['read_quantities'],
+    bilingualLabel: { en: 'One-time fee multiplied by quantity', zh: '把固定费也乘了数量' },
+    distractorRule: 'Combined flat fee and rate inside multiplication: (b + m) × x.',
+    pinpointExplanation: {
+      en: 'Putting the flat fee inside the multiplication charges that one-time fee again for every single unit.',
+      zh: '把一次性固定费放进乘法里，会让每增加 1 个单位就多收一次固定费。'
+    },
+    microCheck: {
+      prompt: { en: 'Quick check: If quantity is 0, should the total be $0 or the flat fee?', zh: '快测：如果数量是 0，总费用应该是 0 美元还是固定费？' },
+      expected: { en: 'The flat fee — so keep it outside the multiplication.', zh: '固定费——所以固定费不能乘以数量。' }
+    }
+  },
+  alg1_rate_fixed_fee_swapped: {
+    id: 'alg1_rate_fixed_fee_swapped',
+    subject: 'algebra-1',
+    skillId: 1,
+    stepBroken: 'write_rule',
+    stepsIntact: ['read_quantities'],
+    bilingualLabel: { en: 'Fixed fee and per-unit rate swapped', zh: '固定费与单价对调' },
+    distractorRule: 'Wrote linear form m + b × x, attaching the variable to the one-time fee.',
+    pinpointExplanation: {
+      en: 'You used the right linear form, but attached the variable to the one-time fee instead of the per-unit rate.',
+      zh: '你列出了“固定 + 变动”的正确结构，但把变量乘到了固定费上，而不是每单位单价。'
+    },
+    microCheck: {
+      prompt: { en: 'Quick check: Which dollar amount repeats “per” item?', zh: '快测：哪一个美元数字后面跟着 “per”？' },
+      expected: { en: 'Multiply only the “per” amount by the variable.', zh: '只把带 “per” 的单价乘以变量。' }
+    }
+  },
+  alg1_budget_round_up_over_limit: {
+    id: 'alg1_budget_round_up_over_limit',
+    subject: 'algebra-1',
+    skillId: 2,
+    stepBroken: 'compute',
+    stepsIntact: ['read_quantities', 'write_rule'],
+    bilingualLabel: { en: 'Rounded up remainder over budget', zh: '有余数时向上取整超出预算' },
+    distractorRule: 'Deducted fixed fee (B − b), divided by rate m, and rounded UP so b + m × k > B.',
+    pinpointExplanation: {
+      en: 'You deducted the flat fee correctly, but rounding the remainder up pushes the total over budget.',
+      zh: '你正确先扣了固定费，但把余数向上取整后，总价会超过预算。'
+    },
+    microCheck: {
+      prompt: { en: 'Quick check: Plug your answer back into flat + rate × count — is it ≤ budget?', zh: '快测：把答案代回“固定费 + 单价 × 次数”，有没有超过预算？' },
+      expected: { en: 'Always round down when a remainder cannot buy a full extra unit.', zh: '余款不够买满 1 次时必须向下取整。' }
+    }
+  },
+  alg1_budget_forgot_fixed_fee: {
+    id: 'alg1_budget_forgot_fixed_fee',
+    subject: 'algebra-1',
+    skillId: 2,
+    stepBroken: 'write_rule',
+    stepsIntact: ['read_quantities'],
+    bilingualLabel: { en: 'Divided budget without deducting fixed fee', zh: '没先扣固定费就直接除' },
+    distractorRule: 'Divided total budget B by rate m without first subtracting the one-time fee b.',
+    pinpointExplanation: {
+      en: 'Dividing the full budget by the rate leaves no money to pay the mandatory one-time fee.',
+      zh: '直接拿总预算除以单价，没有先留下必须付的固定费。'
+    },
+    microCheck: {
+      prompt: { en: 'Quick check: What is the very first subtraction before dividing by the rate?', zh: '快测：在除以单价之前，第一步要先减掉什么？' },
+      expected: { en: 'Budget − one-time fee.', zh: '总预算 − 一次性固定费。' }
+    }
+  },
+  alg1_budget_undercount_leftover: {
+    id: 'alg1_budget_undercount_leftover',
+    subject: 'algebra-1',
+    skillId: 2,
+    stepBroken: 'compute',
+    stepsIntact: ['read_quantities', 'write_rule'],
+    bilingualLabel: { en: 'Stopped short with enough left for one more', zh: '少算一次（余款还够再买一次）' },
+    distractorRule: 'Chose k where remaining budget B − (b + m × k) >= m.',
+    pinpointExplanation: {
+      en: 'Your choice stays under budget, but the leftover money is still enough to afford one more unit.',
+      zh: '这个次数虽然没超预算，但剩下的钱还够再多买 1 次。'
+    },
+    microCheck: {
+      prompt: { en: 'Quick check: Test k + 1 — does flat + rate × (k + 1) still fit inside the budget?', zh: '快测：试算多买 1 次，总价有没有超过预算？' },
+      expected: { en: 'If k + 1 still fits, k is not the maximum.', zh: '如果多 1 次还在预算内，就还能再加 1。' }
+    }
+  },
+  alg1_compare_fixed_diff_as_answer: {
+    id: 'alg1_compare_fixed_diff_as_answer',
+    subject: 'algebra-1',
+    skillId: 3,
+    stepBroken: 'compare',
+    stepsIntact: ['read_quantities', 'write_rule'],
+    bilingualLabel: { en: 'Used starting-fee gap as break-even count', zh: '把起步差额直接当成同价次数' },
+    distractorRule: 'Computed upfront gap |b2 − b1| (or starting fee) without dividing by per-use savings |m1 − m2|.',
+    pinpointExplanation: {
+      en: 'That number is a dollar difference in starting fees, not the number of uses needed to catch up.',
+      zh: '这个数字是起步费的美元差额，还要除以每次省下的金额才是次数。'
+    },
+    microCheck: {
+      prompt: { en: 'Quick check: Divide the starting dollar gap by the dollar saved per use.', zh: '快测：用“起步差额 ÷ 每次省下的钱”等于多少？' },
+      expected: { en: 'Starting gap ÷ per-use saving = break-even count.', zh: '起步差额 ÷ 每次差额 = 同价次数。' }
+    }
+  },
+  alg1_compare_rate_or_off_by_one: {
+    id: 'alg1_compare_rate_or_off_by_one',
+    subject: 'algebra-1',
+    skillId: 3,
+    stepBroken: 'compare',
+    stepsIntact: ['read_quantities', 'write_rule'],
+    bilingualLabel: { en: 'Break-even count off without checking both totals', zh: '同价次数算偏（未代入两边验算）' },
+    distractorRule: 'Stopped at per-use rate gap or miscounted break-even without substituting into both plans.',
+    pinpointExplanation: {
+      en: 'At that count, the two plans do not give the same total — plug the count into both plans to verify.',
+      zh: '代入这个次数时，两种方案的总价并不相等；算出次数后要代回两边验算。'
+    },
+    microCheck: {
+      prompt: { en: 'Quick check: Plug your count into Plan A and Plan B — do both give the exact same dollar total?', zh: '快测：把次数分别代回方案 A 和方案 B，两边总价一样吗？' },
+      expected: { en: 'Both totals must match exactly.', zh: '两边算出的总价必须完全相同。' }
+    }
+  }
+};
+
 // Original non-credit practice. The English passage stays in English in both interfaces.
 function questions(version = saved?.version ?? 2) {
   const bike = 'A bike costs $5 to unlock plus $3 per hour. Mia rides for 4 hours.';
   return [
-    {story:bike, ask:t('Mia 骑了几个小时？','How many hours does Mia ride?'),
+    {id:'q1_guided_qty', skillId:0, story:bike, ask:t('Mia 骑了几个小时？','How many hours does Mia ride?'),
      choices:['3','4','5'], key:1,
+     misconceptions:['alg1_rate_as_quantity', null, 'alg1_fixed_fee_as_quantity'],
      help:[t('「per hour」前面的 3 是每小时的价格。','The 3 before “per hour” is the price for one hour.'),'',t('5 美元是解锁费，单位是钱。','The $5 unlock fee is money, not time.')],
      explain:t('看到 “for 4 hours”，把 4 和 hours 圈在一起。$3 per hour 是单价，4 hours 才是时长。','Pair the 4 with “hours” in “for 4 hours”. The rate is $3 per hour. The duration is 4 hours.')},
-    {story:bike, ask:t('如果骑 h 小时，哪个式子是总费用？','What is the total cost in dollars for h hours?'),
-     choices:['(5 + 3) × h','3 + 5 × h','5 + 3 × h'],key:2,
+    {id:'q2_guided_rule', skillId:1, story:bike, ask:t('如果骑 h 小时，哪个式子是总费用？','What is the total cost in dollars for h hours?'),
+     choices:['(5 + 3) × h','3 + 5 × h','5 + 3 × h'], key:2,
+     misconceptions:['alg1_fixed_fee_multiplied', 'alg1_rate_fixed_fee_swapped', null],
      help:[t('这会让你每小时都再付一次解锁费。','This charges a new unlock fee every hour.'),t('这把一次费用和每小时单价对调了。','This swaps the one-time fee and the hourly rate.'),''],
      explain:t('解锁只付一次。骑 4 小时的计时费是 3 × 4 = 12 美元，合计 5 + 12 = 17 美元。骑 h 小时就用 5 + 3 × h。','Pay $5 once. For four hours the time costs $3 × 4 = $12, so the total is $17. For h hours, use 5 + 3 × h.')},
-    {story:'Mia has $19. A bike costs $5 to unlock plus $3 per whole hour.',ask:t('最多能骑几个整小时？','How many whole hours can Mia afford at most?'),
-     choices:['4','5','6'],key:0,
+    {id:'q3_guided_budget', skillId:2, story:'Mia has $19. A bike costs $5 to unlock plus $3 per whole hour.', ask:t('最多能骑几个整小时？','How many whole hours can Mia afford at most?'),
+     choices:['4','5','6'], key:0,
+     misconceptions:[null, 'alg1_budget_round_up_over_limit', 'alg1_budget_forgot_fixed_fee'],
      help:['',t('4 小时后只剩 2 美元，付不起下一个小时。','After four hours only $2 is left, too little for another hour.'),t('别忘了先留下解锁的 5 美元。','Set aside the $5 unlock fee before dividing.')],
      explain:t('先扣掉 5 美元，再算 14 ÷ 3。4 小时是 17 美元，5 小时要 20 美元，超过预算。','Start with $19 − $5 = $14. Divide by 3. Four hours cost $17 and five cost $20, over budget.')},
-    version === 1 ? {story:'A studio charges $6 to book a room and $4 per hour. Jo books it for 3 hours.',
-     ask:t('Jo 订了几个小时？','For how many hours does Jo book the room?'),choices:['6','4','3'],key:2,
+    version === 1 ? {id:'q4_transfer_qty_v1', skillId:0, story:'A studio charges $6 to book a room and $4 per hour. Jo books it for 3 hours.',
+     ask:t('Jo 订了几个小时？','For how many hours does Jo book the room?'), choices:['6','4','3'], key:2,
+     misconceptions:['alg1_fixed_fee_as_quantity', 'alg1_rate_as_quantity', null],
+     help:[t('6 美元是订房费，单位是钱不是小时。','The $6 booking fee is money, not hours.'),t('4 美元是每小时的单价，不是订房时长。','The $4 is the hourly rate, not the number of hours.'),''],
      explain:t('“for 3 hours” 指 3 小时。$6 是订房费，$4 是每小时单价。','“For 3 hours” gives the duration. The booking fee is $6 and the hourly rate is $4.')} :
-    {story:'Jo books a studio for 5 hours but leaves after 3 hours. The studio charges $4 per hour booked, even if Jo leaves early.',
-     ask:t('算费用时，应该用几个小时？','How many hours should the studio bill Jo for?'),choices:['4','3','5'],key:2,
+    {id:'q4_transfer_qty', skillId:0, story:'Jo books a studio for 5 hours but leaves after 3 hours. The studio charges $4 per hour booked, even if Jo leaves early.',
+     ask:t('算费用时，应该用几个小时？','How many hours should the studio bill Jo for?'), choices:['4','3','5'], key:2,
+     misconceptions:['alg1_rate_as_quantity', 'alg1_billing_basis_mismatch', null],
+     help:[t('4 是每小时的美元价格，不是计费小时数。','4 is the price in dollars per hour, not the number of hours billed.'),t('3 是实际使用时间，但题目说按预订时间（per hour booked）收费。','3 is the time actually used, but the studio bills per hour booked.'),''],
      explain:t('“per hour booked” 按预订时间收费。Jo 实际用了 3 小时，但订了 5 小时。4 是每小时的美元数，所以要付 4 × 5 = 20 美元。','“Per hour booked” means the reservation counts. Jo used 3 hours but reserved 5. At $4 per hour, the bill is $4 × 5 = $20.')},
-    {story:'A print shop charges $8 per order plus $2 per poster. Sam orders n posters in one order.',
-     ask:t('哪个式子能算出这笔订单的总价？','Which rule gives the total in dollars?'),choices:['8 + 2 × n','(8 + 2) × n','2 + 8 × n'],key:0,
+    {id:'q5_transfer_rule', skillId:1, story:'A print shop charges $8 per order plus $2 per poster. Sam orders n posters in one order.',
+     ask:t('哪个式子能算出这笔订单的总价？','Which rule gives the total in dollars?'), choices:['8 + 2 × n','(8 + 2) × n','2 + 8 × n'], key:0,
+     misconceptions:[null, 'alg1_fixed_fee_multiplied', 'alg1_rate_fixed_fee_swapped'],
+     help:['',t('(8 + 2) × n 会让每张海报都再收一次 8 美元的订单费。','(8 + 2) × n charges the $8 per-order fee again for every poster.'),t('2 + 8 × n 把一次订单费和每张海报单价对调了。','2 + 8 × n swaps the one-time order fee and the per-poster rate.')],
      explain:t('一单只收一次 8 美元，每张另付 2 美元。印 n 张共 8 + 2 × n 美元。','Pay $8 once for the order and $2 for each poster. The total is 8 + 2 × n dollars.')},
-    {story:'A fair charges $7 for entry and $4 per ride. Kim has $26.',
-     ask:t('最多能玩几次游乐设施？','What is the maximum number of rides Kim can afford?'),choices:['5','4','6'],key:1,
+    {id:'q6_transfer_budget', skillId:2, story:'A fair charges $7 for entry and $4 per ride. Kim has $26.',
+     ask:t('最多能玩几次游乐设施？','What is the maximum number of rides Kim can afford?'), choices:['5','4','6'], key:1,
+     misconceptions:['alg1_budget_round_up_over_limit', null, 'alg1_budget_forgot_fixed_fee'],
+     help:[t('扣掉入场费剩 19 美元，19 ÷ 4 = 4 余 3，5 次要 27 美元超过预算。','After entry, $19 remains (19 ÷ 4 = 4 R3); 5 rides would cost $27, over budget.'),'',t('26 ÷ 4 = 6 余 2，但还没付 7 美元入场费；6 次连入场费要 31 美元。','26 ÷ 4 = 6 R2 skips the $7 entry fee; 6 rides with entry would cost $31.')],
      explain:t('26 − 7 = 19。玩 4 次共 23 美元，玩 5 次共 27 美元，差 1 美元。','After entry, $19 remains. Four rides cost $23 including entry. Five would cost $27, one dollar too much.')}
   ];
 }
 // Extra practice is never credited to either first attempt.
 function practice() {
   return [
-    {story:'Lee reserves a court for 6 hours and plays for 2 hours. Only hours played cost money, at $3 per hour.',
-     ask:t('要付几个小时的钱？','How many hours will Lee pay for?'),choices:['6','2','3'],key:1,
+    {id:'p0_qty', skillId:0, story:'Lee reserves a court for 6 hours and plays for 2 hours. Only hours played cost money, at $3 per hour.',
+     ask:t('要付几个小时的钱？','How many hours will Lee pay for?'), choices:['6','2','3'], key:1,
+     misconceptions:['alg1_billing_basis_mismatch', null, 'alg1_rate_as_quantity'],
+     help:[t('6 是预订时间，但这次只按实际打球的时间（hours played）收费。','6 is the time reserved, but this court charges only for hours played.'),'',t('3 是每小时的美元单价，不是小时数。','3 is the hourly price in dollars, not a number of hours.')],
      explain:t('这次按实际使用时间收费。“hours played” 是 2 小时。6 小时是预订时间，3 美元是每小时单价。','This time, only hours played count. Lee played for 2 hours, reserved 6 and pays $3 per hour.')},
-    {story:'One parcel costs $9 for packing plus $3 per kilogram. It weighs k kilograms.',
-     ask:t('包装和运费一共多少美元？','Which rule gives the total in dollars?'),choices:['3 + 9 × k','9 + 3 × k','12 × k'],key:1,
+    {id:'p1_rule', skillId:1, story:'One parcel costs $9 for packing plus $3 per kilogram. It weighs k kilograms.',
+     ask:t('包装和运费一共多少美元？','Which rule gives the total in dollars?'), choices:['3 + 9 × k','9 + 3 × k','12 × k'], key:1,
+     misconceptions:['alg1_rate_fixed_fee_swapped', null, 'alg1_fixed_fee_multiplied'],
+     help:[t('3 + 9 × k 把一次包装费 9 美元和每公斤 3 美元对调了。','3 + 9 × k swaps the $9 one-time packing fee and the $3 per-kilogram rate.'),'',t('12 × k 相当于 (9 + 3) × k，会让每公斤都再付一次 9 美元包装费。','12 × k equals (9 + 3) × k, charging the $9 packing fee for every kilogram.')],
      explain:t('包装费只付一次。每增加一公斤，多付 3 美元。总金额是 9 + 3 × k 美元。','Packing happens once. Add $3 per kilogram, so the total is 9 + 3 × k dollars.')},
-    {story:'You have $32. A café charges a $6 table fee and $5 per game.',
-     ask:t('最多能玩几场？','How many games can you afford at most?'),choices:['6','4','5'],key:2,
+    {id:'p2_budget', skillId:2, story:'You have $32. A café charges a $6 table fee and $5 per game.',
+     ask:t('最多能玩几场？','How many games can you afford at most?'), choices:['6','4','5'], key:2,
+     misconceptions:['alg1_budget_forgot_fixed_fee', 'alg1_budget_undercount_leftover', null],
      help:[t('32 ÷ 5 = 6 余 2，但还没付 6 美元桌费。6 场连桌费共 36 美元。','32 ÷ 5 = 6 remainder 2, but the $6 table fee is not paid yet. Six games with the table fee cost $36.'),t('4 场连桌费共 26 美元，还剩 6 美元，够再玩一场。','Four games with the table fee cost $26, leaving $6, enough for one more game.'),''],
      explain:t('付了桌费还有 26 美元。5 场共 31 美元，6 场共 36 美元，超过预算。','You have $26 after the table fee. Five games cost $31 in total, while six cost $36.')},
-    {story:'Bike A costs $4 to unlock plus $5 per hour. Bike B costs $10 to unlock plus $2 per hour.',
-     ask:t('骑几小时，两种租法的总价一样？','After how many hours do both bikes cost the same?'),choices:['2','3','6'],key:0,
+    {id:'p3_compare', skillId:3, story:'Bike A costs $4 to unlock plus $5 per hour. Bike B costs $10 to unlock plus $2 per hour.',
+     ask:t('骑几小时，两种租法的总价一样？','After how many hours do both bikes cost the same?'), choices:['2','3','6'], key:0,
+     misconceptions:[null, 'alg1_compare_rate_or_off_by_one', 'alg1_compare_fixed_diff_as_answer'],
      help:['',t('3 小时时 A 是 4 + 15 = 19 美元，B 是 10 + 6 = 16 美元，B 反而更便宜。','At 3 hours, A costs $4 + $15 = $19 and B costs $10 + $6 = $16, so B is cheaper.'),t('6 是起步差额，不是小时数。每小时省 3 美元，6 ÷ 3 = 2 小时。','6 is the difference in unlock fees, not a number of hours. Each hour saves $3, and 6 ÷ 3 = 2 hours.')],
      explain:t('B 解锁多花 6 美元，每小时省 3 美元。骑 2 小时，两车都要 14 美元。','B costs $6 more up front and saves $3 each hour. At 2 hours, both cost $14.')}
   ];
 }
 const qs = () => questions();
-let screen = 'home', answers = [], selected = null, extra = null, extraIndex = null;
+let screen = 'home', answers = [], reflections = [null,null,null,null,null,null], selected = null, extra = null, extraIndex = null;
 // Optional, device-only practice record. No account, network request or school record.
 const saveKey = 'giis.algebra.free-review.v1';
 let saved = null, storageError = false, activeReview = null, saveConflict = false, storageBusy = false;
+const VALID_REFLECTIONS = new Set(['concept','misread','slip','guess']);
+function validReflection(v){return v===null||VALID_REFLECTIONS.has(v);}
 const dateFormat = new Intl.DateTimeFormat('en-CA', {timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit'});
 function dayOf(date) {
   const parts = dateFormat.formatToParts(date);
@@ -167,7 +402,12 @@ function readSaved(){
     const response=record.reviews[day];
     if(response!==undefined&&(!response||!validAnswer(response.answer)||!validDate(response.recordedAt)))throw new Error('Saved response invalid');
   }
-  return {version:record.version,answers:record.answers,completedAt:record.completedAt,reviews:record.reviews};
+  let savedReflections=[null,null,null,null,null,null];
+  if(record.reflections!==undefined){
+    if(!Array.isArray(record.reflections)||record.reflections.length!==6||!record.reflections.every(validReflection))throw new Error('Saved reflections invalid');
+    savedReflections=[...record.reflections];
+  }
+  return {version:record.version,answers:record.answers,reflections:savedReflections,completedAt:record.completedAt,reviews:record.reviews};
 }
 function writeSaved(record){
   try{localStorage.setItem(saveKey,JSON.stringify(record));saved=record;storageError=false;return true}
@@ -188,7 +428,7 @@ async function saveReport(){
   await lockedWrite(()=>{
     const raw=localStorage.getItem(saveKey);
     if(raw!==null){saveConflict=true;return;}
-    if(writeSaved({version:3,answers:[...answers],completedAt:new Date().toISOString(),reviews:{}}))track('local_save_enabled');
+    const payload={version:3,answers:[...answers],completedAt:new Date().toISOString(),reviews:{}};if(reflections.some(Boolean))payload.reflections=[...reflections];if(writeSaved(payload))track('local_save_enabled');
     saveConflict=false;
   });
 }
@@ -196,7 +436,7 @@ function showSaved(){
   try{
     const latest=readSaved();
     if(!latest){storageError=true;return;}
-    saved=latest;answers=[...saved.answers];saveConflict=false;storageError=false;screen='report';
+    saved=latest;answers=[...saved.answers];reflections=[...saved.reflections];saveConflict=false;storageError=false;screen='report';
   }catch{storageError=true}
 }
 function sameAttempt(record){
@@ -216,7 +456,7 @@ async function submitReview(answer){
   await lockedWrite(()=>{
     const latest=readSaved();
     if(!latest||!sameAttempt(latest)){
-      saved=latest;answers=latest?[...latest.answers]:[];screen=latest?'report':'home';return;
+      saved=latest;answers=latest?[...latest.answers]:[];reflections=latest?[...latest.reflections]:[null,null,null,null,null,null];screen=latest?'report':'home';return;
     }
     saved=latest;
     if(!activeReview||dayOf(new Date())<dueDate(activeReview)||saved.reviews[activeReview])return;
@@ -233,73 +473,302 @@ function reviewSkill(){
 function reviewQuestion(day){
   if(saved.version===2||saved.version===3){
     const week=day===7;
-    // Version 3 records use revised budget and compare-plans reviews with new contexts.
-    // Version 2 records keep their original review questions, choices and keys.
     if(saved.version===3&&reviewSkill()===2)return week ? {
-      story:'Ben has $47. A pottery class charges a $5 apron fee plus $6 per pot.',
-      ask:t('最多能做几个陶罐？','How many pots can Ben make at most?'),choices:['6','7','8'],key:1,
+      skillId:2, story:'Ben has $47. A pottery class charges a $5 apron fee plus $6 per pot.',
+      ask:t('最多能做几个陶罐？','How many pots can Ben make at most?'), choices:['6','7','8'], key:1,
+      misconceptions:['alg1_budget_undercount_leftover', null, 'alg1_budget_round_up_over_limit'],
+      help:[t('6 个连围裙费共 41 美元，还剩 6 美元，刚好能再做 1 个。','Six pots with the apron fee cost $41, leaving $6 — enough for one more pot.'),'',t('8 个连围裙费共 53 美元，超过 47 美元预算。','Eight pots with the apron fee cost $53, over the $47 budget.')],
       explain:t('先付围裙费，47 − 5 = 42。42 ÷ 6 = 7，7 个刚好 47 美元，8 个要 53 美元。','After the apron fee, $47 − $5 = $42. 42 ÷ 6 = 7, so seven pots cost exactly $47. Eight would cost $53.')
     } : {
-      story:'Rosa has $27. The pool charges $3 for a locker and $4 per hour.',
-      ask:t('最多能游几个整小时？','How many whole hours can Rosa swim at most?'),choices:['6','7','8'],key:0,
+      skillId:2, story:'Rosa has $27. The pool charges $3 for a locker and $4 per hour.',
+      ask:t('最多能游几个整小时？','How many whole hours can Rosa swim at most?'), choices:['6','7','8'], key:0,
+      misconceptions:[null, 'alg1_budget_round_up_over_limit', 'alg1_budget_forgot_fixed_fee'],
+      help:['',t('7 小时连储物柜共 31 美元，超过 27 美元预算。','Seven hours with the locker cost $31, over the $27 budget.'),t('没扣 3 美元储物柜费还多算了，8 小时连储物柜要 35 美元。','That ignores the $3 locker fee and overshoots; 8 hours with the locker cost $35.')],
       explain:t('先付储物柜费，27 − 3 = 24。24 ÷ 4 = 6，6 小时刚好 27 美元，7 小时要 31 美元。','After the locker fee, $27 − $3 = $24. 24 ÷ 4 = 6, so six hours cost exactly $27. Seven would cost $31.')
     };
     if(saved.version===3&&reviewSkill()===3)return week ? {
-      story:'Gym A charges $20 per month with no joining fee. Gym B charges a $10 joining fee plus $18 per month.',
-      ask:t('几个月后两种方案总价一样？','After how many months do the two gyms cost the same in total?'),choices:['4','6','5'],key:2,
+      skillId:3, story:'Gym A charges $20 per month with no joining fee. Gym B charges a $10 joining fee plus $18 per month.',
+      ask:t('几个月后两种方案总价一样？','After how many months do the two gyms cost the same in total?'), choices:['4','6','5'], key:2,
+      misconceptions:['alg1_compare_rate_or_off_by_one', 'alg1_compare_rate_or_off_by_one', null],
+      help:[t('4 个月时 A 是 80 美元，B 是 82 美元，还没追平。','At 4 months A costs $80 and B costs $82, not equal yet.'),t('6 个月时 A 是 120 美元，B 是 118 美元，已经超过同价点。','At 6 months A costs $120 and B costs $118, past the break-even point.'),''],
       explain:t('B 先多付 10 美元，每月省 2 美元，10 ÷ 2 = 5 个月。5 个月时两家都是 100 美元。','B costs $10 more at the start and saves $2 each month. 10 ÷ 2 = 5 months. After 5 months both cost $100.')
     } : {
-      story:'Printer A charges $5 plus $2 per page. Printer B charges $1 plus $3 per page.',
-      ask:t('印几页时两台打印机总价一样？','For how many pages do the two printers cost the same?'),choices:['5','4','2'],key:1,
+      skillId:3, story:'Printer A charges $5 plus $2 per page. Printer B charges $1 plus $3 per page.',
+      ask:t('印几页时两台打印机总价一样？','For how many pages do the two printers cost the same?'), choices:['5','4','2'], key:1,
+      misconceptions:['alg1_compare_fixed_diff_as_answer', null, 'alg1_compare_rate_or_off_by_one'],
+      help:[t('5 是 A 的起步费（美元），不是页数；5 页时 A 是 15 美元，B 是 16 美元。','5 is Printer A’s starting fee in dollars; at 5 pages A costs $15 and B costs $16.'),'',t('2 页时 A 是 9 美元，B 是 7 美元，还没同价。','At 2 pages A costs $9 and B costs $7, not equal yet.')],
       explain:t('A 起步多 4 美元，每页省 1 美元，所以 4 页时同价。4 页时两台都是 13 美元。','A starts $4 higher and saves $1 per page, so the totals match at 4 pages. At 4 pages both cost $13.')
     };
     switch(reviewSkill()){
       case 0: return week ? {
-        story:'A shuttle charges $3 per seat used. Of the 8 seats booked, only 6 were used.',
-        ask:t('要付几个座位的钱？','How many seats are billed?'),choices:['8 seats','3 seats','6 seats'],key:2,
+        skillId:0, story:'A shuttle charges $3 per seat used. Of the 8 seats booked, only 6 were used.',
+        ask:t('要付几个座位的钱？','How many seats are billed?'), choices:['8 seats','3 seats','6 seats'], key:2,
+        misconceptions:['alg1_billing_basis_mismatch', 'alg1_rate_as_quantity', null],
+        help:[t('8 是预订座位数，但题目按实际使用的座位数（per seat used）收费。','8 is the seats booked, but the shuttle bills per seat used.'),t('3 是每个座位的美元价格，不是座位数。','3 is the dollar price per seat, not a count of seats.'),''],
         explain:t('按使用的座位数收费。订了 8 个，坐了 6 个，每个 3 美元，共 18 美元。','The shuttle bills for the 6 occupied seats. The group reserved 8. At $3 each, that costs $18.')
       } : {
-        story:'A club reserved 7 lanes but used 4. The pool charges $5 for each lane reserved.',
-        ask:t('要付几条泳道的钱？','How many lanes are billed?'),choices:['4 lanes','7 lanes','5 lanes'],key:1,
+        skillId:0, story:'A club reserved 7 lanes but used 4. The pool charges $5 for each lane reserved.',
+        ask:t('要付几条泳道的钱？','How many lanes are billed?'), choices:['4 lanes','7 lanes','5 lanes'], key:1,
+        misconceptions:['alg1_billing_basis_mismatch', null, 'alg1_rate_as_quantity'],
+        help:[t('4 是实际使用泳道数，但题目按预订泳道数（each lane reserved）收费。','4 is the lanes used, but the pool charges for each lane reserved.'),'',t('5 是每条泳道的美元价格，不是泳道数。','5 is the dollar price per lane, not the number of lanes.')],
         explain:t('按预订的泳道数收费。用了 4 条，订了 7 条，每条 5 美元，共 35 美元。','The pool bills for all 7 reserved lanes even though only 4 were used. Each costs $5, so the total is $35.')
       };
       case 1: return week ? {
-        story:'A group of n hikers pays $9 in total for one guide plus $4 per hiker for lunch.',
-        ask:t('全组共付多少美元？','Which expression gives the group total in dollars?'),choices:['9 + 4 × n','4 + 9 × n','(9 + 4) × n'],key:0,
+        skillId:1, story:'A group of n hikers pays $9 in total for one guide plus $4 per hiker for lunch.',
+        ask:t('全组共付多少美元？','Which expression gives the group total in dollars?'), choices:['9 + 4 × n','4 + 9 × n','(9 + 4) × n'], key:0,
+        misconceptions:[null, 'alg1_rate_fixed_fee_swapped', 'alg1_fixed_fee_multiplied'],
+        help:['',t('4 + 9 × n 把全组一次向导费 9 美元和每人午餐 4 美元对调了。','4 + 9 × n swaps the $9 group guide fee and the $4 per-hiker lunch.'),t('(9 + 4) × n 会让每位队员都再付一次 9 美元的向导费。','(9 + 4) × n charges the $9 guide fee again for every hiker.')],
         explain:t('全组只付一次 9 美元的向导费。每人午餐 4 美元，共 9 + 4 × n 美元。','The group pays $9 once. Lunch adds $4 per person, so the total is 9 + 4 × n dollars.')
       } : {
-        story:'A repair costs $3 per part plus one $8 visit fee. The repair uses n parts.',
-        ask:t('这次维修一共多少美元？','Which expression gives the repair cost in dollars?'),choices:['3 + 8 × n','(8 + 3) × n','8 + 3 × n'],key:2,
+        skillId:1, story:'A repair costs $3 per part plus one $8 visit fee. The repair uses n parts.',
+        ask:t('这次维修一共多少美元？','Which expression gives the repair cost in dollars?'), choices:['3 + 8 × n','(8 + 3) × n','8 + 3 × n'], key:2,
+        misconceptions:['alg1_rate_fixed_fee_swapped', 'alg1_fixed_fee_multiplied', null],
+        help:[t('3 + 8 × n 把一次上门费 8 美元和每个零件 3 美元对调了。','3 + 8 × n swaps the $8 visit fee and the $3 per-part rate.'),t('(8 + 3) × n 会让每个零件都再付一次 8 美元上门费。','(8 + 3) × n charges the $8 visit fee again for every part.'),''],
         explain:t('上门费 8 美元只付一次。每个零件加 3 美元，所以是 8 + 3 × n。','The $8 visit fee is paid once. Each part adds $3, giving 8 + 3 × n.')
       };
       case 2: return week ? {
-        story:'Pat has $31. Each game costs $6 and a pass for the day costs $7. Pat must buy the pass before paying for games.',
-        ask:t('最多能玩几场？','How many games can Pat afford at most?'),choices:['3','5','4'],key:2,
+        skillId:2, story:'Pat has $31. Each game costs $6 and a pass for the day costs $7. Pat must buy the pass before paying for games.',
+        ask:t('最多能玩几场？','How many games can Pat afford at most?'), choices:['3','5','4'], key:2,
+        misconceptions:['alg1_budget_undercount_leftover', 'alg1_budget_round_up_over_limit', null],
+        help:[t('3 场连日票共 25 美元，还剩 6 美元，刚好够再玩 1 场。','Three games with the pass cost $25, leaving $6 — enough for one more game.'),t('5 场连日票共 37 美元，超过 31 美元预算。','Five games with the pass cost $37, over the $31 budget.'),''],
         explain:t('先买日票，还剩 24 美元。4 场刚好用完，5 场要花 37 美元。','After the pass, $24 remains. Four games use it exactly. Five would cost $37 including the pass.')
       } : {
-        story:'With $23, Ana pays $5 for a basket and $4 per whole bag of apples.',
-        ask:t('买一个篮子后，最多还能买几整袋苹果？','How many whole bags can Ana afford with the basket?'),choices:['4','5','6'],key:0,
+        skillId:2, story:'With $23, Ana pays $5 for a basket and $4 per whole bag of apples.',
+        ask:t('买一个篮子后，最多还能买几整袋苹果？','How many whole bags can Ana afford with the basket?'), choices:['4','5','6'], key:0,
+        misconceptions:[null, 'alg1_budget_round_up_over_limit', 'alg1_budget_forgot_fixed_fee'],
+        help:['',t('买篮子后剩 18 美元，5 袋连篮子共 25 美元，超过预算。','After the basket, $18 remains; 5 bags with the basket cost $25, over budget.'),t('直接拿 23 除以 4 且没先扣 5 美元篮子费；6 袋连篮子要 29 美元。','That skips the $5 basket fee; 6 bags with the basket would cost $29.')],
         explain:t('23 − 5 = 18。4 袋连篮子共 21 美元，5 袋要 25 美元。','After buying the basket, Ana has $18 left. Four bags with the basket cost $21. Five would cost $25.')
       };
       case 3: return week ? {
-        story:'Plan A costs $2 per trip plus a $12 fee. Plan B costs $5 per trip with no fee.',
-        ask:t('乘几次时两种方案同价？','At how many trips do the plans cost the same?'),choices:['3','4','6'],key:1,
+        skillId:3, story:'Plan A costs $2 per trip plus a $12 fee. Plan B costs $5 per trip with no fee.',
+        ask:t('乘几次时两种方案同价？','At how many trips do the plans cost the same?'), choices:['3','4','6'], key:1,
+        misconceptions:['alg1_compare_rate_or_off_by_one', null, 'alg1_compare_fixed_diff_as_answer'],
+        help:[t('3 次时 A 是 18 美元，B 是 15 美元，还没追平。','At 3 trips A costs $18 and B costs $15, not equal yet.'),'',t('6 次时 A 是 24 美元，B 是 30 美元，记得用 12 ÷ 3 算同价次数。','At 6 trips A costs $24 and B costs $30; divide the $12 fee by the $3 saving per trip.')],
         explain:t('每次省 3 美元，乘 4 次就能抵消 12 美元。两种方案都是 20 美元。','At 4 trips the $3 saving per trip covers the $12 fee. Both totals are $20.')
       } : {
-        story:'Shop A charges $6 per shirt. Shop B charges $9 once and $3 per shirt.',
-        ask:t('买几件时两家同价？','For how many shirts do both shops charge the same total?'),choices:['3','2','4'],key:0,
+        skillId:3, story:'Shop A charges $6 per shirt. Shop B charges $9 once and $3 per shirt.',
+        ask:t('买几件时两家同价？','For how many shirts do both shops charge the same total?'), choices:['3','2','4'], key:0,
+        misconceptions:[null, 'alg1_compare_rate_or_off_by_one', 'alg1_compare_rate_or_off_by_one'],
+        help:['',t('2 件时 A 是 12 美元，B 是 15 美元，还没追平。','At 2 shirts A costs $12 and B costs $15, not equal yet.'),t('4 件时 A 是 24 美元，B 是 21 美元，已经超过同价点。','At 4 shirts A costs $24 and B costs $21, past the break-even point.')],
         explain:t('每件差 3 美元，3 件就抵消了 9 美元的固定费。两家都收 18 美元。','Three shirts save $3 each at B, covering its $9 fee. Both shops charge $18.')
       };
     }
   }
   return day===1?{
-    story:'Delivery costs $4 per kilogram. The parcel weighs 5 kilograms.',ask:t('哪个量表示包裹的重量？','Which quantity is the parcel’s weight?'),choices:['5 kg','4 kg','20 kg'],key:0,
+    skillId:0, story:'Delivery costs $4 per kilogram. The parcel weighs 5 kilograms.', ask:t('哪个量表示包裹的重量？','Which quantity is the parcel’s weight?'), choices:['5 kg','4 kg','20 kg'], key:0,
+    misconceptions:[null, 'alg1_rate_as_quantity', 'alg1_total_cost_as_quantity'],
+    help:['',t('4 是每公斤的美元运费，不是包裹重量。','4 is the delivery rate in dollars per kilogram, not the parcel weight.'),t('20 是 4 × 5 算出的总运费（美元），不是重量。','20 is the $20 total delivery cost (4 × 5), not the weight.')],
     explain:t('“weighs 5 kilograms” 表示重量 5 公斤。4 是费率（美元/公斤），4 × 5 算出 20 美元的运费。','“Weighs 5 kilograms” gives the weight of 5 kg. 4 is the rate in dollars per kilogram; 4 × 5 gives the $20 cost.')
   }:{
-    story:'An electric scooter costs $2 per minute. The ride lasts 9 minutes.',ask:t('哪个量表示骑行的时长？','Which quantity describes the length of the ride?'),choices:['2 min','18 min','9 min'],key:2,
+    skillId:0, story:'An electric scooter costs $2 per minute. The ride lasts 9 minutes.', ask:t('哪个量表示骑行的时长？','Which quantity describes the length of the ride?'), choices:['2 min','18 min','9 min'], key:2,
+    misconceptions:['alg1_rate_as_quantity', 'alg1_total_cost_as_quantity', null],
+    help:[t('2 是每分钟的美元价格，不是骑行时长。','2 is the price in dollars per minute, not the length of the ride.'),t('18 是 2 × 9 算出的总费用（美元），不是骑行时长。','18 is the $18 total cost (2 × 9), not the length of the ride.'),''],
     explain:t('“lasts 9 minutes” 表示时长 9 分钟。2 是费率（美元/分钟），2 × 9 算出 18 美元的费用。','“Lasts 9 minutes” gives the duration of 9 min. 2 is the rate in dollars per minute; 2 × 9 gives the $18 cost.')
   };
 }
+
+// Layer 2: Step-level checkpoint breakdown (Read quantities -> Write the rule -> Compute / Compare).
+function stepLabel(stepKey){
+  if(stepKey==='read_quantities') return t('1. 读出数量','1. Read quantities');
+  if(stepKey==='write_rule') return t('2. 列出算式','2. Write the rule');
+  if(stepKey==='compare') return t('3. 比较方案','3. Compare plans');
+  return t('3. 计算验上限','3. Compute & check');
+}
+function stepShort(stepKey){
+  if(stepKey==='read_quantities') return t('读出数量','Read quantities');
+  if(stepKey==='write_rule') return t('列出算式','Write the rule');
+  if(stepKey==='compare') return t('比较方案','Compare plans');
+  return t('计算验上限','Compute & check');
+}
+function misconceptionFor(q, choice){
+  if(choice===null||choice===undefined||choice===q.key||!q.misconceptions)return null;
+  const id=q.misconceptions[choice];
+  return id && MISCONCEPTIONS[id] ? MISCONCEPTIONS[id] : null;
+}
+function stepBreakdownHtml(q, choice){
+  const m=misconceptionFor(q, choice);
+  if(!m)return '';
+  const thirdStep = q.skillId===3 ? 'compare' : 'compute';
+  const chain = ['read_quantities', 'write_rule', thirdStep];
+  const pills = chain.map(step => {
+    const isBroken = m.stepBroken===step;
+    const isIntact = m.stepsIntact.includes(step);
+    const cls = isBroken ? 'broken' : isIntact ? 'intact' : 'pending';
+    const status = isBroken ? t('✕ 卡在这一步','✕ Broke here') : isIntact ? t('✓ 已掌握','✓ Intact') : t('· 尚未进入','· Not reached');
+    return `<div class="step-pill ${cls}" data-step="${step}" data-state="${cls}"><b>${status}</b>${stepLabel(step)}</div>`;
+  }).join('');
+  const intactNames = m.stepsIntact.map(stepShort).join(t('、',', '));
+  const winText = m.partialWin ? t(m.partialWin.zh, m.partialWin.en) : intactNames;
+  const caption = winText
+    ? t(`已经做对：${winText} · 真正卡住：${m.bilingualLabel.zh}`, `What worked: ${winText} · Where it broke: ${m.bilingualLabel.en}`)
+    : t(`真正卡住：${m.bilingualLabel.zh}`, `Where it broke: ${m.bilingualLabel.en}`);
+  return `<div class="step-chain" role="group" aria-label="${t('三步拆解检查','Step-level breakdown')}">${pills}</div><p class="step-caption">${caption}</p>`;
+}
+
+// Layer 3: Lightweight 5-second optional reflection micro-check (never blocking).
+const REFLECTION_OPTIONS = [
+  { tag: 'concept', zh: '观念混淆', en: 'Concept mix-up' },
+  { tag: 'misread', zh: '英文题看错条件', en: 'Misread the wording' },
+  { tag: 'slip', zh: '算错／粗心', en: 'Arithmetic slip' },
+  { tag: 'guess', zh: '用猜的', en: 'Guessed' }
+];
+function reflectionLabel(tag){
+  const found=REFLECTION_OPTIONS.find(o=>o.tag===tag);
+  return found ? t(found.zh, found.en) : '';
+}
+function reflectionPanel(qIndex){
+  const current=reflections[qIndex];
+  return `<div class="reflect-box noprint" data-reflect-box="${qIndex}">
+    <p>${t('5 秒微确认（选填）：这题刚刚是哪里卡住？','5-second check (optional): What happened here?')}</p>
+    <div class="reflect-pills">${REFLECTION_OPTIONS.map(o=>`<button type="button" class="pill" data-reflect="${qIndex}" data-tag="${o.tag}" aria-pressed="${current===o.tag}">${t(o.zh, o.en)}</button>`).join('')}</div>
+  </div>`;
+}
+
+// Layer 3: Misconception Map ("Why You Missed It" / 错因地图) builder.
+function buildMisconceptionMap(items=qs(), resp=answers, refs=reflections){
+  const missed=[];
+  const brokenSteps=new Set();
+  const intactSteps=new Set();
+  const strongSkills=[];
+  for(let s=0;s<3;s++){
+    const guidedOk = resp[s]===items[s].key;
+    const transferOk = resp[s+3]===items[s+3].key;
+    if(transferOk) strongSkills.push(s);
+    else if(guidedOk && resp[s+3]===null) strongSkills.push(s);
+  }
+  for(let i=0;i<items.length;i++){
+    const choice=resp[i];
+    if(choice===null||choice===undefined||choice===items[i].key){
+      if(choice===items[i].key){
+        if(items[i].skillId===0) intactSteps.add('read_quantities');
+        if(items[i].skillId===1){ intactSteps.add('read_quantities'); intactSteps.add('write_rule'); }
+        if(items[i].skillId===2){ intactSteps.add('read_quantities'); intactSteps.add('write_rule'); intactSteps.add('compute'); }
+      }
+      continue;
+    }
+    const m=misconceptionFor(items[i], choice);
+    if(m){
+      brokenSteps.add(m.stepBroken);
+      m.stepsIntact.forEach(st=>intactSteps.add(st));
+    }
+    missed.push({
+      index:i,
+      isTransfer:i>=3,
+      skillId:items[i].skillId,
+      choice,
+      misconceptionId:m?m.id:null,
+      misconception:m,
+      reflection:refs[i]??null
+    });
+  }
+  const conceptMisses=missed.filter(item=>item.reflection!=='slip'&&item.reflection!=='guess');
+  const slipOrGuessMisses=missed.filter(item=>item.reflection==='slip'||item.reflection==='guess');
+  const clusterMap=new Map();
+  for(const item of conceptMisses){
+    if(!item.misconceptionId)continue;
+    if(!clusterMap.has(item.misconceptionId)){
+      clusterMap.set(item.misconceptionId,{
+        misconceptionId:item.misconceptionId,
+        misconception:item.misconception,
+        items:[],
+        hasTransfer:false
+      });
+    }
+    const entry=clusterMap.get(item.misconceptionId);
+    entry.items.push(item);
+    if(item.isTransfer) entry.hasTransfer=true;
+  }
+  const clusters=Array.from(clusterMap.values()).sort((a,b)=>{
+    if(b.hasTransfer!==a.hasTransfer) return b.hasTransfer?1:-1;
+    if(b.items.length!==a.items.length) return b.items.length-a.items.length;
+    return a.misconception.skillId-b.misconception.skillId;
+  });
+  const intactOnlySteps=['read_quantities','write_rule','compute'].filter(st=>intactSteps.has(st)&&!brokenSteps.has(st));
+  return {
+    totalMissed:missed.length,
+    missed,
+    conceptMisses,
+    slipOrGuessMisses,
+    clusters,
+    topFix:clusters[0]||null,
+    strongSkills,
+    intactOnlySteps
+  };
+}
+
+function misconceptionMapHtml(items){
+  const map=buildMisconceptionMap(items, answers, reflections);
+  const qTag = i => t(`第 ${i+1} 题`, `Q${i+1}`);
+  if(map.totalMissed===0){
+    const attemptedCount=answers.filter(a=>a!==null).length;
+    if(attemptedCount===0) return '';
+    return `<section class="paper map-card" id="misconception-map">
+      <h2>${t('错因地图：为什么会错？','Misconception Map: Why You Missed It')}</h2>
+      <div class="strengths-box"><h3>${t('已作答题目全部正确','All attempted questions were correct')}</h3>
+      <p>${t('读题找数量、列出算式与检查预算三步都保持稳健，没有检测到明显观念盲点。','Reading quantities, writing the rule, and checking budget limits all held steady with no misconception detected.')}</p></div>
+    </section>`;
+  }
+  const strengthLines=[];
+  if(map.strongSkills.length>0){
+    strengthLines.push(t('新题答对项目：','Solid skills on new problems: ')+map.strongSkills.map(s=>skills()[s]).join(t('、',', ')));
+  }
+  if(map.intactOnlySteps.length>0){
+    strengthLines.push(t('全程没有出错的步骤：','Reasoning steps completely intact: ')+map.intactOnlySteps.map(stepShort).join(t('、',', ')));
+  }
+  if(strengthLines.length===0){
+    const partial=map.missed.find(x=>x.misconception&&(x.misconception.stepsIntact.length>0||x.misconception.partialWin));
+    if(partial){
+      const label=partial.misconception.partialWin
+        ? t(partial.misconception.partialWin.zh, partial.misconception.partialWin.en)
+        : partial.misconception.stepsIntact.map(stepShort).join(t('、',', '));
+      strengthLines.push(t(`错题里已做对的部分：${label}`, `What already worked even on missed items: ${label}`));
+    }
+  }
+  const strengthsHtml = strengthLines.length ? `<div class="strengths-box">
+    <h3>${t('先看你已经做对的地方','What you already did right')}</h3>
+    <p>${strengthLines.join(' · ')}</p></div>` : '';
+
+  const clustersHtml = map.clusters.length ? map.clusters.map((c, idx)=>{
+    const m=c.misconception;
+    const isTop = idx===0;
+    const qList = c.items.map(x=>qTag(x.index)).join(t('、',', '));
+    const sharedLead = c.items.length>=2
+      ? `<p><b>${t(`错的 ${c.items.length} 题其实是同一个原因（${qList}）`, `${c.items.length} missed questions share this exact root cause (${qList})`)}</b></p>`
+      : `<p><small>${t(`出现于 ${qList}`, `Seen on ${qList}`)}</small></p>`;
+    return `<div class="cluster-card ${isTop?'primary-fix':''}" data-misconception-id="${m.id}">
+      <div class="cluster-head">
+        <h3>${t(m.bilingualLabel.zh, m.bilingualLabel.en)}</h3>
+        <span class="badge ${isTop?'warn':''}">${isTop?t('最优先修这个','Highest-leverage fix'):t(`${c.items.length} 题`, `${c.items.length} item${c.items.length>1?'s':''}`)}</span>
+      </div>
+      ${sharedLead}
+      <p>${t(m.pinpointExplanation.zh, m.pinpointExplanation.en)}</p>
+      <p class="micro-check"><b>${t('1 步确认：','1-step check: ')}</b>${t(m.microCheck.prompt.zh, m.microCheck.prompt.en)} — ${t(m.microCheck.expected.zh, m.microCheck.expected.en)}</p>
+    </div>`;
+  }).join('') : `<div class="strengths-box"><h3>${t('未标记出核心观念缺口','No core concept gap flagged')}</h3>
+    <p>${t('本轮错题都标成了粗心或用猜的，建议先慢一步检查数字与验算，再看是否需要补练。','Every missed item was marked as an arithmetic slip or guess. Double-check numbers and plug answers back in before prescribing extra remediation.')}</p></div>`;
+
+  const slipsHtml = map.slipOrGuessMisses.length ? `<div class="slip-note" id="slip-summary">
+    <b>${t('与观念错误分开看：','Separated from concept gaps: ')}</b>
+    ${map.slipOrGuessMisses.map(x=>`${qTag(x.index)}（${reflectionLabel(x.reflection)}）`).join(t('、',', '))}
+    — ${t('避免把粗心或瞎猜误判成观念不懂。','Kept separate so a careless slip or guess is not misdiagnosed as a concept gap.')}
+  </div>` : '';
+
+  const transferMisses = map.missed.filter(x=>x.isTransfer);
+  const transferReflectHtml = transferMisses.length ? `<div class="noprint" style="margin-top:14px">
+    <p class="fine">${t('新题（第 4–6 题）也可以点一下原因，错因地图会即时更新：','Tag any missed new question (Q4–Q6) below to refine the Misconception Map live:')}</p>
+    ${transferMisses.map(x=>`<div style="margin-top:8px"><small><b>${qTag(x.index)} · ${skills()[x.skillId]}</b></small>${reflectionPanel(x.index)}</div>`).join('')}
+  </div>` : '';
+
+  return `<section class="paper map-card" id="misconception-map">
+    <h2>${t('错因地图：为什么会错？','Misconception Map: Why You Missed It')}</h2>
+    <p class="fine" style="margin-top:0">${t('不只看对错，而是把每道错题拆到具体原因，分开“观念混淆”和“粗心／用猜的”。','Instead of just right vs. wrong, every missed item is grouped by root cause and separated from careless slips or guesses.')}</p>
+    ${strengthsHtml}
+    ${clustersHtml}
+    ${slipsHtml}
+    ${transferReflectHtml}
+  </section>`;
+}
+
 function reviewTitle(){
   if(saved.version===1)return t('读出数量和单位','Find the quantity and unit');
   const skill=reviewSkill();
@@ -308,7 +777,7 @@ function reviewTitle(){
   return saved.answers[3+skill]===null?t('未答题补练 · ','Skipped item practice · ')+label:label;
 }
 function reviewPanel(){
-  if(!saved)return `<section class="paper noprint"><h2>${t('下次回来接着练','Come back for review')}</h2><p>${t('可选择将本轮报告和两道复习题保存在这台设备的浏览器。不会发送答案、要求注册或记录学分；共享设备上他人可能看到本轮报告。','Optionally save this session’s report and two review questions in this browser. Nothing is sent, no account is required and no credit is recorded. Anyone sharing this browser could see the report.')}</p>${saveConflict?`<p class="note" role="alert">${t('此浏览器已有一份报告，未覆盖。可查看原报告，或在原报告中明确清除后重新开始。','This browser already has a saved report. It was not replaced. View the saved report, or clear it explicitly there before starting a new one.')}</p>${button('show-saved',t('查看原报告','View saved report'),'')}`:button('save-report',t('在此浏览器保存报告','Save report on this browser'),'')}</section>`;
+  if(!saved)return `<section class="paper noprint"><h2>${t('下次回来接着练','Come back for review')}</h2><p>${t('可选择将本轮报告和两道复习题保存在这台设备的浏览器。不会发送答案、要求注册或记录学分；共享设备上他人可能看到本轮报告。','Optionally save this session’s report and two review questions in this browser. Nothing is sent, no account is required and no credit is recorded. Anyone sharing this browser could see the report.')}</p>${saveConflict?`<p class="note" role="alert">${t('此浏览器已有一份报告，未覆盖。可查看原报告，或在原报告中明确清除后重新开始。','This browser already has a saved report. It was not replaced. View the saved report, or clear it explicitly there before starting a new one.')}</p>${button('show-saved',t('查看原报告','View saved report'),'')}`:button('save-report',t('在此浏览器保存报告','Save report on this browser'),'')} </section>`;
   return `<section class="paper noprint"><h2>${reviewTitle()} · ${t('隔日及一周复习','Next-day and week-later review')}</h2><p>${t('报告保存在此浏览器，可随时清除。到期后可自由作答或跳过，无需补完前一题。复习日期按芝加哥时间。','Your report stays in this browser and can be cleared anytime. When a review is due, answer or skip it; an earlier missed review does not block it. Dates use Chicago time.')}</p>${[1,7].map(day=>{
     const response=saved.reviews[day], due=dueDate(day), available=dayOf(new Date())>=due;
     const status=response?response.answer===null?t('已跳过','Skipped'):response.answer===reviewQuestion(day).key?t('首次答对','First answer correct'):t('首次答错','First answer incorrect'):available?t('已到期，尚未作答','Due, no response'):t('尚未到期','Not yet due');
@@ -318,7 +787,8 @@ function reviewPanel(){
 function review(){
   if(!saved||![1,7].includes(activeReview)||dayOf(new Date())<dueDate(activeReview))return report();
   const q=reviewQuestion(activeReview), response=saved.reviews[activeReview];
-  return `<section class="sheet">${heading(t('独立复习','Independent review'))}<h1>${reviewTitle()}</h1><div class="paper"><p class="passage" lang="en">${q.story}</p><h2>${q.ask}</h2>${response?`<p>${response.answer===null?t('已跳过，未记录答案','Skipped, no answer recorded'):response.answer===q.key?t('首次答对','First answer correct'):t('首次答错','First answer incorrect')}</p>${response.answer===null?'':`<p>${t('你的答案','Your answer')} · ${q.choices[response.answer]}</p><div class="note">${q.explain}</div>`}`:`<p>${t('先独立作答，第一次提交的答案会保留。','Try without hints. Your first response is kept.')}</p><div class="choices">${q.choices.map((choice,i)=>`<button type="button" class="option" data-choice="${i}" aria-pressed="${selected===i}"><b>${'ABC'[i]}</b>${choice}</button>`).join('')}</div><div class="actions">${button('submit',t('提交首次答案','Submit first answer'),'primary',selected===null)}${button('skip',t('跳过','Skip'),'plain')}</div>`}<div class="actions">${button('report',t('回到报告','Back to report'),'')}</div></div></section>`;
+  const wrongReview = response && response.answer!==null && response.answer!==q.key;
+  return `<section class="sheet">${heading(t('独立复习','Independent review'))}<h1>${reviewTitle()}</h1><div class="paper"><p class="passage" lang="en">${q.story}</p><h2>${q.ask}</h2>${response?`<p>${response.answer===null?t('已跳过，未记录答案','Skipped, no answer recorded'):response.answer===q.key?t('首次答对','First answer correct'):t('首次答错','First answer incorrect')}</p>${response.answer===null?'':`<p>${t('你的答案','Your answer')} · ${q.choices[response.answer]}</p>${wrongReview?stepBreakdownHtml(q, response.answer):''}<div class="note ${response.answer===q.key?'ok':''}">${wrongReview&&q.help?.[response.answer]?`<p><b>${t('为什么会选到这一项：','Why this choice happens: ')}</b>${q.help[response.answer]}</p>`:''}<p>${q.explain}</p></div>`}`:`<p>${t('先独立作答，第一次提交的答案会保留。','Try without hints. Your first response is kept.')}</p><div class="choices">${q.choices.map((choice,i)=>`<button type="button" class="option" data-choice="${i}" aria-pressed="${selected===i}"><b>${'ABC'[i]}</b>${choice}</button>`).join('')}</div><div class="actions">${button('submit',t('提交首次答案','Submit first answer'),'primary',selected===null)}${button('skip',t('跳过','Skip'),'plain')}</div>`}<div class="actions">${button('report',t('回到报告','Back to report'),'')}</div></div></section>`;
 }
 const button = (name,label,kind='primary',disabled=false) => `<button type="button" data-act="${name}" class="${kind}" ${disabled?'disabled':''}>${label}</button>`;
 const heading = name => `<div class="kicker">${name}</div>`;
@@ -356,10 +826,13 @@ function feedback(){
   const q = bonus ? practice()[extraIndex] : qs()[n], choice = bonus ? extra : answers[n];
   const right = choice===q.key, skipped = choice===null;
   const msg = skipped ? t('这题未作答','Question skipped') : right ? t('答对了','Correct') : t('一起拆开来看','Let’s work through it');
+  const m = !skipped && !right ? misconceptionFor(q, choice) : null;
   return `<section class="sheet">${heading(bonus?t('延伸练习','Extra practice'):skills()[n])}
   <h1>${msg}</h1><div class="paper"><p class="passage" lang="en">${q.story}</p><h3>${q.ask}</h3>
   ${!skipped?`<p>${t('你选了 ','You chose ')}<b>${q.choices[choice]}</b></p>`:''}
-  <div class="note ${right?'ok':''}">${!skipped&&!right&&q.help?`<p>${q.help[choice]}</p>`:''}<p>${q.explain}</p></div>
+  ${!skipped&&!right?stepBreakdownHtml(q, choice):''}
+  <div class="note ${right?'ok':''}">${m?`<p><b>${t('错因点破：','Why this choice happens: ')}</b>${q.help?.[choice]||t(m.pinpointExplanation.zh, m.pinpointExplanation.en)}</p>`:''}<p>${q.explain}</p></div>
+  ${!bonus&&!skipped&&!right?reflectionPanel(n):''}
   <div class="actions">${button(bonus?'report':'next',bonus?t('回到报告','Back to report'):n===2?t('换三题自己试 →','Try three new problems →'):t('下一题 →','Next question →'))}</div></div></section>`;
 }
 // Guided remediation shown before the unscored follow-up. Nothing here is stored or scored.
@@ -441,11 +914,20 @@ function report(){
   const quantityTip=routeTip ?? (idx===0 && saved?.version!==1 ? (answers[3]===1
     ? t('你选的是实际使用时间。找出收费按预订时间还是使用时间计算。','You chose time used. Check whether the bill depends on hours booked or hours used.')
     : t('你选的是每小时的价格。先找出按什么计费，再找对应的小时数。','You chose a price per hour. Find what the studio bills for, then match it to a number of hours.')) : next);
-  const details=items.map((q,i)=>`<details><summary>${i+1} · ${skills()[i%3]}　${mark(i)}</summary>
-    <p lang="en">${q.story}</p><p>${q.ask}</p><p>${t('本轮作答　','Your response · ')}<b>${answers[i]===null?t('未答','Skipped'):q.choices[answers[i]]}</b></p><p>${q.explain}</p></details>`).join('');
+  const details=items.map((q,i)=>{
+    const choice=answers[i];
+    const wrong=choice!==null&&choice!==q.key;
+    const m=wrong?misconceptionFor(q,choice):null;
+    const refTag=reflections[i]?` · <span class="badge slip">${reflectionLabel(reflections[i])}</span>`:'';
+    return `<details><summary>${i+1} · ${skills()[i%3]}　${mark(i)}${m?` · <small>${t(m.bilingualLabel.zh, m.bilingualLabel.en)}</small>`:''}</summary>
+    <p lang="en">${q.story}</p><p>${q.ask}</p><p>${t('本轮作答　','Your response · ')}<b>${choice===null?t('未答','Skipped'):q.choices[choice]}</b>${refTag}</p>
+    ${wrong?stepBreakdownHtml(q, choice):''}
+    ${m?`<div class="note"><p><b>${t('错因点破：','Why this choice happens: ')}</b>${q.help?.[choice]||t(m.pinpointExplanation.zh, m.pinpointExplanation.en)}</p><p>${q.explain}</p></div>`:`<p>${q.explain}</p>`}
+    ${wrong?reflectionPanel(i):''}</details>`;
+  }).join('');
   return `<section class="sheet"><div class="row">${heading(t('给家长　／　本轮结果','For families　/　This session'))}${button('print',t('列印报告','Print report'),'')}</div>
     <h1>${t('英文应用题试学报告','Word problem practice report')}</h1>
-    <div class="paper"><div class="result" id="summary">${t(`新题共 3 题　答对 ${score} 题，未答 ${3-attempted} 题`,`3 new questions · ${score} correct · ${3-attempted} skipped`)}</div>
+    <div class="paper"><div class="result" id="summary">${t(`新题共 3 题　答对 ${score} 题，未答 ${3-attempted} 题`, `3 new questions · ${score} correct · ${3-attempted} skipped`)}</div>
     <div class="evidence top"><span>${t('练习项目','Skill')}</span><span>${t('引导题','Guided')}</span><span>${t('新题','New')}</span></div>
     ${skills().map((s,i)=>`<div class="evidence"><b>${s}</b><span>${mark(i)}</span><span>${mark(i+3)}</span></div>`).join('')}
     <div class="note ${idx===3?'ok':''}" id="advice"><h3>${idx===null?t('还没有足够资料判断弱项','Not enough evidence to identify a gap'):idx<3?t('下一步，','Next · ')+skills()[idx]:t('可以进阶了','Try a challenge')}</h3>
@@ -454,6 +936,7 @@ function report(){
     <p class="fine">${t('只记本轮每题第一次提交的选择。题目固定且每项只有一道新题，无法证明持续进步或独立掌握。此报告不列入学业成绩。','First responses in this session only. With one fixed new item per skill this cannot establish growth or mastery. This is not an academic record.')}</p>
     <div class="actions">${button('extra',idx===null?t('自选一题练习 →','Choose a practice question →'):idx===3?t('免费挑战两种方案 →','Compare two plans →'):t('免费再练一题 →','Try a free follow-up →'))}
     </div></div>
+    ${misconceptionMapHtml(items)}
     ${reviewPanel()}
     <nav class="paper noprint" aria-label="${t('学分指南','Family credit guides')}">
       <p>${t('本次免费练习不授学分，也不能替换原校成绩。离开前可打印本页。','Practice earns no credit and cannot replace a grade. Print this report before leaving if you want a copy.')}</p>
@@ -487,13 +970,30 @@ app.addEventListener('click',async e=>{
     app.querySelector('[data-act="submit"]').disabled=false;
     return;
   }
+  if(btn.hasAttribute('data-reflect')){
+    const qIdx=Number(btn.dataset.reflect);
+    const tag=btn.dataset.tag;
+    if(Number.isInteger(qIdx)&&qIdx>=0&&qIdx<6&&VALID_REFLECTIONS.has(tag)){
+      reflections[qIdx]=reflections[qIdx]===tag?null:tag;
+      if(saved){
+        await lockedWrite(()=>{
+          const latest=readSaved();
+          if(latest&&sameAttempt(latest)){const next={version:latest.version,answers:latest.answers,completedAt:latest.completedAt,reviews:latest.reviews};if(reflections.some(Boolean))next.reflections=[...reflections];writeSaved(next);}
+        });
+      }
+      const opened=Array.from(app.querySelectorAll('details'),d=>d.open);
+      render(false);
+      app.querySelectorAll('details').forEach((d,i)=>{if(opened[i])d.open=true;});
+    }
+    return;
+  }
   const action=btn.dataset.act;
   if(action==='print'){window.print();return}
   if(action==='save-report'){await saveReport();}
   else if(action==='show-saved'){showSaved();if(screen==='report')track('report_view','report_view');}
   else if(action==='restart'&&saved&&!await clearSaved()){render();return}
   else if(action==='start'||action==='restart'){
-    answers=[];extra=null;saveConflict=false;screen=action==='start'?'task':'home';
+    answers=[];reflections=[null,null,null,null,null,null];extra=null;saveConflict=false;screen=action==='start'?'task':'home';
     if(action==='restart'){sentOnce.delete('diagnostic_start');sentOnce.delete('report_view');}
     if(action==='start')track('diagnostic_start','diagnostic_start');
   }
@@ -550,14 +1050,23 @@ window.addEventListener('storage',event=>{
   if(event.key!==saveKey&&event.key!==null)return;
   try{
     const latest=readSaved();
-    if(saved){saved=latest;answers=latest?[...latest.answers]:[];selected=null;screen=latest?'report':'home';storageError=false;render(false);}
+    if(saved){saved=latest;answers=latest?[...latest.answers]:[];reflections=latest?[...latest.reflections]:[null,null,null,null,null,null];selected=null;screen=latest?'report':'home';storageError=false;render(false);}
   }catch{storageError=true;render(false)}
 });
 try{saved=readSaved();}catch{storageError=true}
 track('page_view','page_view');
-if(saved){answers=[...saved.answers];screen='report';track('report_view','report_view');}
+if(saved){answers=[...saved.answers];reflections=[...saved.reflections];screen='report';track('report_view','report_view');}
 else if(['#try-en','#try-zh'].includes(location.hash)){screen='task';track('diagnostic_start','diagnostic_start');}
 render(false);
+window.__GIIS_ALGEBRA__ = {
+  MISCONCEPTIONS,
+  questions,
+  practice,
+  reviewQuestion,
+  buildMisconceptionMap,
+  nextSkill,
+  setSavedForTest: s => { saved = s; }
+};
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Free Algebra 1 linear equations word-problem practice","description":"Free, private, non-credit Algebra 1 practice for linear equations word problems. No account is required. It does not award school credit, assess grade level, or place a student. Genesis International Innovative School is a Florida-registered private school.","url":"https://genesisideas.school/try/algebra/","isAccessibleForFree":true,"educationalLevel":"High School","inLanguage":["zh-Hans","en"],"learningResourceType":"Practice","provider":{"@type":"EducationalOrganization","name":"Genesis International Innovative School","url":"https://genesisideas.school/"}}</script>
 </body></html>
