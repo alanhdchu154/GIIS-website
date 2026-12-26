@@ -9,7 +9,7 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; connect-src 'self'">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Genesis International Innovative School">
+<meta property="og:site_name" content="Genesis of Ideas International School">
 <meta property="og:title" content="Free Algebra I Misconception Diagnostic | GIIS">
 <meta property="og:description" content="Free 3-minute Algebra I misconception diagnostic from GIIS. Don't just see which word problems you missed — see the exact reasoning step that broke and get a targeted Misconception Map. No account required.">
 <meta property="og:url" content="https://genesisideas.school/try/algebra/">
@@ -39,6 +39,9 @@ button:hover{background:#1b315c;border-color:var(--blue)}button[disabled]{opacit
 .primary{color:#081122;border-color:var(--gold);background:var(--gold);font-weight:750}.primary:hover{background:var(--gold-soft);border-color:var(--gold-soft);color:#081122}
 .plain{border:0;background:transparent;color:var(--blue);padding:10px;text-decoration:underline;text-underline-offset:4px}.plain:hover{background:transparent;color:var(--gold-soft)}
 #lang{font-size:14.5px;padding:7px 16px;min-height:40px;border-radius:999px;background:rgba(15,29,56,.9);border-color:var(--line);color:var(--ink)}#lang:hover{border-color:var(--gold);color:var(--gold-soft)}
+#lang.lang-switch{display:inline-flex;align-items:center;padding:0;overflow:hidden;border:1px solid var(--line);background:transparent;min-height:40px}#lang.lang-switch:hover{background:transparent;border-color:var(--gold)}
+#lang .lang-opt{display:inline-flex;align-items:center;align-self:stretch;padding:6px 15px;color:var(--muted);font-size:15px;line-height:1.3}#lang .lang-opt[aria-pressed="true"]{background:var(--gold);color:#1a1a1a;font-weight:700}#lang .lang-sep{color:var(--muted);font-size:14px;padding:0 1px}
+@media print{#lang .lang-opt[aria-pressed="true"]{background:transparent!important;color:#111827!important}}
 .hero,.split{display:grid;grid-template-columns:1.07fr 1fr;align-items:center;gap:46px;margin:44px 0}
 .hero p{font-size:18px;color:var(--muted);max-width:36em}
 small,.fine,footer{font-size:14px;color:var(--muted)}.fine{margin:12px 0 0}
@@ -88,7 +91,7 @@ ul,ol{padding-left:1.32em}li{margin:7px 0}.notice{margin:15px 0 0;color:var(--mu
 </style>
 </head>
 <body>
-<header><a class="brand" href="/" aria-label="GIIS Home"><img class="crest" src="/giis-crest.png" alt="GIIS school crest" width="38" height="38"><strong>GIIS</strong><span>Learning</span></a><div class="header-tools"><button id="lang" type="button">简体中文</button></div></header>
+<header><a class="brand" href="/" aria-label="GIIS Home"><img class="crest" src="/giis-crest.png" alt="GIIS school crest" width="38" height="38"><strong>GIIS</strong><span>Learning</span></a><div class="header-tools"><button id="lang" type="button" class="lang-switch" aria-label="Language / 语言"><span class="lang-opt" data-lang="en" aria-pressed="true">EN</span><span class="lang-sep" aria-hidden="true">|</span><span class="lang-opt" data-lang="zh" aria-pressed="false">中文</span></button></div></header>
 <main id="app" tabindex="-1"></main>
 <footer><span id="scope"></span><span id="privacy"></span></footer>
 <template id="ticket">
@@ -803,9 +806,9 @@ const heading = name => `<div class="kicker">${name}</div>`;
 function home(){
   const outcomes = [t('从英文句子里分清时间和单价。','Separate time from price in an English sentence.'),t('判断哪笔费用只付一次，哪笔会累加。','Decide which fee is paid once and which part grows.'),t('用下一个整数检查预算够不够。','Test one more hour to see if it breaks the budget.')];
   return `<section class="hero"><div>${heading(t('Algebra I 衔接练习　／　免费试学','Algebra I prep　/　Free lesson'))}
-  <h1>${t('英文数学题，<br>第一步怎么列式？','From word problem to equation')}</h1>
+  <h1>${t('找出英文代数应用题<br>卡在哪一步','See why algebra word problems trip you up')}</h1>
   <p>${t('从一张租车单开始。孩子做三题、看解法，再换三个情境自己试。家长可直接看哪一步还需要练。','Start with a bike rental. Try three guided questions, then apply the ideas in three new situations. Take home a short family report.')}</p>
-  <div class="actions">${button('start',t('开始免费试学 →','Try the lesson →'))}${button('info',t('给家长的说明','For parents'),'plain')}</div>
+  <div class="actions">${button('start',t('开始 3 分钟错因诊断 →','Start 3-Min Diagnostic →'))}${button('info',t('给家长的说明','For parents'),'plain')}</div>
   <div class="fine">${t('无需注册 · 无需信用卡 · 中英讲解','No account or card needed · English and Chinese explanations')}</div></div>
   ${document.getElementById('ticket').innerHTML}</section>
   <section class="parts">${skills().map((name,i)=>`<div class="part"><span>0${i+1}</span><h3>${name}</h3><p>${outcomes[i]}</p></div>`).join('')}</section>`;
@@ -957,15 +960,17 @@ function report(){
 function render(focus=true){
   document.documentElement.lang=lang;
   document.title=t('免费代数 I 错因诊断 | GIIS','Free Algebra I Misconception Diagnostic | GIIS');
-  document.getElementById('lang').textContent=t('English','简体中文');
+  document.querySelectorAll('#lang .lang-opt').forEach(o=>{o.setAttribute('aria-pressed',String((o.dataset.lang==='en')===(lang==='en')))});
   document.getElementById('scope').textContent=t('GIIS 自学练习 · 免费 · 非学分 · 无真人批改','GIIS practice · Free · Non-credit · Automatically checked');
   document.getElementById('privacy').textContent=t('无需提供个人信息。仅记录匿名每日访问与完成次数，不收集姓名、Cookie 或作答内容；报告可选择仅存于此浏览器，随时清除。','No personal details. Only anonymous daily visit and completion counts are recorded (no cookies or answers). Optionally save the report only in this browser and clear it at any time.');
   app.innerHTML=({home,info,task,feedback,report,pick,extra:task,extraResult:feedback,review})[screen]();
   if(storageError)app.insertAdjacentHTML('afterbegin',`<p class="note" role="alert">${t('浏览器未能读取、保存或清除报告。当前画面仍可使用，请检查浏览器存储。','The browser could not read, save or clear the report. The current page is still available. Check browser storage.')}</p>`);
   if(focus){app.focus({preventScroll:true});window.scrollTo(0,0)}
 }
-document.getElementById('lang').onclick=()=>{
-  lang=t('en','zh-CN');
+document.getElementById('lang').onclick=e=>{
+  const pick=e.target.closest('[data-lang]');
+  if(pick){const want=pick.dataset.lang==='zh'?'zh-CN':'en';if(want===lang)return;lang=want;}
+  else lang=t('en','zh-CN');
   const opened=Array.from(app.querySelectorAll('details'),d=>d.open);
   render(false);app.querySelectorAll('details').forEach((d,i)=>{d.open=opened[i]});
 };

@@ -9,7 +9,7 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; connect-src 'self'">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Genesis International Innovative School">
+<meta property="og:site_name" content="Genesis of Ideas International School">
 <meta property="og:title" content="Why Does Metal Spark in a Microwave? Free Misconception Check | GIIS">
 <meta property="og:description" content="Three free bilingual questions that show why an answer went wrong, which reasoning step broke, and a misconception map. No account needed.">
 <meta property="og:url" content="https://genesisideas.school/try/microwave-sparks/">
@@ -86,6 +86,12 @@
   .pills button{background:transparent;border:1.5px solid var(--edge);color:var(--text);border-radius:999px;padding:8px 14px;font-size:15px;cursor:pointer}
   .pills button[aria-pressed="true"]{border-color:var(--gold);background:rgba(224,176,59,.16);color:var(--gold)}
   .actions{display:flex;justify-content:flex-end;margin-top:18px}
+  .actions.actions-start{justify-content:flex-start}
+  .kicker-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+  .watch-short{color:var(--cyan);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+  .watch-short:hover{color:var(--spark)}
+  .watch-short:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  @media (max-width:480px){ header{flex-wrap:nowrap} .brand span{white-space:nowrap} }
   .btn{background:var(--gold);color:#1a1a1a;border:0;border-radius:999px;padding:12px 26px;font-size:17px;font-weight:700;cursor:pointer}
   .btn.secondary{background:transparent;color:var(--gold);border:2px solid var(--gold)}
   .btn:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
@@ -106,7 +112,7 @@
     .card,.map-item,.feedback,.takeaway,.steps li{background:#ffffff!important;color:#111827!important;border-color:#cbd5e1!important;box-shadow:none!important}
     .sub,.good h3,.miss h3,.brand b{color:#111827!important}
     .muted,.qmeta,.safety,footer{color:#475569!important}
-    .lang,.actions,.next,button{display:none!important}
+    .lang,.actions,.next,button,.watch-short{display:none!important}
   }
 </style>
 </head>
@@ -122,11 +128,11 @@
 
   <!-- Intro -->
   <section class="card" id="intro">
-    <p class="qmeta" id="introKicker"></p>
+    <p class="qmeta kicker-row"><span id="introKicker"></span><a class="watch-short" id="watchShort" href="https://www.youtube.com/shorts/jWvqTckvRko" target="_blank" rel="noopener"></a></p>
     <h1 id="introTitle"></h1>
     <p class="sub" id="introAlt"></p>
     <p id="introBody"></p>
-    <div class="actions"><button type="button" class="btn" id="startBtn"></button></div>
+    <div class="actions actions-start"><button type="button" class="btn" id="startBtn"></button></div>
   </section>
 
   <!-- Question -->
@@ -203,12 +209,13 @@
 
   var UI = {
     en: {
-      brandSub: "Phenomenon Lab · Misconception Check",
-      kicker: "After the 60-second explainer",
+      brandSub: "Phenomenon Lab",
+      kicker: "After the 44-second Short",
       title: "Why does metal spark in a microwave?",
       alt: "為什麼金屬放微波爐會起火花？",
       body: "3 quick questions. Every wrong answer tells you which idea tripped you up, and which reasoning step broke. Your answers stay on this device.",
       start: "Start the check",
+      watch: "Watch the 44s Short ↗",
       qmeta: function(i){ return "Question " + i + " of 3"; },
       correct: "Correct!",
       wrong: "Not quite. Here is the idea behind that choice:",
@@ -243,12 +250,13 @@
       qLabel: function(i){ return "Q" + i; }
     },
     zh: {
-      brandSub: "現象實驗室 · 錯因診斷小測驗",
-      kicker: "看完 60 秒解說之後",
+      brandSub: "現象實驗室",
+      kicker: "看完 44 秒微觀短片後",
       title: "為什麼金屬放微波爐會起火花？",
       alt: "Why does metal spark in a microwave?",
       body: "3 道快問快答。每個錯誤選項都會告訴你是哪個觀念卡住了、推理斷在哪一步。你的答案只留在這台裝置上。",
       start: "開始測驗",
+      watch: "觀看 44 秒短片 ↗",
       qmeta: function(i){ return "第 " + i + " 題，共 3 題"; },
       correct: "答對了！",
       wrong: "還差一點。這個選項背後的想法是：",
@@ -397,6 +405,7 @@
   function renderIntro(){
     var u = UI[lang];
     $("brandSub").textContent = u.brandSub;
+    $("watchShort").textContent = u.watch;
     $("introKicker").textContent = u.kicker;
     $("introTitle").textContent = u.title;
     $("introAlt").textContent = u.alt;

@@ -201,7 +201,7 @@ function render(template, route) {
           '<h2>We don&#39;t just mark answers wrong — we show you why you missed them.</h2>' +
           p(page.description) +
           '<p lang="zh-CN">' + escape(page.zh) + '</p>' +
-          '<p><a href="/try/algebra/?src=home#try-en">Try Free 3-Min Algebra Diagnostic</a> · ' +
+          '<p><a href="/try/algebra/?src=home#try-en">Free 3-Min Algebra Check</a> · ' +
           '<a href="/try/microwave-sparks/?src=home">Try 60-Sec Science Check</a> · ' +
           '<a href="/lessons">Browse 820 Free Lessons</a></p>' +
           '</section>'

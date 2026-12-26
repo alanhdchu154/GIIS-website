@@ -17,7 +17,7 @@ function HeroSection({ language }) {
   const algebraHref = isEn ? '/try/algebra/?src=home#try-en' : '/try/algebra/?src=home#try-zh';
 
   return (
-    <section style={{
+    <section className="giis-hero" style={{
       background: 'linear-gradient(160deg, #081122 0%, #0f1d38 52%, #182e59 100%)',
       color: '#f1f5f9',
       fontFamily: 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
@@ -81,8 +81,8 @@ function HeroSection({ language }) {
           </p>
 
           <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', marginBottom: '14px' }}>
-            <a href={algebraHref} referrerPolicy="no-referrer" style={ctaPrimary}>
-              {isEn ? 'Try Free 3-Min Algebra Diagnostic →' : '免费 3 分钟代数错因诊断 →'}
+            <a href={algebraHref} referrerPolicy="no-referrer" style={ctaPrimary} className="giis-hero-cta-primary">
+              {isEn ? 'Free 3-Min Algebra Check →' : '免费 3 分钟代数诊断 →'}
             </a>
             <a href="/try/microwave-sparks/?src=home" referrerPolicy="no-referrer" style={ctaScience}>
               {isEn ? 'Try 60-Sec Science Check' : '60 秒科学错因体验'}
@@ -217,7 +217,7 @@ function HeroSection({ language }) {
           gap: '32px', flexWrap: 'wrap',
         }}>
           <div style={trustBlock}>
-            <span style={{ fontSize: '28px' }}>🏛️</span>
+            <svg className="giis-trust-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e0b03b" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M3 21h18"/><path d="M5 21V10"/><path d="M9.5 21V10"/><path d="M14.5 21V10"/><path d="M19 21V10"/><path d="M3 10h18"/><path d="M12 3 21 7.5H3z"/></svg>
             <div>
               <p style={trustLabel}>{isEn ? 'Florida Statute 1002.42' : 'Florida 法规 1002.42'}</p>
               <p style={trustValue}>{isEn ? 'Registered private school' : '注册私立学校'}</p>
@@ -225,7 +225,7 @@ function HeroSection({ language }) {
           </div>
 
           <div style={trustBlock}>
-            <span style={{ fontSize: '28px' }}>✍️</span>
+            <svg className="giis-trust-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e0b03b" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
             <div>
               <p style={trustLabel}>{isEn ? 'Weekly parent reports' : '每周家长报告'}</p>
               <p style={trustValue}>{isEn ? 'Progress visibility after enrollment' : '入学后持续看见进度'}</p>
@@ -233,7 +233,7 @@ function HeroSection({ language }) {
           </div>
 
           <div style={trustBlock}>
-            <span style={{ fontSize: '28px' }}>🎓</span>
+            <svg className="giis-trust-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e0b03b" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M22 10 12 5 2 10l10 5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/><path d="M22 10v6"/></svg>
             <div>
               <p style={trustLabel}>{isEn ? 'Family-reported outcomes' : '家庭回报成果'}</p>
               <p style={trustValue}>
@@ -245,7 +245,7 @@ function HeroSection({ language }) {
           </div>
 
           <div style={trustBlock}>
-            <span style={{ fontSize: '28px' }}>📜</span>
+            <svg className="giis-trust-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e0b03b" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M8 21h11a2 2 0 0 0 2-2v-2h-4"/><path d="M17 17V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v3h4"/><path d="M7 8v11a2 2 0 0 1-4 0V8z"/><path d="M10 8h4"/><path d="M10 12h4"/></svg>
             <div>
               <p style={trustLabel}>{isEn ? '24-credit diploma' : '24 学分文凭'}</p>
               <p style={trustValue}>{isEn ? 'Same as US private HS' : '与美国私立高中同标准'}</p>
@@ -260,6 +260,25 @@ function HeroSection({ language }) {
           0%   { box-shadow: 0 0 0 0 rgba(165,214,167,0.7); }
           70%  { box-shadow: 0 0 0 8px rgba(165,214,167,0); }
           100% { box-shadow: 0 0 0 0 rgba(165,214,167,0); }
+        }
+        /* Bleed the navy hero edge-to-edge past the Bootstrap container-fluid gutter */
+        .giis-hero {
+          margin-left: calc(-0.5 * var(--bs-gutter-x, 1.5rem));
+          margin-right: calc(-0.5 * var(--bs-gutter-x, 1.5rem));
+        }
+        .giis-hero-cta-primary {
+          text-align: center;
+          white-space: nowrap;
+        }
+        .giis-trust-icon {
+          flex: 0 0 24px;
+          display: block;
+        }
+        @media (max-width: 420px) {
+          .giis-hero-cta-primary {
+            padding: 12px 16px !important;
+            font-size: 15px;
+          }
         }
         @media (max-width: 880px) {
           .giis-hero-grid {

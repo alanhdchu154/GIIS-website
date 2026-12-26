@@ -60,7 +60,7 @@ describe('Site brand, SEO, and misconception-wedge polish', () => {
     );
 
     expect(screen.getByRole('heading', { level: 1 }).textContent).toMatch(/why you missed them/i);
-    expect(screen.getByRole('link', { name: /Try Free 3-Min Algebra Diagnostic/i })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: /Free 3-Min Algebra Check/i })).toHaveAttribute(
       'href',
       '/try/algebra/?src=home#try-en'
     );
