@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import Nav from '../../main/Nav.js';
@@ -39,6 +39,8 @@ function LessonsLibraryMain({ language, toggleLanguage }) {
   const [error, setError] = useState(null);
   const [active, setActive] = useState(null); // { course, lesson }
   const [query, setQuery] = useState('');
+  const closeButtonRef = useRef(null);
+  const triggerRef = useRef(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -54,12 +56,24 @@ function LessonsLibraryMain({ language, toggleLanguage }) {
     };
   }, []);
 
-  // Close modal on Escape.
+  // Close modal on Escape, lock background scroll while it is open, and move
+  // focus into the dialog (restoring it to the lesson card on close).
   useEffect(() => {
     if (!active) return undefined;
     const onKey = (e) => e.key === 'Escape' && setActive(null);
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+
+    const unlock = lockBodyScroll();
+    const trigger = triggerRef.current;
+    if (closeButtonRef.current) closeButtonRef.current.focus({ preventScroll: true });
+
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      unlock();
+      if (trigger && typeof trigger.focus === 'function' && document.contains(trigger)) {
+        trigger.focus({ preventScroll: true });
+      }
+    };
   }, [active]);
 
   const courses = useMemo(() => {
@@ -225,7 +239,10 @@ function LessonsLibraryMain({ language, toggleLanguage }) {
                     key={lesson.youtube_id || lesson.module_number}
                     lesson={lesson}
                     isEn={isEn}
-                    onPlay={() => setActive({ course: course.name, lesson })}
+                    onPlay={(event) => {
+                      triggerRef.current = event.currentTarget;
+                      setActive({ course: course.name, lesson });
+                    }}
                   />
                 ))}
               </div>
@@ -255,13 +272,20 @@ function LessonsLibraryMain({ language, toggleLanguage }) {
           onClick={() => setActive(null)}
           style={{ position: 'fixed', inset: 0, zIndex: 1000, background: 'rgba(10,12,20,0.82)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '4vw' }}
         >
-          <div onClick={(e) => e.stopPropagation()} style={{ width: 'min(960px, 100%)', background: NAVY, borderRadius: 14, overflow: 'hidden', boxShadow: '0 30px 80px rgba(0,0,0,0.5)' }}>
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="lessons-video-modal-title"
+            onClick={(e) => e.stopPropagation()}
+            style={{ width: 'min(960px, 100%)', background: NAVY, borderRadius: 14, overflow: 'hidden', boxShadow: '0 30px 80px rgba(0,0,0,0.5)' }}
+          >
             <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, padding: '14px 18px', color: '#fff', background: '#6B1F2A', flexWrap: 'wrap' }}>
-              <strong style={{ fontSize: 15 }}>{active.course}</strong>
+              <strong id="lessons-video-modal-title" style={{ fontSize: 15 }}>{active.course}</strong>
               <span style={{ opacity: 0.85, fontSize: 13 }}>
                 {isEn ? `Module ${active.lesson.module_number}` : `第 ${active.lesson.module_number} 模块`} — {active.lesson.module_title}
               </span>
               <button
+                ref={closeButtonRef}
                 type="button"
                 onClick={() => setActive(null)}
                 aria-label={isEn ? 'Close' : '关闭'}
@@ -284,6 +308,56 @@ function LessonsLibraryMain({ language, toggleLanguage }) {
       )}
     </>
   );
+}
+
+/**
+ * Lock background scrolling while the video modal is open.
+ * Sets body overflow to hidden, compensates for the disappearing scrollbar so
+ * the layout does not shift, and pins the body on iOS Safari (which ignores
+ * overflow: hidden on body). Returns a function that restores the prior state
+ * and scroll position.
+ */
+function lockBodyScroll() {
+  const body = document.body;
+  const docEl = document.documentElement;
+  const scrollY = window.scrollY || window.pageYOffset || 0;
+  const previous = {
+    overflow: body.style.overflow,
+    paddingRight: body.style.paddingRight,
+    position: body.style.position,
+    top: body.style.top,
+    left: body.style.left,
+    right: body.style.right,
+    width: body.style.width,
+  };
+  const scrollbarWidth = Math.max(0, window.innerWidth - docEl.clientWidth);
+  body.style.overflow = 'hidden';
+  if (scrollbarWidth > 0) {
+    const computedPad = parseFloat(window.getComputedStyle(body).paddingRight) || 0;
+    body.style.paddingRight = (computedPad + scrollbarWidth) + 'px';
+  }
+
+  const ua = navigator.userAgent || '';
+  const iOS = /iP(hone|ad|od)/.test(ua)
+    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (iOS) {
+    body.style.position = 'fixed';
+    body.style.top = '-' + scrollY + 'px';
+    body.style.left = '0';
+    body.style.right = '0';
+    body.style.width = '100%';
+  }
+
+  return () => {
+    body.style.overflow = previous.overflow;
+    body.style.paddingRight = previous.paddingRight;
+    body.style.position = previous.position;
+    body.style.top = previous.top;
+    body.style.left = previous.left;
+    body.style.right = previous.right;
+    body.style.width = previous.width;
+    if (iOS) window.scrollTo(0, scrollY);
+  };
 }
 
 function Stat({ n, label, small }) {
