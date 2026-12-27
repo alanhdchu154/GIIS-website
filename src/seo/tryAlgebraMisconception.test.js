@@ -228,4 +228,35 @@ describe('/try/algebra/ Misconception Diagnosis Engine (Layers 1–3)', () => {
       expect(Object.keys(req.body).sort()).toEqual(['event', 'lang', 'source']);
     }
   });
+
+  test('passes through new attribution ?src= values and falls back unknown values to other', () => {
+    for (const src of ['yt', 'yt-shorts', 'microwave', 'pizza', 'percent']) {
+      const fetchPayloads = [];
+      global.fetch = jest.fn((url, opts) => {
+        fetchPayloads.push({ url, body: JSON.parse(opts.body) });
+        return Promise.resolve({ ok: true });
+      });
+      mountTryAlgebra({ search: '?src=' + src, hash: '#try-en', useBeacon: false });
+      expect(fetchPayloads.length).toBeGreaterThanOrEqual(1);
+      expect(fetchPayloads[0].body.source).toBe(src);
+    }
+
+    const unknownPayloads = [];
+    global.fetch = jest.fn((url, opts) => {
+      unknownPayloads.push({ url, body: JSON.parse(opts.body) });
+      return Promise.resolve({ ok: true });
+    });
+    mountTryAlgebra({ search: '?src=unknown-campaign', hash: '#try-en', useBeacon: false });
+    expect(unknownPayloads.length).toBeGreaterThanOrEqual(1);
+    expect(unknownPayloads[0].body.source).toBe('other');
+
+    const defaultPayloads = [];
+    global.fetch = jest.fn((url, opts) => {
+      defaultPayloads.push({ url, body: JSON.parse(opts.body) });
+      return Promise.resolve({ ok: true });
+    });
+    mountTryAlgebra({ search: '', hash: '#try-en', useBeacon: false });
+    expect(defaultPayloads.length).toBeGreaterThanOrEqual(1);
+    expect(defaultPayloads[0].body.source).toBe('direct');
+  });
 });

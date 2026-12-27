@@ -26,6 +26,9 @@ const ALLOWED_SOURCES = Object.freeze([
   'courses',
   'yt',
   'yt-shorts',
+  'microwave',
+  'pizza',
+  'percent',
   'other',
 ]);
 

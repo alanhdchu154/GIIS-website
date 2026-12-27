@@ -90,6 +90,17 @@ describe('POST /api/public/self-study-funnel', () => {
     expect(result.status).toBe(204);
   });
 
+  test.each(['yt', 'yt-shorts', 'microwave', 'pizza', 'percent'])(
+    'accepts attribution source %s and returns 204',
+    async (source) => {
+      const result = await invoke({ event: 'page_view', lang: 'en', source });
+      expect(result.status).toBe(204);
+      expect(result.ended).toBe(true);
+      expect(mockPrisma.selfStudyFunnelDaily.upsert).toHaveBeenCalledTimes(1);
+      expect(mockPrisma.selfStudyFunnelDaily.upsert.mock.calls[0][0].create.source).toBe(source);
+    }
+  );
+
   test('rejects invalid event, lang, source, or non-object bodies with 400', async () => {
     const invalidPayloads = [
       null,
@@ -100,6 +111,8 @@ describe('POST /api/public/self-study-funnel', () => {
       { event: 'unknown_event', lang: 'en', source: 'direct' },
       { event: 'page_view', lang: 'fr', source: 'direct' },
       { event: 'page_view', lang: 'en', source: 'https://evil.example' },
+      { event: 'page_view', lang: 'en', source: 'tiktok' },
+      { event: 'page_view', lang: 'en', source: 'yt_shorts' },
       { event: 123, lang: 'en', source: 'direct' },
     ];
 
