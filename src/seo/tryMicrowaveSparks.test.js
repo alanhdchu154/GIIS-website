@@ -131,7 +131,7 @@ describe('/try/microwave-sparks/ Misconception Check', () => {
     expect(markup).toContain('錯因地圖');
   });
 
-  test('records only zero-PII funnel fields and maps ?src=yt-shorts to the accepted source "other"', async () => {
+  test('records only zero-PII funnel fields and passes through allowlisted ?src=yt-shorts', async () => {
     const { beaconCalls } = mount({ search: '?src=yt-shorts' });
     document.getElementById('startBtn').click();
 
@@ -161,19 +161,26 @@ describe('/try/microwave-sparks/ Misconception Check', () => {
     sent.forEach((p) => {
       expect(Object.keys(p).sort()).toEqual(['event', 'lang', 'source']);
       expect(['en', 'zh']).toContain(p.lang);
-      expect(p.source).toBe('other');
+      expect(p.source).toBe('yt-shorts');
     });
   });
 
-  test('uses direct when no src is present and passes through an allowlisted source', async () => {
+  test('uses direct when no src is present, passes through allowlisted sources, and maps unknown to other', async () => {
     let mounted = mount();
     let sent = await payloads(mounted.beaconCalls);
     expect(sent).toEqual([{ event: 'page_view', lang: 'en', source: 'direct' }]);
 
+    for (const src of ['courses', 'yt', 'yt-shorts', 'microwave', 'pizza', 'percent']) {
+      document.body.innerHTML = '';
+      mounted = mount({ search: '?src=' + src });
+      sent = await payloads(mounted.beaconCalls);
+      expect(sent[0].source).toBe(src);
+    }
+
     document.body.innerHTML = '';
-    mounted = mount({ search: '?src=courses' });
+    mounted = mount({ search: '?src=unknown-campaign' });
     sent = await payloads(mounted.beaconCalls);
-    expect(sent[0].source).toBe('courses');
+    expect(sent[0].source).toBe('other');
   });
 
   test('switches the visible copy to Traditional Chinese', () => {

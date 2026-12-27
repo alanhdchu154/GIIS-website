@@ -197,19 +197,26 @@ describe.each(PAGES)('$name Misconception Check', (page) => {
     sent.forEach((p) => {
       expect(Object.keys(p).sort()).toEqual(['event', 'lang', 'source']);
       expect(['en', 'zh']).toContain(p.lang);
-      expect(p.source).toBe('other');
+      expect(p.source).toBe('yt-shorts');
     });
   });
 
-  test('uses direct when no src is present and passes through an allowlisted source', async () => {
+  test('uses direct when no src is present, passes through allowlisted sources, and maps unknown to other', async () => {
     let mounted = mount(page);
     let sent = await payloads(mounted.beaconCalls);
     expect(sent).toEqual([{ event: 'page_view', lang: 'en', source: 'direct' }]);
 
+    for (const src of ['home', 'yt', 'yt-shorts', 'microwave', 'pizza', 'percent']) {
+      document.body.innerHTML = '';
+      mounted = mount(page, { search: '?src=' + src });
+      sent = await payloads(mounted.beaconCalls);
+      expect(sent[0].source).toBe(src);
+    }
+
     document.body.innerHTML = '';
-    mounted = mount(page, { search: '?src=home' });
+    mounted = mount(page, { search: '?src=unknown-campaign' });
     sent = await payloads(mounted.beaconCalls);
-    expect(sent[0].source).toBe('home');
+    expect(sent[0].source).toBe('other');
   });
 
   test('switches visible copy to Traditional Chinese', () => {

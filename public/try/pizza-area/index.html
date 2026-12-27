@@ -188,8 +188,8 @@
   "use strict";
   // Zero-PII anonymous funnel counter. Sends only { event, lang, source }.
   // The backend accepts a fixed source allowlist, so unknown ?src= values
-  // (for example yt-shorts) are recorded as "other".
-  var ALLOWED_SOURCES = ["direct","transfer-en","transfer-zh","guide-en","guide-zh","home","courses","other"];
+  // are recorded as "other".
+  var ALLOWED_SOURCES = ["direct","transfer-en","transfer-zh","guide-en","guide-zh","home","courses","yt","yt-shorts","microwave","pizza","percent","other"];
   var funnelSource = (function(){
     try {
       var raw = new URLSearchParams(location.search || "").get("src");

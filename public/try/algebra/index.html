@@ -1037,7 +1037,7 @@ app.addEventListener('click',async e=>{
   selected=null;
   render();
 });
-const ALLOWED_SOURCES=new Set(['direct','transfer-en','transfer-zh','guide-en','guide-zh','home','courses','other']);
+const ALLOWED_SOURCES=new Set(['direct','transfer-en','transfer-zh','guide-en','guide-zh','home','courses','yt','yt-shorts','microwave','pizza','percent','other']);
 const funnelSource=(()=>{
   try{
     const raw=new URLSearchParams(location.search||'').get('src');
