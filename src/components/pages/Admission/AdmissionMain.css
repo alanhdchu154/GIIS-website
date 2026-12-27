@@ -1,0 +1,80 @@
+/* /admission hero — GIIS brand: deep navy + gold. Copy never overlaps the transcript illustration. */
+.admission-hero {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background: #182541;
+  font-family: Inter, sans-serif;
+}
+
+.admission-hero__copy {
+  padding: 36px 6% 28px;
+  background: #182541;
+}
+
+.admission-hero__title {
+  margin: 0;
+  color: #ffffff;
+  font-family: Inter, sans-serif;
+  font-weight: 800;
+  font-size: 44px;
+  line-height: 1.05;
+  letter-spacing: 0.5px;
+}
+
+.admission-hero__title::after {
+  content: '';
+  display: block;
+  width: 64px;
+  height: 4px;
+  margin-top: 14px;
+  border-radius: 2px;
+  background: #d4a93a;
+}
+
+.admission-hero__subtitle {
+  margin: 16px 0 0;
+  max-width: 540px;
+  color: #e6ecf5;
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.admission-hero__media {
+  width: 100%;
+  background: #182541;
+}
+
+.admission-hero__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1200 / 750;
+  object-fit: contain;
+}
+
+@media (min-width: 900px) {
+  .admission-hero {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .admission-hero__copy {
+    flex: 0 0 42%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 56px 4% 56px 8%;
+    box-sizing: border-box;
+  }
+
+  .admission-hero__title {
+    font-size: 56px;
+  }
+
+  .admission-hero__media {
+    flex: 1 1 58%;
+    display: flex;
+    align-items: center;
+  }
+}

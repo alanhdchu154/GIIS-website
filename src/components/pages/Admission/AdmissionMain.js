@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import Nav from '../../main/Nav.js';
 import EnrollmentRoadmap from '../../main/EnrollmentRoadmap.js';
 import heroImg from '../../../img/Hero/transcript-illustration.svg';
+import './AdmissionMain.css';
 
 const SCHOOL_PHONE = '+1 (813) 501-5756';
 const SCHOOL_EMAIL = 'admissions@genesisideas.school';
@@ -57,24 +58,26 @@ export default function AdmissionMain({ language, toggleLanguage }) {
         <Nav language={language} toggleLanguage={toggleLanguage} />
       </div>
 
-      {/* Hero */}
-      <div style={{ position: 'relative', width: '100%' }}>
-        <img src={heroImg} alt="Admission" style={{ width: '100%', height: '400px', objectFit: 'cover', display: 'block' }} />
-        <div style={{
-          position: 'absolute', bottom: 0, left: 0, right: 0,
-          background: 'linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 100%)',
-          padding: '48px 10%',
-        }}>
-          <h1 style={{ color: '#fff', fontFamily: 'Inter, sans-serif', fontWeight: 800, fontSize: '56px', margin: 0, lineHeight: 1 }}>
+      {/* Hero: copy and transcript illustration sit side by side on desktop and stack on mobile, so the heading never covers the illustration or its FICTIONAL SAMPLE label. */}
+      <section className="admission-hero">
+        <div className="admission-hero__copy">
+          <h1 className="admission-hero__title">
             {isEn ? 'ADMISSION' : '入学申请'}
           </h1>
-          <p style={{ color: 'rgba(255,255,255,0.8)', fontFamily: 'Inter, sans-serif', fontSize: '18px', marginTop: '12px', maxWidth: '540px' }}>
+          <p className="admission-hero__subtitle">
             {isEn
               ? 'A clear application path for new students and transfer students.'
               : '让一般新生与转学生都看清楚自己的申请路径。'}
           </p>
         </div>
-      </div>
+        <div className="admission-hero__media">
+          <img
+            className="admission-hero__image"
+            src={heroImg}
+            alt={isEn ? 'Transcript preview, fictional sample illustration' : '成绩单示意，虚构示意插图'}
+          />
+        </div>
+      </section>
 
       <EnrollmentRoadmap language={language} />
 
