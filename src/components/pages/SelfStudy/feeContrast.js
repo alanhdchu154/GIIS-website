@@ -1,5 +1,3 @@
-'use strict';
-
 // These are optional contrasts after a recorded response, never graded items.
 // Keep v1 rows immutable: reopening a prior result must not swap its story or choices.
 const phases = [

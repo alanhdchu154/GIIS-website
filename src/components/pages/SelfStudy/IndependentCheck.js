@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { makeContrast } from './feeContrast';
-import { StepCheckpointChain } from './MisconceptionMap';
 
 function FeeContrast({ item, lang, t }) {
   const [choice, setChoice] = useState(null);
