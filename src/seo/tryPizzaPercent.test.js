@@ -182,7 +182,9 @@ describe.each(PAGES)('$name Misconception Check', (page) => {
         expect(document.querySelectorAll('#steps li.break')).toHaveLength(1);
         expect(document.getElementById('reflect').hidden).toBe(false);
         expect(document.querySelectorAll('#pills button')).toHaveLength(3);
-        expect(document.querySelector('#fbTitle .tag').textContent.startsWith(page.idPrefix)).toBe(true);
+        expect(document.querySelector('#fbTitle .tag')).toBeNull();
+        expect(document.getElementById('fbTitle').getAttribute('data-misconception-id').startsWith(page.idPrefix)).toBe(true);
+        expect(document.body.textContent).not.toMatch(/\b(?:geom|pct)_[a-z0-9_]+\b/);
       }
       document.getElementById('nextBtn').click();
     }

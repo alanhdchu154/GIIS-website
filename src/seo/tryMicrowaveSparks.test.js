@@ -147,7 +147,9 @@ describe('/try/microwave-sparks/ Misconception Check', () => {
         expect(document.querySelectorAll('#steps li.break')).toHaveLength(1);
         expect(document.getElementById('reflect').hidden).toBe(false);
         expect(document.querySelectorAll('#pills button')).toHaveLength(3);
-        expect(document.querySelector('#fbTitle .tag').textContent).toMatch(/^phys_/);
+        expect(document.querySelector('#fbTitle .tag')).toBeNull();
+        expect(document.getElementById('fbTitle').getAttribute('data-misconception-id')).toMatch(/^phys_/);
+        expect(document.body.textContent).not.toMatch(/\bphys_[a-z_]+\b/);
       }
       document.getElementById('nextBtn').click();
     }

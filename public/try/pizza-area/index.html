@@ -482,14 +482,13 @@
     var correctOpt = q.options.filter(function(x){ return x.correct; })[0];
     if (o.correct){
       $("fbTitle").textContent = u.correct;
+      $("fbTitle").removeAttribute("data-misconception-id");
       $("fbText").textContent = o.ok[lang];
     } else {
       $("fbTitle").textContent = u.wrong;
       $("fbText").textContent = o.why[lang] + " " + u.answerWas + correctOpt.t[lang];
-      var tag = document.createElement("span");
-      tag.className = "tag";
-      tag.textContent = o.id;
-      $("fbTitle").appendChild(tag);
+      // Keep the internal misconception code off-screen; show only the human-readable explanation.
+      $("fbTitle").setAttribute("data-misconception-id", o.id);
     }
     // Layer 2: reasoning steps & break point
     $("stepsTitle").textContent = u.stepsTitle;
@@ -598,8 +597,8 @@
           var o = Q[a.qi].options[a.oi];
           var p = document.createElement("p");
           p.textContent = o.why[lang];
-          var tag = document.createElement("span"); tag.className = "tag"; tag.textContent = o.id;
-          p.appendChild(tag);
+          // Keep the internal misconception code off-screen; the paragraph already shows o.why in the active language.
+          p.setAttribute("data-misconception-id", o.id);
           if (a.reflection){
             var r = document.createElement("span"); r.className = "muted";
             r.textContent = "  " + u.reflectionNote + u.reflect[a.reflection];
