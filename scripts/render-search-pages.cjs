@@ -202,7 +202,7 @@ function render(template, route) {
           p(page.description) +
           '<p lang="zh-CN">' + escape(page.zh) + '</p>' +
           '<p><a href="/try/algebra/?src=home#try-en">Free 3-Min Algebra Check</a> · ' +
-          '<a href="/try/microwave-sparks/?src=home">Try 60-Sec Science Check</a> · ' +
+          '<a href="/try/microwave-sparks/?src=home">Try 3-Question Science Check</a> · ' +
           '<a href="/lessons">Browse 820 Free Lessons</a></p>' +
           '</section>'
         : p(page.description) + '<p lang="zh-CN">' + escape(page.zh) + '</p>';

@@ -85,7 +85,7 @@ function HeroSection({ language }) {
               {isEn ? 'Free 3-Min Algebra Check →' : '免费 3 分钟代数诊断 →'}
             </a>
             <a href="/try/microwave-sparks/?src=home" referrerPolicy="no-referrer" style={ctaScience}>
-              {isEn ? 'Try 60-Sec Science Check' : '60 秒科学错因体验'}
+              {isEn ? 'Try 3-Question Science Check' : '3 题科学错因体验'}
             </a>
             <Link to="/lessons" style={ctaSecondary}>
               {isEn ? 'Browse 820 Free Lessons' : '浏览 820 堂免费公开课'}

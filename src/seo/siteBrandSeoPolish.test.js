@@ -64,7 +64,7 @@ describe('Site brand, SEO, and misconception-wedge polish', () => {
       'href',
       '/try/algebra/?src=home#try-en'
     );
-    expect(screen.getByRole('link', { name: /Try 60-Sec Science Check/i })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: /Try 3-Question Science Check/i })).toHaveAttribute(
       'href',
       '/try/microwave-sparks/?src=home'
     );
