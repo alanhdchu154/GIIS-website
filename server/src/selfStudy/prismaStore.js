@@ -6,7 +6,7 @@ const { randomBytes } = require('crypto');
 const { Prisma } = require('@prisma/client');
 
 const defaultPrisma = require('../lib/prisma');
-const { publicCourse, grade } = require('./course');
+const { publicCourse, grade, buildUnitsCatalogResponse } = require('./course');
 const { classify, diagnosticView } = require('./diagnostic');
 const { viewRemediation, advanceRemediation } = require('./remediation');
 const { viewCheck, recordCheck } = require('./independentCheck');
