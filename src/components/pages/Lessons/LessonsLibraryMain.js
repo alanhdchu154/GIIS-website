@@ -270,7 +270,7 @@ function LessonsLibraryMain({ language, toggleLanguage }) {
       {active && (
         <div
           onClick={() => setActive(null)}
-          style={{ position: 'fixed', inset: 0, zIndex: 1000, background: 'rgba(10,12,20,0.82)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '4vw' }}
+          style={{ position: 'fixed', inset: 0, zIndex: 1060, background: 'rgba(10,12,20,0.82)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '4vw' }}
         >
           <div
             role="dialog"

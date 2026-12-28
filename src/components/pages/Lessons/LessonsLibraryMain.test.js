@@ -94,3 +94,21 @@ test('clicking inside the dialog does not close it', async () => {
   expect(screen.getByRole('dialog')).toBeInTheDocument();
   expect(document.body.style.overflow).toBe('hidden');
 });
+
+test('video modal overlay stacks above the fixed-top site navbar', async () => {
+  const fs = require('fs');
+  const path = require('path');
+  renderLibrary();
+  const { dialog } = await openModal();
+  const overlay = dialog.parentElement;
+  const overlayZ = Number(overlay.style.zIndex);
+  expect(overlay.style.position).toBe('fixed');
+
+  // The sticky navbar uses Bootstrap's .fixed-top, whose z-index is 1030.
+  const bootstrap = fs.readFileSync(path.join(process.cwd(), 'node_modules/bootstrap/dist/css/bootstrap.css'), 'utf8');
+  const rule = bootstrap.match(/\.fixed-top\s*\{[^}]*z-index:\s*(\d+)/);
+  expect(rule).not.toBeNull();
+  const navZ = Number(rule[1]);
+  expect(navZ).toBe(1030);
+  expect(overlayZ).toBeGreaterThan(navZ);
+});

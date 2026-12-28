@@ -150,13 +150,13 @@ export default function AdmissionMain({ language, toggleLanguage }) {
       {/* Requirements */}
       <div style={{ background: '#fff', padding: '80px 0' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '0 10%', fontFamily: 'Inter, sans-serif' }}>
-          <h2 style={{ fontSize: '48px', fontWeight: 800, lineHeight: 1, marginBottom: '12px' }}>
+          <h2 style={{ fontSize: 'clamp(32px, 11vw, 48px)', fontWeight: 800, lineHeight: 1, marginBottom: '12px' }}>
             {isEn ? 'WHAT YOU' : '申请'}
           </h2>
-          <h2 style={{ fontSize: '48px', fontWeight: 800, lineHeight: 1, marginBottom: '40px' }}>
+          <h2 style={{ fontSize: 'clamp(32px, 11vw, 48px)', fontWeight: 800, lineHeight: 1, marginBottom: '40px' }}>
             {isEn ? "NEED TO PREPARE" : '所需文件'}
           </h2>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '20px', marginBottom: '48px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))', gap: '20px', marginBottom: '48px' }}>
             {REQUIREMENT_GROUPS.map((group) => (
               <div key={group.title.en} style={{
                 border: '1px solid #e8e8e8',
@@ -194,10 +194,10 @@ export default function AdmissionMain({ language, toggleLanguage }) {
       {/* Credentials & Recognition */}
       <div style={{ background: '#f4f6fa', padding: '80px 0', fontFamily: 'Inter, sans-serif' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '0 10%' }}>
-          <h2 style={{ fontSize: '48px', fontWeight: 800, lineHeight: 1, marginBottom: '12px' }}>
+          <h2 style={{ fontSize: 'clamp(32px, 11vw, 48px)', fontWeight: 800, lineHeight: 1, marginBottom: '12px' }}>
             {isEn ? 'DIPLOMA &' : '文凭认可'}
           </h2>
-          <h2 style={{ fontSize: '48px', fontWeight: 800, lineHeight: 1, marginBottom: '16px', color: '#2b3d6d' }}>
+          <h2 style={{ fontSize: 'clamp(32px, 11vw, 48px)', fontWeight: 800, lineHeight: 1, marginBottom: '16px', color: '#2b3d6d' }}>
             {isEn ? 'RECOGNITION' : ''}
           </h2>
           <p style={{ fontSize: '16px', color: '#555', maxWidth: '620px', lineHeight: 1.7, marginBottom: '44px' }}>
@@ -206,7 +206,7 @@ export default function AdmissionMain({ language, toggleLanguage }) {
               : 'GIIS 依据 Florida 私立学校框架出具学校记录。家庭入学前应查看学校简介、成绩单流程与转学分政策。'}
           </p>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '20px', marginBottom: '40px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(240px, 100%), 1fr))', gap: '20px', marginBottom: '40px' }}>
             {[
               {
                 icon: '🏛️',
@@ -259,7 +259,7 @@ export default function AdmissionMain({ language, toggleLanguage }) {
       {/* Tuition */}
       <div style={{ background: 'rgba(43,61,109,1)', padding: '80px 0', fontFamily: 'Inter, sans-serif' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '0 10%' }}>
-          <h2 style={{ color: '#fff', fontSize: '56px', fontWeight: 800, lineHeight: 1, marginBottom: '12px' }}>
+          <h2 style={{ color: '#fff', fontSize: 'clamp(36px, 11vw, 56px)', fontWeight: 800, lineHeight: 1, marginBottom: '12px' }}>
             {isEn ? 'TUITION' : '学费'}
           </h2>
           <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '17px', maxWidth: '620px', lineHeight: 1.7, marginBottom: '48px' }}>
@@ -268,7 +268,7 @@ export default function AdmissionMain({ language, toggleLanguage }) {
               : '选择真正适合家庭需求的支持层级。自主学习学生可低门槛开始；转学或大学路径家庭可加入顾问、规划与审核支持。'}
           </p>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '20px', marginBottom: '48px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))', gap: '20px', marginBottom: '48px' }}>
             <div style={{
               background: 'rgba(255,255,255,0.07)', border: '1px solid rgba(255,255,255,0.15)',
               borderRadius: '14px', padding: '36px 32px',
@@ -353,13 +353,13 @@ export default function AdmissionMain({ language, toggleLanguage }) {
       {/* FAQ */}
       <div style={{ background: '#f8f9fa', padding: '80px 0', fontFamily: 'Inter, sans-serif' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '0 10%' }}>
-          <h2 style={{ fontSize: '40px', fontWeight: 800, marginBottom: '8px', lineHeight: 1 }}>
+          <h2 style={{ fontSize: 'clamp(28px, 11vw, 40px)', fontWeight: 800, marginBottom: '8px', lineHeight: 1 }}>
             {isEn ? 'FREQUENTLY' : '常见问题'}
           </h2>
-          <h2 style={{ fontSize: '40px', fontWeight: 800, marginBottom: '40px', lineHeight: 1, color: '#2b3d6d' }}>
+          <h2 style={{ fontSize: 'clamp(28px, 11vw, 40px)', fontWeight: 800, marginBottom: '40px', lineHeight: 1, color: '#2b3d6d' }}>
             {isEn ? 'ASKED QUESTIONS' : ''}
           </h2>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '20px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))', gap: '20px' }}>
             {[
               {
                 q: { en: 'Is this school fully online?', zh: '这是全线上学校吗？' },
@@ -417,7 +417,7 @@ export default function AdmissionMain({ language, toggleLanguage }) {
       {/* Contact */}
       <div style={{ background: '#f4f6fa', padding: '60px 0' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '0 10%', fontFamily: 'Inter, sans-serif' }}>
-          <h2 style={{ fontSize: '36px', fontWeight: 800, marginBottom: '32px' }}>
+          <h2 style={{ fontSize: 'clamp(28px, 11vw, 36px)', fontWeight: 800, marginBottom: '32px' }}>
             {isEn ? 'Contact Admissions' : '联络招生办公室'}
           </h2>
           <div style={{ display: 'flex', gap: '32px', flexWrap: 'wrap' }}>
@@ -428,11 +428,11 @@ export default function AdmissionMain({ language, toggleLanguage }) {
                 <a href={`tel:${SCHOOL_PHONE.replace(/\s/g,'')}`} style={{ fontSize: '17px', fontWeight: 600, color: '#2b3d6d', textDecoration: 'none' }}>{SCHOOL_PHONE}</a>
               </div>
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0, maxWidth: '100%' }}>
               <span style={{ fontSize: '24px' }}>✉️</span>
-              <div>
+              <div style={{ minWidth: 0 }}>
                 <div style={{ fontSize: '12px', color: '#888', fontWeight: 600, letterSpacing: '1px', textTransform: 'uppercase' }}>{isEn ? 'Email' : '电子邮件'}</div>
-                <a href={`mailto:${SCHOOL_EMAIL}`} style={{ fontSize: '17px', fontWeight: 600, color: '#2b3d6d', textDecoration: 'none' }}>{SCHOOL_EMAIL}</a>
+                <a href={`mailto:${SCHOOL_EMAIL}`} style={{ fontSize: '17px', fontWeight: 600, color: '#2b3d6d', textDecoration: 'none', overflowWrap: 'anywhere' }}>{SCHOOL_EMAIL}</a>
               </div>
             </div>
           </div>
