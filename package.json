@@ -86,7 +86,9 @@
     "audit:seniors": "node tools/graduation/audit_senior_records.js",
     "audit:official-docs": "node tools/graduation/audit_official_document_formats.js",
     "audit:personas": "node tools/persona-audit/audit_site.js",
-    "postinstall": "node -e \"const fs=require('fs'),f='node_modules/dompurify/dist/purify.es.mjs';try{let c=fs.readFileSync(f,'utf8');fs.writeFileSync(f,c.replace(/\\/\\/#\\s*sourceMappingURL=purify\\.es\\.mjs\\.map/,''));}catch(e){}\""
+    "postinstall": "node -e \"const fs=require('fs'),f='node_modules/dompurify/dist/purify.es.mjs';try{let c=fs.readFileSync(f,'utf8');fs.writeFileSync(f,c.replace(/\\/\\/#\\s*sourceMappingURL=purify\\.es\\.mjs\\.map/,''));}catch(e){}\"",
+    "seed:roleqa": "node scripts/seed-roleqa-local.cjs",
+    "seed:roleqa:reset": "node scripts/seed-roleqa-local.cjs --reset"
   },
   "eslintConfig": {
     "extends": [

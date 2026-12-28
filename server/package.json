@@ -35,7 +35,9 @@
     "repair:application-intake": "node scripts/repair-application-intake.js --apply",
     "postinstall": "node scripts/prisma-env.cjs generate",
     "test": "jest",
-    "report:self-study-funnel": "node scripts/self-study-funnel-report.js"
+    "report:self-study-funnel": "node scripts/self-study-funnel-report.js",
+    "seed:roleqa": "node ../scripts/seed-roleqa-local.cjs",
+    "seed:roleqa:reset": "node ../scripts/seed-roleqa-local.cjs --reset"
   },
   "dependencies": {
     "@prisma/client": "^5.22.0",
